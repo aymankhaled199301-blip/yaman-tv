@@ -1,0 +1,80 @@
+name: Import source archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag that holds the source-download asset (e.g. src-v0.3.0)'
+        required: true
+        type: string
+      target:
+        description: 'Folder to unpack into (e.g. v0.3.0/source)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download source archive from the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          rm -rf .import && mkdir -p .import
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'source-download' --dir .import
+          ls -la .import
+          echo "sha256: $(sha256sum .import/source-download | cut -d' ' -f1)"
+
+      - name: Unpack into the target folder
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$TARGET"
+          unzip -q -o .import/source-download -d "$TARGET"
+          echo "unpacked files: $(find "$TARGET" -type f | wc -l)"
+
+      - name: Put the packaged APK in <version>/android
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          version_dir="$(dirname "$TARGET")"
+          shopt -s nullglob
+          apks=("$TARGET"/package/*.apk)
+          if [ ${#apks[@]} -gt 0 ]; then
+            mkdir -p "$version_dir/android"
+            cp "${apks[@]}" "$version_dir/android/"
+            if [ -f "$TARGET/package/SHA256SUMS" ]; then
+              cp "$TARGET/package/SHA256SUMS" "$version_dir/android/SHA256SUMS"
+              (cd "$version_dir/android" && sha256sum -c SHA256SUMS)
+            fi
+            ls -la "$version_dir/android"
+          fi
+
+      - name: Commit and push
+        env:
+          TARGET: ${{ inputs.target }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          version_dir="$(dirname "$TARGET")"
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A "$version_dir"
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Import $TAG source into $TARGET"
+            git push origin HEAD
+          fi
