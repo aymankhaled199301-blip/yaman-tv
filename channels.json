@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "updated": "2026-12-22T13:22:42Z",
+  "channels": [
+    {
+      "id": "elyssa-tv",
+      "name": "Elyssa TV | قناة عليسة الإخبارية",
+      "aliases": [
+        "Elyssa TV",
+        "قناة عليسة الإخبارية",
+        "عليسة"
+      ],
+      "section": "أخبار",
+      "country": "تونس",
+      "company": "Elyssa TV",
+      "language": "ar",
+      "provider": "https://elyssatv.com/about/",
+      "live_page": "https://elyssatv.com/live",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.elyssatv.com",
+          "stream": "https://tv.elyssatv.com/live/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "the-upper-left",
+      "name": "TheUpperLeft",
+      "aliases": [
+        "The Upper Left",
+        "Bellingham Bay"
+      ],
+      "section": "طبيعة واسترخاء",
+      "country": "الولايات المتحدة",
+      "company": "The Sprawl",
+      "language": "ambient",
+      "provider": "https://theupperleft.thesprawl.online/",
+      "live_page": "https://theupperleft.thesprawl.online/",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "theupperleft.thesprawl.online",
+          "stream": "https://theupperleft.thesprawl.online/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "rtv-opensalerno",
+      "name": "RTV OpenSalerno",
+      "aliases": [
+        "OpenSalerno",
+        "RTV Salerno"
+      ],
+      "section": "تقنية وثقافة",
+      "country": "إيطاليا",
+      "company": "RTV OpenSalerno",
+      "language": "it",
+      "provider": "https://www.opensalerno.it/guida-allo-streaming-su-rtv-opensalerno",
+      "live_page": "https://rtv.opensalerno.it/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "rtv.opensalerno.it",
+          "stream": "https://rtv.opensalerno.it/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "retrostrange-tv",
+      "name": "RetroStrange TV",
+      "aliases": [
+        "RetroStrange",
+        "RSTV1"
+      ],
+      "section": "أفلام كلاسيكية",
+      "country": "غير محدد",
+      "company": "RetroStrange",
+      "language": "en",
+      "provider": "https://retrostrange.com/channels/",
+      "live_page": "https://live.retrostrange.com/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "live.retrostrange.com",
+          "stream": "https://live.retrostrange.com/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "the-indie-beat-television",
+      "name": "The Indie Beat Television",
+      "aliases": [
+        "The Indie Beat TV",
+        "TIBtv"
+      ],
+      "section": "موسيقى ورسوم",
+      "country": "غير محدد",
+      "company": "The Indie Beat",
+      "language": "multilingual / music",
+      "provider": "https://theindiebeat.fm/the-indie-beat-tv/",
+      "live_page": "https://tv.theindiebeat.fm/?t=1797267409",
+      "directory_required": false,
+      "flash": true,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.theindiebeat.fm",
+          "stream": "https://tv.theindiebeat.fm/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "restaurando-vidas",
+      "name": "Radio y TV Restaurando Vidas",
+      "aliases": [
+        "Restaurando Vidas",
+        "TV Restaurando Vidas"
+      ],
+      "section": "قنوات دينية",
+      "country": "غير محدد",
+      "company": "Restaurando Vidas",
+      "language": "es",
+      "provider": "https://tvrestaurandovidas.ovalcast.com/",
+      "live_page": "https://tvrestaurandovidas.ovalcast.com/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tvrestaurandovidas.ovalcast.com",
+          "stream": "https://tvrestaurandovidas.ovalcast.com/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "rucphen-rtv",
+      "name": "Rucphen RTV",
+      "aliases": [
+        "Rucphen"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "Rucphen RTV",
+      "language": "nl",
+      "provider": "https://rucphenrtv.nl/kijk-live/",
+      "live_page": "https://owncast3.zuidwest.cloud/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "owncast3.zuidwest.cloud",
+          "stream": "https://owncast3.zuidwest.cloud/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sleutelstad-tv",
+      "name": "Sleutelstad TV",
+      "aliases": [
+        "Sleutelstad",
+        "Sleutelstad TV Leiden"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "Sleutelstad",
+      "language": "nl",
+      "provider": "https://sleutelstad.nl/tv/",
+      "live_page": "https://tv.sleutelstad.nl/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.sleutelstad.nl",
+          "stream": "https://tv.sleutelstad.nl/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "xon",
+      "name": "XON",
+      "aliases": [
+        "XON TV",
+        "Omroep Net"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "XON",
+      "language": "nl",
+      "provider": "https://xon.nu/stream-xon/",
+      "live_page": "https://live.omroepnet.nl/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "live.omroepnet.nl",
+          "stream": "https://live.omroepnet.nl/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "owncast-tv",
+      "name": "Owncast TV",
+      "aliases": [
+        "Owncast"
+      ],
+      "section": "بث تجريبي مباشر",
+      "country": "غير محدد",
+      "company": "Owncast",
+      "language": "en",
+      "provider": "https://watch.owncast.online/",
+      "live_page": "https://watch.owncast.online/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": true,
+      "servers": [
+        {
+          "name": "watch.owncast.online",
+          "stream": "https://watch.owncast.online/hls/stream.m3u8"
+        }
+      ]
+    }
+  ]
+}
