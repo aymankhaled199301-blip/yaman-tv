@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag that holds the source-download asset (e.g. src-v0.3.0)'
+        description: 'Release tag that holds the source archive (e.g. src-v0.3.0)'
         required: true
+        type: string
+      asset:
+        description: 'Asset file name on that release (e.g. source-download)'
+        required: false
+        default: 'source-download'
         type: string
       target:
         description: 'Folder to unpack into (e.g. v0.3.0/source)'
@@ -28,12 +33,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag }}
+          ASSET: ${{ inputs.asset }}
         run: |
           set -euo pipefail
           rm -rf .import && mkdir -p .import
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'source-download' --dir .import
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir .import
           ls -la .import
-          echo "sha256: $(sha256sum .import/source-download | cut -d' ' -f1)"
+          echo "sha256: $(sha256sum .import/*.zip .import/* 2>/dev/null | head -5)"
 
       - name: Unpack into the target folder
         env:
@@ -41,7 +47,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$TARGET"
-          unzip -q -o .import/source-download -d "$TARGET"
+          archive="$(ls .import/* | head -1)"
+          unzip -q -o "$archive" -d "$TARGET"
           echo "unpacked files: $(find "$TARGET" -type f | wc -l)"
 
       - name: Put the packaged APK in <version>/android
