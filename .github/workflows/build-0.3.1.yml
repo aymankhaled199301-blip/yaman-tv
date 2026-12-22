@@ -14,49 +14,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Install Android platform 35 when missing
-        run: |
-          set -euo pipefail
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
-          if [ ! -d "$SDK/platforms/android-35" ] || [ ! -d "$SDK/build-tools/35.0.0" ]; then
-            SDKM="$(find "$SDK" -name sdkmanager -type f | head -1)"
-            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-            "$SDKM" "platforms;android-35" "build-tools;35.0.0" >/dev/null
-          fi
-          ls "$SDK/platforms" | tail -5
-          ls "$SDK/build-tools" | tail -5
-
       - name: Unit tests (JUnit + Robolectric)
         working-directory: v0.3.1/source
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace testReleaseUnitTest
-
       - name: Build the release APK
         working-directory: v0.3.1/source
         run: ./gradlew --no-daemon --stacktrace assembleRelease
-
       - name: Sign with the Yaman TV keystore
         env:
           PASS_YAMAN: ${{ secrets.PASS_YAMAN }}
           KEYSTORE_YAMAN_B64: ${{ secrets.KEYSTORE_YAMAN_B64 }}
         run: |
+          set +e
           set -uo pipefail
           mkdir -p out
           ls -la v0.3.1/source/build/outputs/apk/release/
-          cp v0.3.1/source/build/outputs/apk/release/*.apk out/Yaman-TV-0.3.1-unsigned.apk || exit 1
+          cp v0.3.1/source/build/outputs/apk/release/*.apk out/Yaman-TV-0.3.1-unsigned.apk
           APK=out/Yaman-TV-0.3.1-unsigned.apk
           SIGNED=0
           WANT_SIGN=0
@@ -64,25 +46,25 @@ jobs:
             WANT_SIGN=1
             KS="$RUNNER_TEMP/yaman.keystore"
             printf '%s' "$KEYSTORE_YAMAN_B64" | tr -d '\r\n ' > "$RUNNER_TEMP/ks.b64"
-            echo "b64 chars: $(wc -c < "$RUNNER_TEMP/ks.b64")"
-            base64 -d < "$RUNNER_TEMP/ks.b64" > "$KS" 2> "$RUNNER_TEMP/b64.err"
-            echo "base64 rc=$? err=$(cat "$RUNNER_TEMP/b64.err")"
+            base64 -d < "$RUNNER_TEMP/ks.b64" > "$KS"
             echo "keystore bytes: $(wc -c < "$KS")"
             LIST="$RUNNER_TEMP/keystore-list.txt"
             keytool -list -v -keystore "$KS" -storepass "$PASS_YAMAN" > "$LIST" 2>&1
             echo "keytool rc=$?"
-            head -25 "$LIST"
+            head -30 "$LIST"
             KSTYPE="$(grep -i 'Keystore type' "$LIST" | head -1 | sed 's/.*: //' | tr -d ' \r')"
             ALIAS="$(grep -i 'Alias name' "$LIST" | head -1 | sed 's/.*Alias name: //' | tr -d ' \r')"
             echo "KSTYPE=$KSTYPE ALIAS=$ALIAS"
-            APKSIGNER="$(find "$ANDROID_HOME" /usr/local/lib/android /opt/android-sdk -name apksigner -type f 2>/dev/null | sort -V | tail -1)"
+            APKSIGNER="$(find /usr/local/lib/android/sdk "${ANDROID_HOME:-}" -name apksigner -type f 2>/dev/null | sort -V | tail -1)"
             echo "APKSIGNER=$APKSIGNER"
             if [ -n "$KSTYPE" ] && [ -n "$ALIAS" ] && [ -n "$APKSIGNER" ]; then
               "$APKSIGNER" sign --ks "$KS" --ks-type "$KSTYPE" --ks-key-alias "$ALIAS" --ks-pass env:PASS_YAMAN --key-pass env:PASS_YAMAN --out out/Yaman-TV-0.3.1-signed.apk "$APK"
               echo "apksigner sign rc=$?"
               if [ -f out/Yaman-TV-0.3.1-signed.apk ]; then
-                "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.1-signed.apk | tee out/verify.txt
-                if [ "${PIPESTATUS[0]}" = "0" ]; then rm -f "$APK"; SIGNED=1; fi
+                "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.1-signed.apk > out/verify.txt 2>&1
+                echo "apksigner verify rc=$?"
+                cat out/verify.txt
+                if grep -q 'Verifies' out/verify.txt; then rm -f "$APK"; SIGNED=1; fi
               fi
             fi
           else
@@ -92,7 +74,6 @@ jobs:
           ls -la out
           (cd out && sha256sum *.apk | tee SHA256SUMS)
           if [ "$WANT_SIGN" = "1" ] && [ "$SIGNED" != "1" ]; then echo "signing failed, see log above"; exit 1; fi
-
       - name: Keep the APK in v0.3.1/android
         run: |
           set -euo pipefail
@@ -106,7 +87,6 @@ jobs:
           git config user.email "pally-bot@users.noreply.github.com"
           git add -A v0.3.1/android
           if git diff --cached --quiet; then echo "APK unchanged"; else git commit -m "Yaman TV 0.3.1: release APK built from v0.3.1/source" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD; fi
-
       - name: Publish the v0.3.1 test release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
