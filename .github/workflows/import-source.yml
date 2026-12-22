@@ -39,7 +39,7 @@ jobs:
           rm -rf .import && mkdir -p .import
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir .import
           ls -la .import
-          echo "sha256: $(sha256sum .import/*.zip .import/* 2>/dev/null | head -5)"
+          sha256sum .import/*
 
       - name: Unpack into the target folder
         env:
@@ -83,5 +83,6 @@ jobs:
             echo "Nothing new to commit"
           else
             git commit -m "Import $TAG source into $TARGET"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
             git push origin HEAD
           fi
