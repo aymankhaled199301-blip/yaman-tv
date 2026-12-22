@@ -24,7 +24,7 @@ final class LiveGate {
         final boolean directory,flash,demo;
         Entry(JSONObject channel,JSONObject server)throws JSONException{
             channelId=channel.getString("id");name=channel.getString("name");
-            serverName=server.optString("name","").trim();if(serverName.isEmpty())serverName="المصدر";
+            String label=server.optString("name","").trim();serverName=label.isEmpty()?"المصدر":label;
             language=channel.optString("language","").trim();
             category=channel.optString("section",channel.optString("category","")).trim();
             country=channel.optString("country","").trim();
