@@ -53,41 +53,55 @@ jobs:
           PASS_YAMAN: ${{ secrets.PASS_YAMAN }}
           KEYSTORE_YAMAN_B64: ${{ secrets.KEYSTORE_YAMAN_B64 }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p out
-          cp v0.3.1/source/build/outputs/apk/release/*.apk out/Yaman-TV-0.3.1-unsigned.apk
+          ls -la v0.3.1/source/build/outputs/apk/release/
+          cp v0.3.1/source/build/outputs/apk/release/*.apk out/Yaman-TV-0.3.1-unsigned.apk || exit 1
           APK=out/Yaman-TV-0.3.1-unsigned.apk
+          SIGNED=0
+          WANT_SIGN=0
           if [ -n "${KEYSTORE_YAMAN_B64:-}" ] && [ -n "${PASS_YAMAN:-}" ]; then
-            echo "$KEYSTORE_YAMAN_B64" | base64 -d > "$RUNNER_TEMP/yaman.keystore"
+            WANT_SIGN=1
             KS="$RUNNER_TEMP/yaman.keystore"
+            printf '%s' "$KEYSTORE_YAMAN_B64" | tr -d '\r\n ' > "$RUNNER_TEMP/ks.b64"
+            echo "b64 chars: $(wc -c < "$RUNNER_TEMP/ks.b64")"
+            base64 -d < "$RUNNER_TEMP/ks.b64" > "$KS" 2> "$RUNNER_TEMP/b64.err"
+            echo "base64 rc=$? err=$(cat "$RUNNER_TEMP/b64.err")"
+            echo "keystore bytes: $(wc -c < "$KS")"
             LIST="$RUNNER_TEMP/keystore-list.txt"
-            if keytool -list -keystore "$KS" -storetype PKCS12 -storepass "$PASS_YAMAN" > "$LIST" 2>/dev/null; then
-              KSTYPE=PKCS12
-            else
-              keytool -list -keystore "$KS" -storepass "$PASS_YAMAN" > "$LIST"
-              KSTYPE="$(grep -i '^Keystore type' "$LIST" | awk '{print $3}')"
-            fi
-            cat "$LIST"
-            ALIAS="$(grep -i 'PrivateKeyEntry' "$LIST" | head -1 | awk -F',' '{print $1}' | tr -d ' ')"
-            if [ -z "$ALIAS" ]; then echo "no private key entry found"; exit 1; fi
+            keytool -list -v -keystore "$KS" -storepass "$PASS_YAMAN" > "$LIST" 2>&1
+            echo "keytool rc=$?"
+            head -25 "$LIST"
+            KSTYPE="$(grep -i 'Keystore type' "$LIST" | head -1 | sed 's/.*: //' | tr -d ' \r')"
+            ALIAS="$(grep -i 'Alias name' "$LIST" | head -1 | sed 's/.*Alias name: //' | tr -d ' \r')"
+            echo "KSTYPE=$KSTYPE ALIAS=$ALIAS"
             APKSIGNER="$(find "$ANDROID_HOME" /usr/local/lib/android /opt/android-sdk -name apksigner -type f 2>/dev/null | sort -V | tail -1)"
-            echo "APKSIGNER=$APKSIGNER KSTYPE=$KSTYPE ALIAS=$ALIAS"
-            "$APKSIGNER" sign --ks "$KS" --ks-type "$KSTYPE" --ks-key-alias "$ALIAS" --ks-pass env:PASS_YAMAN --key-pass env:PASS_YAMAN --out out/Yaman-TV-0.3.1-signed.apk "$APK"
-            "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.1-signed.apk | tee out/verify.txt
-            rm -f "$APK"
+            echo "APKSIGNER=$APKSIGNER"
+            if [ -n "$KSTYPE" ] && [ -n "$ALIAS" ] && [ -n "$APKSIGNER" ]; then
+              "$APKSIGNER" sign --ks "$KS" --ks-type "$KSTYPE" --ks-key-alias "$ALIAS" --ks-pass env:PASS_YAMAN --key-pass env:PASS_YAMAN --out out/Yaman-TV-0.3.1-signed.apk "$APK"
+              echo "apksigner sign rc=$?"
+              if [ -f out/Yaman-TV-0.3.1-signed.apk ]; then
+                "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.1-signed.apk | tee out/verify.txt
+                if [ "${PIPESTATUS[0]}" = "0" ]; then rm -f "$APK"; SIGNED=1; fi
+              fi
+            fi
           else
             echo "signing secrets missing: keeping the unsigned APK"
           fi
+          echo "SIGNED=$SIGNED WANT_SIGN=$WANT_SIGN"
+          ls -la out
           (cd out && sha256sum *.apk | tee SHA256SUMS)
+          if [ "$WANT_SIGN" = "1" ] && [ "$SIGNED" != "1" ]; then echo "signing failed, see log above"; exit 1; fi
 
       - name: Keep the APK in v0.3.1/android
         run: |
           set -euo pipefail
           mkdir -p v0.3.1/android
-          rm -f v0.3.1/android/*.apk v0.3.1/android/SHA256SUMS
+          rm -f v0.3.1/android/*.apk v0.3.1/android/SHA256SUMS v0.3.1/android/verify.txt
           ls -la out
           cp out/*.apk v0.3.1/android/
           cp out/SHA256SUMS v0.3.1/android/SHA256SUMS
+          [ -f out/verify.txt ] && cp out/verify.txt v0.3.1/android/verify.txt
           git config user.name "pally-bot"
           git config user.email "pally-bot@users.noreply.github.com"
           git add -A v0.3.1/android
