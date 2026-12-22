@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pp.ua.yamanclean.ModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T03:33:20.548Z" hostname="modal" time="0.067">
+  <properties/>
+  <testcase name="catalog36StableIds" classname="pp.ua.yamanclean.ModelTest" time="0.013"/>
+  <testcase name="blockedFeedPaths" classname="pp.ua.yamanclean.ModelTest" time="0.0"/>
+  <testcase name="timeoutIsEightSecondsPerSource" classname="pp.ua.yamanclean.ModelTest" time="0.0"/>
+  <testcase name="historyOrderingAndFavorites" classname="pp.ua.yamanclean.ModelTest" time="0.015"/>
+  <testcase name="fatalSwitchesImmediatelyOldFrameIgnored" classname="pp.ua.yamanclean.ModelTest" time="0.003"/>
+  <testcase name="manualAndTerminalSingleSource" classname="pp.ua.yamanclean.ModelTest" time="0.0"/>
+  <testcase name="postRenderBufferDoesNotRotate" classname="pp.ua.yamanclean.ModelTest" time="0.0"/>
+  <testcase name="arabicLatinAndCountrySearch" classname="pp.ua.yamanclean.ModelTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pp.ua.yamanclean.BrowseTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-12-22T03:32:32.207Z" hostname="modal" time="34.382">
+  <properties/>
+  <testcase name="settingsAppliesPersistsLanguageThemeAndVersionWithoutRestartingCurrentSession" classname="pp.ua.yamanclean.BrowseTest" time="15.943"/>
+  <testcase name="hardTimerAndTerminalAfterManualLastSource" classname="pp.ua.yamanclean.BrowseTest" time="1.022"/>
+  <testcase name="historyRequiresCurrentFirstFrame" classname="pp.ua.yamanclean.BrowseTest" time="1.175"/>
+  <testcase name="originalLogoPaletteIsOptionalAndSurvivesDayNightAndReopen" classname="pp.ua.yamanclean.BrowseTest" time="2.824"/>
+  <testcase name="screenshotsOfSparsePhoneAndControlsDuringFallback" classname="pp.ua.yamanclean.BrowseTest" time="1.125"/>
+  <testcase name="widesArePhysicallyOnRightInArabic" classname="pp.ua.yamanclean.BrowseTest" time="0.432"/>
+  <testcase name="tvFocusAndIntentAreSeparateFromPhoneLayoutInSameActivity" classname="pp.ua.yamanclean.BrowseTest" time="0.558"/>
+  <testcase name="expandedAndPipKeepSessionAndHideChrome" classname="pp.ua.yamanclean.BrowseTest" time="0.463"/>
+  <testcase name="replayIsSeparateAndDoesNotEnterHistory" classname="pp.ua.yamanclean.BrowseTest" time="0.421"/>
+  <testcase name="serversShowOnlyForMultipleSourcesAndFollowDirectChoiceAndFallback" classname="pp.ua.yamanclean.BrowseTest" time="0.934"/>
+  <testcase name="linkedBrandDrawablesHaveTrueTransparentMargins" classname="pp.ua.yamanclean.BrowseTest" time="0.278"/>
+  <testcase name="favoritesPersistAndCanRemove" classname="pp.ua.yamanclean.BrowseTest" time="0.708"/>
+  <testcase name="groupedOptionsKeepManualSourceAndQualityWhilePlaying" classname="pp.ua.yamanclean.BrowseTest" time="0.367"/>
+  <testcase name="lightBrowseKeepsRtlTargetsSelectionAndRemoteNavigation" classname="pp.ua.yamanclean.BrowseTest" time="1.397"/>
+  <testcase name="displayPanelsHideUnverifiedDevicesAndGateSystemHandoff" classname="pp.ua.yamanclean.BrowseTest" time="0.586"/>
+  <testcase name="transparentPlayerGearReplacesCaptionButtonAndOpensSameMenu" classname="pp.ua.yamanclean.BrowseTest" time="0.866"/>
+  <testcase name="inspectedLiveSectionWithoutStartingAnyProvider" classname="pp.ua.yamanclean.BrowseTest" time="0.337"/>
+  <testcase name="releaseOpensLiveWithSamplesInTheirOwnPackAndStableLabels" classname="pp.ua.yamanclean.BrowseTest" time="0.539"/>
+  <testcase name="startsWith36AndCategoriesAndSearchDoNotReplacePlayer" classname="pp.ua.yamanclean.BrowseTest" time="0.238"/>
+  <testcase name="tvDpadMovesBetweenTopServerRowAndBottomPlayback" classname="pp.ua.yamanclean.BrowseTest" time="0.371"/>
+  <testcase name="fallbackImmediatelyKeepsScreenAndThenHidesArc" classname="pp.ua.yamanclean.BrowseTest" time="0.285"/>
+  <testcase name="glyphsUseRealActionsAndChangeWithState" classname="pp.ua.yamanclean.BrowseTest" time="0.416"/>
+  <testcase name="liveAllowlistAndDirectoryAreStrictAndDoNotInheritFixtureReplay" classname="pp.ua.yamanclean.BrowseTest" time="0.246"/>
+  <testcase name="assetAndPlaylistContract" classname="pp.ua.yamanclean.BrowseTest" time="0.144"/>
+  <testcase name="narrowPhoneServerStripFitsAboveTheLoaderAndTransport" classname="pp.ua.yamanclean.BrowseTest" time="0.43"/>
+  <testcase name="withdrawnOrFailedCheckCannotOpenNetworkAndApprovedGateCanOpen" classname="pp.ua.yamanclean.BrowseTest" time="0.365"/>
+  <testcase name="iconTargetsFitInNarrowVideoAndTakeRtlPositions" classname="pp.ua.yamanclean.BrowseTest" time="0.469"/>
+  <testcase name="fullscreenRtlPhysicalLeftControlsVolumeAndRightControlsWindowBrightness" classname="pp.ua.yamanclean.BrowseTest" time="0.39"/>
+  <testcase name="tapRevealsAndHidesWithoutRestartOrPause" classname="pp.ua.yamanclean.BrowseTest" time="0.287"/>
+  <testcase name="phoneTransportAutoHidesAndDoesNotStopPlayback" classname="pp.ua.yamanclean.BrowseTest" time="0.296"/>
+  <testcase name="inlineGuideIsGoneWithNoGapButAvailableInsideOptions" classname="pp.ua.yamanclean.BrowseTest" time="0.46"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>
