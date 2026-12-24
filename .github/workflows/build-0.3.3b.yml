@@ -1,0 +1,83 @@
+name: Build Yaman TV 0.3.3b
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch the newest v033 source zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern 'v033-source.zip' --dir /tmp/src --clobber
+          ls -la /tmp/src
+          rm -rf YamanTV/0.3.3/source
+          mkdir -p YamanTV/0.3.3/source
+          unzip -q /tmp/src/v033-source.zip -d YamanTV/0.3.3/source
+          grep -n versionCode YamanTV/0.3.3/source/build.gradle
+          python3 -c "import json;d=json.load(open('YamanTV/0.3.3/source/channels.json'));print('channels',len(d['channels']),'servers',sum(len(c['servers']) for c in d['channels']))"
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A YamanTV/0.3.3/source
+          git diff --cached --quiet || (git commit -m "Yaman TV 0.3.3 source: merged names + Arabic sections" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
+      - name: Build
+        working-directory: YamanTV/0.3.3/source
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+      - name: Sign
+        env:
+          PASS_YAMAN: ${{ secrets.PASS_YAMAN }}
+          KEYSTORE_YAMAN_B64: ${{ secrets.KEYSTORE_YAMAN_B64 }}
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          cp YamanTV/0.3.3/source/build/outputs/apk/release/*.apk out/unsigned.apk
+          KS="$RUNNER_TEMP/k.keystore"
+          printf '%s' "$KEYSTORE_YAMAN_B64" | tr -d '\r\n ' | base64 -d > "$KS"
+          KSP=""
+          for cand in "$PASS_YAMAN" "$(printf '%s' "$PASS_YAMAN" | tr -d '\r\n')"; do
+            if keytool -list -keystore "$KS" -storepass "$cand" >/dev/null 2>&1; then KSP="$cand"; break; fi
+          done
+          KSTYPE=$(keytool -list -keystore "$KS" -storepass "$KSP" 2>/dev/null | grep -i 'Keystore type' | sed 's/.*: //' | tr -d ' \r')
+          ALIAS=$(keytool -list -keystore "$KS" -storepass "$KSP" 2>/dev/null | grep -i 'Alias name' | head -1 | sed 's/.*Alias name: //' | tr -d ' \r')
+          APKSIGNER=$(find "$ANDROID_HOME" -name apksigner -type f | sort -V | tail -1)
+          export KSP
+          "$APKSIGNER" sign --ks "$KS" --ks-type "$KSTYPE" --ks-key-alias "$ALIAS" --ks-pass env:KSP --key-pass env:KSP --out out/Yaman-TV-0.3.3-signed.apk out/unsigned.apk
+          "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.3-signed.apk > out/verify.txt 2>&1 || true
+          head -3 out/verify.txt
+          rm -f out/unsigned.apk
+          (cd out && sha256sum *.apk | tee SHA256SUMS)
+      - name: Store the APK in YamanTV/0.3.3/android
+        run: |
+          set -uo pipefail
+          mkdir -p YamanTV/0.3.3/android
+          rm -f YamanTV/0.3.3/android/*.apk YamanTV/0.3.3/android/SHA256SUMS YamanTV/0.3.3/android/verify.txt
+          cp out/* YamanTV/0.3.3/android/
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A YamanTV/0.3.3/android
+          if git diff --cached --quiet; then echo unchanged; else git commit -m "Yaman TV 0.3.3: signed APK (merged names, Arabic sections)" || true; git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true; git push origin HEAD || true; fi
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.3.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v0.3.3 out/*.apk out/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v0.3.3 out/*.apk out/SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "Yaman TV 0.3.3" --notes "11,162 channels / 13,214 servers, merged names, Arabic sections."
+          fi
