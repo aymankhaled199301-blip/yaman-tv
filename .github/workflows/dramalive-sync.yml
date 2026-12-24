@@ -42,21 +42,34 @@ jobs:
               raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
               return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
 
-          def post(path, obj, ctype='text/plain; charset=utf-8'):
+          def post_raw(path, obj, ctype='text/plain; charset=utf-8'):
               body = enc(obj).encode()
               h = dict(HDR)
               h['Content-Type'] = ctype
               h['Content-Length'] = str(len(body))
               req = urllib.request.Request(BASE + path, data=body, headers=h, method='POST')
               with urllib.request.urlopen(req, timeout=45) as r:
-                  return dec(r.read().decode('utf-8', 'replace'))
+                  raw = r.read().decode('utf-8', 'replace')
+                  print('RAW', path, 'status', r.status, 'len', len(raw), 'head', repr(raw[:200]))
+                  return raw
 
-          topics = post('glt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv'})
+          def post(path, obj, ctype='text/plain; charset=utf-8'):
+              return dec(post_raw(path, obj, ctype))
+
+          raw = post_raw('glt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv'})
+          try:
+              topics = dec(raw)
+          except Exception as e:
+              print('decrypt failed:', type(e).__name__, e)
+              print('raw tail:', repr(raw[-160:]))
+              raise SystemExit(1)
+
           tl = topics.get('live_topics') or topics.get('topics') or []
           if isinstance(tl, dict):
               tl = list(tl.values())
           print('topic count:', len(tl))
           seen = {}
+          ok_topics = 0
           for t in tl:
               tid = t.get('id_topic') or t.get('id') or t.get('topic')
               tname = t.get('name') or t.get('title') or str(tid)
@@ -67,6 +80,7 @@ jobs:
               except Exception as e:
                   print('topic failed', tid, type(e).__name__, e)
                   continue
+              ok_topics += 1
               chs = res.get('live') or []
               if isinstance(chs, dict):
                   chs = list(chs.values())
@@ -81,7 +95,7 @@ jobs:
                   seen[lid] = c
               print('topic', tid, '|', tname, '| channels', len(chs))
               time.sleep(0.15)
-          print('unique channels:', len(seen))
+          print('topics ok:', ok_topics, 'unique channels:', len(seen))
           os.makedirs('staging', exist_ok=True)
           json.dump({'count': len(seen), 'channels': list(seen.values())},
                     open('staging/dramalive.json', 'w'), ensure_ascii=False, indent=1)
