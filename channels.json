@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24T01:27:06Z",
+  "updated": "2026-12-24T07:30:25Z",
   "channels": [
     {
       "id": "elyssa-tv",
@@ -69,29 +69,6 @@
         {
           "name": "rtv.opensalerno.it",
           "stream": "https://rtv.opensalerno.it/hls/stream.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "toninhos-tv",
-      "name": "Toninhos TV (TV WEB)",
-      "aliases": [
-        "Toninhos TV",
-        "Toninhos"
-      ],
-      "section": "ثقافة ومجتمع",
-      "country": "البرازيل",
-      "company": "Toninhos TV",
-      "language": "pt",
-      "provider": "https://toninhos.tv.br/",
-      "live_page": "https://toninhos.tv.br/",
-      "directory_required": true,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "toninhos.tv.br",
-          "stream": "https://toninhos.tv.br/hls/stream.m3u8"
         }
       ]
     },
