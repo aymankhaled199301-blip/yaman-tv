@@ -1,0 +1,130 @@
+name: Resolve DramaLive stream URLs
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Max channels to resolve (0 = all)
+        required: false
+        default: '0'
+      threads:
+        description: Parallel requests
+        required: false
+        default: '24'
+
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve each channel to a playable stream
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+          THREADS: ${{ github.event.inputs.threads }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, os, uuid, re
+          from concurrent.futures import ThreadPoolExecutor
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
+          KEY = b'43fc9b1a3f854049'
+          CODE = '232425'
+          DEVICE = str(uuid.uuid4())
+          BASE = 'https://li.highperformanceconnect.shop/api/live/livedrama/v13.0.0/'
+          HDR = {
+              'Accept': '*/*',
+              'Accept-Language': 'en-US,en;q=0.9',
+              'Origin': 'https://web.dramalive.cc',
+              'Referer': 'https://web.dramalive.cc/',
+              'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+          }
+          BASE_FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE,
+              'device_api': 'chrome/158.0.0.0',
+              'version_name': 'web_241',
+              'language': 'en',
+              'timezone': 'Asia/Aden',
+              'device_type': 'pc',
+              'os_platform': 'web',
+              'os': 'linux',
+              'KEY_ACTIVATED_TYPE': CODE,
+              'store': 'web',
+              'isStoreVersion': True,
+              'isPremium': False,
+              'isCoupon_active': False,
+              'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+              'mainServer': 'https://main.fastconnections.online/api/live/livedrama/v13.0.0/',
+          }
+
+          def enc(obj):
+              iv = os.urandom(16)
+              ct = AES.new(KEY, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode(), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
+
+          def dec(text):
+              t = text.strip()
+              c, iv = t.split(':', 1)
+              raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+
+          def glasbi(cid):
+              body = dict(BASE_FIELDS)
+              body['id'] = cid
+              req = urllib.request.Request(BASE + 'glasbi', data=enc(body).encode(),
+                                           headers=dict(HDR, **{'Content-Type': 'text/plain; charset=utf-8'}), method='POST')
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return dec(r.read().decode('utf-8', 'replace'))
+
+          M3U8 = re.compile(r'https?://[^\s"\',]+?\.m3u8[^\s"\',]*', re.I)
+
+          def resolve(ch):
+              cid = ch.get('id')
+              out = {'id': cid, 'name': ch.get('name'), 'topic': ch.get('section'), 'streams': []}
+              try:
+                  res = glasbi(cid)
+              except Exception as e:
+                  out['error'] = type(e).__name__
+                  return out
+              live = res.get('live') or {}
+              blob = json.dumps(live, ensure_ascii=False)
+              found = []
+              for u in M3U8.findall(blob):
+                  if u not in found:
+                      found.append(u)
+              out['streams'] = found
+              if not found:
+                  out['agent'] = live.get('agent')
+              return out
+
+          data = json.load(open('staging/dramalive.json'))['channels']
+          limit = int(os.environ.get('LIMIT') or 0)
+          if limit:
+              data = data[:limit]
+          threads = int(os.environ.get('THREADS') or 24)
+          print('resolving', len(data), 'channels with', threads, 'threads')
+          results = []
+          ok = 0
+          with ThreadPoolExecutor(max_workers=threads) as pool:
+              for i, r in enumerate(pool.map(resolve, data), 1):
+                  results.append(r)
+                  if r['streams']:
+                      ok += 1
+                  if i % 500 == 0:
+                      print('done', i, 'with stream', ok, flush=True)
+          print('resolved', len(results), 'with stream', ok)
+          json.dump({'count': len(results), 'with_stream': ok, 'channels': results},
+                    open('staging/dramalive_urls.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add staging/dramalive_urls.json
+          git diff --cached --quiet || (git commit -m "DramaLive: stream URLs resolved" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
