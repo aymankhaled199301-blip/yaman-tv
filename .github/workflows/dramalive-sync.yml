@@ -16,12 +16,13 @@ jobs:
           set -euo pipefail
           pip install --quiet pycryptodome
           python3 - <<'PY'
-          import json, base64, urllib.request, time, os
+          import json, base64, urllib.request, time, os, uuid
           from Crypto.Cipher import AES
           from Crypto.Util.Padding import pad, unpad
 
           KEY = b'43fc9b1a3f854049'
           CODE = '232425'
+          DEVICE = str(uuid.uuid4())
           BASE = 'https://li.highperformanceconnect.shop/api/live/livedrama/v13.0.0/'
           HDR = {
               'Accept': '*/*',
@@ -42,7 +43,32 @@ jobs:
               raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
               return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
 
-          def post_raw(path, obj, ctype='text/plain; charset=utf-8'):
+          BASE_FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE,
+              'device_api': 'chrome/158.0.0.0',
+              'version_name': 'web_241',
+              'language': 'en',
+              'timezone': 'Asia/Aden',
+              'device_type': 'pc',
+              'os_platform': 'web',
+              'os': 'linux',
+              'KEY_ACTIVATED_TYPE': CODE,
+              'store': 'web',
+              'isStoreVersion': True,
+              'isPremium': False,
+              'isCoupon_active': False,
+              'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+              'mainServer': 'https://main.fastconnections.online/api/live/livedrama/v13.0.0/',
+          }
+
+          def body_for(extra):
+              b = dict(BASE_FIELDS)
+              b.update(extra)
+              return b
+
+          def post(path, obj, ctype='text/plain; charset=utf-8', show=False):
               body = enc(obj).encode()
               h = dict(HDR)
               h['Content-Type'] = ctype
@@ -50,51 +76,43 @@ jobs:
               req = urllib.request.Request(BASE + path, data=body, headers=h, method='POST')
               with urllib.request.urlopen(req, timeout=45) as r:
                   raw = r.read().decode('utf-8', 'replace')
-                  print('RAW', path, 'status', r.status, 'len', len(raw), 'head', repr(raw[:200]))
-                  return raw
+                  if show:
+                      print('RAW', path, 'status', r.status, 'len', len(raw), 'head', repr(raw[:120]))
+              return dec(raw)
 
-          def post(path, obj, ctype='text/plain; charset=utf-8'):
-              return dec(post_raw(path, obj, ctype))
-
-          raw = post_raw('glt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv'})
           try:
-              topics = dec(raw)
+              topics = post('glt', body_for({'type': 'tv'}), show=True)
           except Exception as e:
-              print('decrypt failed:', type(e).__name__, e)
-              print('raw tail:', repr(raw[-160:]))
+              print('glt failed:', type(e).__name__, e)
               raise SystemExit(1)
 
-          tl = topics.get('live_topics') or topics.get('topics') or []
-          if isinstance(tl, dict):
-              tl = list(tl.values())
+          tl = topics.get('live_topics') or []
           print('topic count:', len(tl))
           seen = {}
           ok_topics = 0
           for t in tl:
-              tid = t.get('id_topic') or t.get('id') or t.get('topic')
-              tname = t.get('name') or t.get('title') or str(tid)
+              tid = t.get('id_topic')
+              tname = t.get('name_topic') or str(tid)
               if not tid:
                   continue
               try:
-                  res = post('glbt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv', 'topic': tid}, 'application/json')
+                  res = post('glbt', body_for({'type': 'tv', 'topic': tid}), 'application/json')
               except Exception as e:
                   print('topic failed', tid, type(e).__name__, e)
                   continue
               ok_topics += 1
               chs = res.get('live') or []
-              if isinstance(chs, dict):
-                  chs = list(chs.values())
               for c in chs:
                   if not isinstance(c, dict):
                       continue
-                  lid = c.get('id_live') or c.get('id') or c.get('name')
+                  lid = c.get('id_live')
                   if not lid or lid in seen:
                       continue
                   c = dict(c)
                   c['topic_name'] = tname
                   seen[lid] = c
               print('topic', tid, '|', tname, '| channels', len(chs))
-              time.sleep(0.15)
+              time.sleep(0.12)
           print('topics ok:', ok_topics, 'unique channels:', len(seen))
           os.makedirs('staging', exist_ok=True)
           json.dump({'count': len(seen), 'channels': list(seen.values())},
