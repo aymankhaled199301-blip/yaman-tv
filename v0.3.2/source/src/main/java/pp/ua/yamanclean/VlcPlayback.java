@@ -108,12 +108,12 @@ final class VlcPlayback implements Playback {
     @Override public void toggle() {
         MediaPlayer p = active;
         if (p == null) return;
-        if (p.isPlaying()) p.setPause(true); else p.play();
+        if (p.isPlaying()) p.pause(); else p.play();
     }
 
     @Override public void pause() {
         MediaPlayer p = active;
-        if (p != null) p.setPause(true);
+        if (p != null) p.pause();
     }
 
     @Override public void seekStart() {
@@ -142,7 +142,6 @@ final class VlcPlayback implements Playback {
     /** تحرير موارد VLC عند إغلاق التطبيق. */
     void shutdown() {
         clear();
-        view.release();
         libVLC.release();
     }
 }
