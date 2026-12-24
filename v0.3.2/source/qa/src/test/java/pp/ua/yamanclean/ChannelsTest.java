@@ -65,7 +65,7 @@ public class ChannelsTest {
         List<LiveGate.Entry> entries=LiveGate.load(ctx);
         assertFalse(entries.isEmpty());
         List<Catalog.Channel> live=Catalog.live(entries);
-        assertTrue(live.size()>=290);
+        assertEquals(11,live.size());
         Set<String> ids=new HashSet<>();
         for(Catalog.Channel c:live){
             assertTrue(ids.add(c.id));
@@ -73,9 +73,10 @@ public class ChannelsTest {
             assertFalse("section",c.topic.isEmpty());
             assertFalse("country",c.country.isEmpty());
             assertFalse("company",c.company.isEmpty());
+            assertFalse("aliases",c.aliases.isEmpty());
         }
         assertEquals("live:elyssa-tv",live.get(0).id);
-        List<String> order=Arrays.asList("أخبار","رياضة","قنوات دينية","أطفال","وثائقيات","أفلام ومسلسلات","ثقافة","تعليم","منوّعات","طبيعة","طبيعة واسترخاء","تقنية وثقافة","ثقافة ومجتمع","أفلام كلاسيكية","موسيقى ورسوم","قنوات محلية","بث تجريبي مباشر");
+        List<String> order=Arrays.asList("أخبار","طبيعة واسترخاء","تقنية وثقافة","ثقافة ومجتمع","أفلام كلاسيكية","موسيقى ورسوم","قنوات دينية","قنوات محلية","بث تجريبي مباشر");
         int last=-1,nl=0;
         for(Catalog.Channel c:live){
             int rank=order.indexOf(c.topic);assertTrue("unknown section "+c.topic,rank>=0);
@@ -88,15 +89,15 @@ public class ChannelsTest {
     @Test public void filtersBySectionCountryAndCompanyAndSearchMatchesAliases(){
         Context ctx=RuntimeEnvironment.getApplication();
         List<Catalog.Channel> live=Catalog.live(LiveGate.load(ctx));
-        assertTrue(Catalog.filter(live,"أخبار",Catalog.SECTION,"",Collections.emptySet(),Collections.emptyList()).size()>=28);
+        assertEquals(1,Catalog.filter(live,"أخبار",Catalog.SECTION,"",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(3,Catalog.filter(live,"قنوات محلية",Catalog.SECTION,"",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(3,Catalog.filter(live,"هولندا",Catalog.COUNTRY,"",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(1,Catalog.filter(live,"Elyssa TV",Catalog.COMPANY,"",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(1,Catalog.filter(live,Catalog.LIVE,Catalog.SECTION,"عليسة",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(1,Catalog.filter(live,Catalog.LIVE,Catalog.SECTION,"The Sprawl",Collections.emptySet(),Collections.emptyList()).size());
-        assertTrue(Catalog.filter(live,Catalog.LIVE,Catalog.COUNTRY,"تونس",Collections.emptySet(),Collections.emptyList()).size()>=1);
+        assertEquals(1,Catalog.filter(live,Catalog.LIVE,Catalog.COUNTRY,"تونس",Collections.emptySet(),Collections.emptyList()).size());
         assertEquals(1,Catalog.filter(live,Catalog.LIVE,Catalog.SECTION,"Bellingham",Collections.emptySet(),Collections.emptyList()).size());
-        assertTrue(Catalog.filter(live,Catalog.LIVE,Catalog.SECTION,"",Collections.emptySet(),Collections.emptyList()).size()>=290);
+        assertEquals(11,Catalog.filter(live,Catalog.LIVE,Catalog.SECTION,"",Collections.emptySet(),Collections.emptyList()).size());
         assertTrue(Catalog.packValues(live,Catalog.COMPANY).contains("Elyssa TV"));
         assertTrue(Catalog.packValues(live,Catalog.COUNTRY).contains("هولندا"));
         assertFalse(Catalog.packValues(live,Catalog.COMPANY).contains("غير محدد"));

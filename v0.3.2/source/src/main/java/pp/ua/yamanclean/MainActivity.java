@@ -158,6 +158,7 @@ import java.util.concurrent.*;
         LinearLayout headings=line();browse.addView(headings,margin(d(44),0,4));TextView channelHeading=text(tr("القنوات"),television?16:15,INK,true);channelHeading.setPaddingRelative(d(4),0,0,0);headings.addView(channelHeading,new LinearLayout.LayoutParams(0,-1,1));packsControl=control(tr("الباقات ▾"),this::packsMenu);packsControl.setContentDescription(tr("خيارات ترتيب الباقات"));packsControl.setBackground(browseGroup(false));packsControl.setTextColor(INK);LinearLayout.LayoutParams gh=new LinearLayout.LayoutParams(d(packWidth()),-1);gh.setMarginStart(d(8));headings.addView(packsControl,gh);
         columns=line();browse.addView(columns,new LinearLayout.LayoutParams(-1,0,1));
         rows=column();GradientDrawable divider=new GradientDrawable();divider.setColor(BROWSE_RULE);divider.setSize(1,d(1));rows.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);rows.setDividerDrawable(divider);rows.setDividerPadding(d(7));channelScroll=new ScrollView(this);channelScroll.setFillViewport(false);channelScroll.setVerticalScrollBarEnabled(false);channelScroll.addView(rows);columns.addView(channelScroll,new LinearLayout.LayoutParams(0,-1,1));
+        channelScroll.setOnScrollChangeListener((v,sx,sy,osx,osy)->{if(rowRendered<rowList.size()&&channelScroll.getHeight()>0&&sy+channelScroll.getHeight()>=rows.getHeight()-800)appendRows(PAGE_SIZE,null);});
         groups=column();groupScroll=new ScrollView(this);groupScroll.setFillViewport(false);groupScroll.setVerticalScrollBarEnabled(false);groupScroll.setBackground(round(BROWSE_RAIL,14,0));groups.setPaddingRelative(d(4),d(3),d(4),d(3));groupScroll.addView(groups);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(d(packWidth()),-1);lp.setMarginStart(d(8));columns.addView(groupScroll,lp);
         footer=column();footLabel=text(footerText(),11,MUTED,false);footLabel.setGravity(Gravity.CENTER);footer.addView(footLabel,new LinearLayout.LayoutParams(-1,d(23)));footer.setGravity(Gravity.CENTER); 
         if(television){tvBody=line();root.addView(tvBody,new LinearLayout.LayoutParams(-1,0,1));LinearLayout.LayoutParams r=new LinearLayout.LayoutParams(0,-1,1.18f);r.setMarginEnd(d(16));tvBody.addView(stage,r);tvBody.addView(browse,new LinearLayout.LayoutParams(0,-1,1));}
@@ -171,7 +172,12 @@ import java.util.concurrent.*;
     }
     LinearLayout tvBody,browser,captions;
     boolean isTv(){UiModeManager m=(UiModeManager)getSystemService(UI_MODE_SERVICE);return (m!=null&&m.getCurrentModeType()==Configuration.UI_MODE_TYPE_TELEVISION)||getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK);}
-    Playback createPlayback(){return new LocalMedia(this);}
+    /** يختار المشغّل: VLC على الجهاز، وLocalMedia في الاختبارات الآلية (Robolectric). */
+    Playback createPlayback(){
+        boolean test="robolectric".equalsIgnoreCase(android.os.Build.FINGERPRINT)||"robolectric".equalsIgnoreCase(android.os.Build.PRODUCT);
+        if(test)return new LocalMedia(this);
+        try{return new VlcPlayback(this);}catch(Throwable t){return new LocalMedia(this);}
+    }
     int packWidth(){return television?(english?134:111):(english?112:91);}
     int videoHeight(){Configuration c=getResources().getConfiguration();int w=c.screenWidthDp>0?c.screenWidthDp:390;return television?Math.max(155,Math.min(200,Math.round((w-60)*.238f))):Math.max(128,Math.min(206,(w-28)*9/16));}
     void sizeScene(){boolean only=full||pip;int p=only?0:d(television?22:13);root.setPadding(p,only?0:d(television?12:4),p,only?0:d(3));header.setVisibility(only?View.GONE:View.VISIBLE);search.setVisibility(only?View.GONE:View.VISIBLE);browser.setVisibility(only?View.GONE:View.VISIBLE);footer.setVisibility(only?View.GONE:View.VISIBLE);captions.setVisibility(only?View.GONE:View.VISIBLE);
@@ -183,7 +189,7 @@ import java.util.concurrent.*;
     @Override public void onSaveInstanceState(Bundle b){b.putString("query",query);b.putString("group",group);b.putBoolean("countries",countries);super.onSaveInstanceState(b);}
     @Override protected void onStart(){super.onStart();stopping=false;}
     @Override protected void onStop(){super.onStop();if(pip)return;setPlayerTools(false,false);stopping=true;liveRequest++;checkingLive=false;cancelDeadline();player.clear();switcher.clear();secureLive(false);present();}
-    @Override protected void onDestroy(){cancelToolsTimer();liveRequest++;checks.shutdownNow();cancelDeadline();if(player!=null)player.clear();super.onDestroy();}
+    @Override protected void onDestroy(){cancelToolsTimer();liveRequest++;checks.shutdownNow();cancelDeadline();if(player instanceof VlcPlayback)((VlcPlayback)player).shutdown();else if(player!=null)player.clear();super.onDestroy();}
     @Override public void onBackPressed(){if(full){setFull(false);return;} if(toolsVisible){setPlayerTools(false,true);return;} if(!query.isEmpty()){search.setText("");return;}if(!group.equals(Catalog.LIVE)){setGroup(Catalog.LIVE,false);return;}super.onBackPressed();}
     void setFull(boolean value){if(full==value)return; hideKeyboard();full=value;setPlayerTools(television,true); if(!television)setRequestedOrientation(value?ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE:ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);getWindow().getDecorView().setSystemUiVisibility(value?5894:day?(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|(Build.VERSION.SDK_INT>=26?View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0)):0);sizeScene();}
     boolean canPip(){return !television&&(selected==null||selected.live==null)&&Build.VERSION.SDK_INT>=26&&(switcher.phase==Switcher.Phase.PLAYING||switcher.phase==Switcher.Phase.PAUSED||switcher.phase==Switcher.Phase.BUFFERING)&&getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE);}
@@ -236,7 +242,26 @@ import java.util.concurrent.*;
     String footerText(){return tr(group.equals(Catalog.LIVE)?"بث مباشر • للمشاهدة الخاصة":group.equals(Catalog.ALL)?"٣٦ عينة محلية • ليست قنوات مباشرة":"يمان TV • نسخة خاصة");}
     List<Catalog.Channel> listing(){return Catalog.filter(channels,group,dimension,query,saved,recent);}
     void drawGroups(){groups.removeAllViews();List<String> list=new ArrayList<>();list.add(Catalog.LIVE);list.add(Catalog.ALL);list.add(Catalog.FAV);list.add(Catalog.RECENT);list.addAll(Catalog.packValues(channels,dimension));for(String g:list){TextView tv=control(g.equals(Catalog.LIVE)?tr("بث مباشر"):tr(g),()->setGroup(g,television));tv.setContentDescription(tr("باقة ")+tr(g));tv.setSelected(g.equals(group));tv.setBackground(browseGroup(g.equals(group)));tv.setTextColor(g.equals(group)?ACCENT:INK);if(g.equals(Catalog.ALL))tv.setId(FIND_PACKAGE_ALL);tv.setNextFocusRightId(FIND_CHANNEL_FIRST);groups.addView(tv,margin(d(48),0,1));}}
-    void drawRows(String retainFocus){int y=channelScroll.getScrollY();rows.removeAllViews();List<Catalog.Channel> list=listing();for(int i=0;i<list.size();i++)addRow(list.get(i),i==0,retainFocus);if(list.isEmpty()){TextView empty=text(group.equals(Catalog.FAV)?tr("المفضلة فارغة"):tr("لا توجد نتائج"),13,MUTED,false);empty.setGravity(Gravity.CENTER);rows.addView(empty,margin(d(67),0,0));}channelScroll.scrollTo(0,y);}
+    /** عدد الصفوف التي تُرسم في الدفعة الواحدة ثم يزيد العدد مع النزول (قوائم بآلاف القنوات). */
+    static final int PAGE_SIZE=60;
+    List<Catalog.Channel> rowList=Collections.emptyList();
+    int rowRendered=0;
+    /** يرسم القنوات على دفعات: أول صفحة فوراً والباقي عند التمرير. */
+    void drawRows(String retainFocus){
+        int y=channelScroll.getScrollY();
+        rows.removeAllViews();
+        rowList=listing();
+        rowRendered=0;
+        appendRows(PAGE_SIZE,retainFocus);
+        if(rowList.isEmpty()){TextView empty=text(group.equals(Catalog.FAV)?tr("المفضلة فارغة"):tr("لا توجد نتائج"),13,MUTED,false);empty.setGravity(Gravity.CENTER);rows.addView(empty,margin(d(67),0,0));}
+        channelScroll.scrollTo(0,y);
+    }
+    /** يضيف الدفعة التالية من الصفوف. */
+    void appendRows(int count,String retainFocus){
+        int end=Math.min(rowList.size(),rowRendered+count);
+        for(int i=rowRendered;i<end;i++)addRow(rowList.get(i),i==0,retainFocus);
+        rowRendered=end;
+    }
     void addRow(Catalog.Channel c,boolean first,String retainFocus){boolean active=c==selected;LinearLayout row=line();row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);row.setGravity(Gravity.CENTER_VERTICAL);row.setPaddingRelative(d(2),0,d(2),0);row.setBackground(round(active?ROW_SELECTED:android.graphics.Color.TRANSPARENT,9,0));rows.addView(row,margin(d(television?53:50),0,0));
         boolean favorite=saved.contains(c.id);TextView star=control(favorite?"★":"☆",()->{if(!saved.remove(c.id))saved.add(c.id);prefs.edit().putStringSet("favorites",new HashSet<>(saved)).apply();drawRows(c.id+"-star");});star.setTextColor(favorite?ACCENT:MUTED);star.setTextSize(19);star.setTextDirection(View.TEXT_DIRECTION_LTR);star.setContentDescription((favorite?tr("إزالة من المفضلة "):tr("إضافة للمفضلة "))+channelTitle(c));star.setBackground(focusOnly());star.setNextFocusRightId(FIND_PLAY);row.addView(star,new LinearLayout.LayoutParams(d(television?50:48),-1));
         LinearLayout item=line();item.setGravity(Gravity.CENTER_VERTICAL);item.setFocusable(true);item.setFocusableInTouchMode(television);item.setBackground(focusOnly());item.setSelected(active);item.setContentDescription(tr("تشغيل ")+channelTitle(c));item.setOnClickListener(v->{startChannel(c);if(television)focusedRow(c.id);});if(first)item.setId(FIND_CHANNEL_FIRST);item.setTag(c.id);item.setNextFocusLeftId(FIND_PACKAGE_ALL);row.addView(item,new LinearLayout.LayoutParams(0,-1,1));
