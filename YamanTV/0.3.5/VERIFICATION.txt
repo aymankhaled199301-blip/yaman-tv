@@ -1,0 +1,28 @@
+Yaman TV 0.3.5 — ملف التحقق
+===========================
+
+الإصدار: 0.3.5 — versionCode 17 — المعرّف pp.ua.yamanclean — مخصص لأيمن وحده.
+APK: android/Yaman-TV-0.3.5-signed.apk (95,341,411 بايت) — موقّع بمفتاح أيمن
+SHA-256: 99a8fc64ce9f4c4ba5ee3b6a364a00c4dd68adf497f4c6592cea464396d62ff0
+
+ما تغير عن 0.3.4
+----------------
+1) فك تشفير ClearKey (ART وStarzPlay وDASH المشفّر)
+- ClearKeyPlayback.java جديد: يقرأ keys من channels.json، يحول kid:key إلى جواب MediaDrm JSON
+  {"keys":[{"kty":"oct","k":base64url(key),"kid":base64url(kid)}],"type":"temporary"}
+  ويبني جلسة ClearKey (DefaultDrmSessionManager مع C.CLEARKEY_UUID) ويشغل الـMPD عبر ExoPlayer + DASH.
+- إضافة اعتماد media3-exoplayer-dash 1.5.1.
+- القنوات العادية ما تمر منه؛ الصفحة كلها تكسب مسار VLC.
+
+2) PlayerRouter.java
+- موجّه يختار VLC للقنوات العادية وClearKeyPlayback للقنوات المشفرة (drm=clearkey + keys)،
+  والاثنان في حاوية واحدة ويظهر المناسب فقط. عند إغلاق الشاشة يُطلق الاثنين.
+- MainActivity: createPlayback يرجع PlayerRouter، وonDestroy ينادي shutdown.
+
+3) أرشيف الكود
+- الكود الكامل لـ0.3.5 محفوظ في YamanTV/0.3.5/source/ مع APK في android/ وهذا الملف.
+
+ملاحظات
+- 10 قنوات مشفرة بمفاتيحها (ART Aflam 1/2، STARZPLAY Sports 1/2/3، StarzPlay Golf، DAZN Ringside،
+  أبوظبي الرياضية 1/2، MBC Action، mbc مصر 2).
+- 11,173 قناة و13,256 سيرفر، 10,315 شعار.
