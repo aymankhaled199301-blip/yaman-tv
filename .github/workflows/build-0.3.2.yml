@@ -22,8 +22,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/assets/934610717" -o /tmp/v032.zip
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/496134777/assets" -o /tmp/assets.json
+          ASSET_URL=$(python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/assets.json'))
+          a = [x for x in d if x['name'].startswith('v032-source')]
+          a.sort(key=lambda x: x['id'])
+          print(a[-1]['url'])
+          PY
+          )
+          echo "asset: $ASSET_URL"
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "$ASSET_URL" -o /tmp/v032.zip
           ls -la /tmp/v032.zip
           rm -rf v0.3.2/source
           mkdir -p v0.3.2/source
@@ -33,7 +43,7 @@ jobs:
           git config user.name "pally-bot"
           git config user.email "pally-bot@users.noreply.github.com"
           git add v0.3.2/source
-          git diff --cached --quiet || (git commit -m "Yaman TV 0.3.2 source: VLC player, chunked channel list, 14k channels" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
+          git diff --cached --quiet || (git commit -m "Yaman TV 0.3.2 source update" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
       - name: Unit tests (JUnit + Robolectric)
         continue-on-error: true
         working-directory: v0.3.2/source
