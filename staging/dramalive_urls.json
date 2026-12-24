@@ -1,0 +1,356 @@
+{
+ "count": 50,
+ "with_stream": 0,
+ "channels": [
+  {
+   "id": null,
+   "name": "Bein S. 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Bein S. 2",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Al Aoula | قناة الاولى",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "2M | المغربية 2",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Arryadia 3 | الرياضية المغربية 3",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC 4 | ام بي سي 4",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC Bollywood |  ام بي سي بوليود",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Bein S. 3",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Al Mayadeen | الميادين",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Quran | القران الكريم",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC 2 | ام بي سي 2",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC 1 | ام بي سي 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Cartoon Network Arabia | كرتون نيتورك",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Bein S. News",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "National Geographic | ناشيونال جيوغرافيك",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Algeria 1 | الجزائر 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC 3 | ام بي سي 3",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC IRAQ | ام بي سي العراق",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Al Jadeed | الجديد",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Spacetoon | سبيس تون",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Aljazeera Ar | الجزيرة",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Ennahar TV | النهار تي في",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "NF ACTION 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Al Jazeera Now | الجزيرة الان",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Rotana Aflam Plus |  روتانا افلام بلس",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Aljazeera Ar 2 | 2 الجزيرة",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "One 1 | وان 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC 5 | ام بي سي 5",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "5 KIDS | كيدز 5",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Alwan 1 | الوان 1",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Rotana Cinema 2 | 2 روتانا سينما",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "National Geographic Wild | ناشيونال جيوغرافيك البرية",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Al Manar | المنار",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Rotana Cinema | روتانا سينما",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MTV Lebanon | ام تي في اللبنانية",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "El Heddaf TV | الهداف تي في",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "ART Aflam 1 | 1 ار تي افلام",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC Max | ام بي سي ماكس",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "ZEE Alwan | زي الوان",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Spacetoon Turkey | سبيس تون تركي",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Tom And Jerry | توم و جيري",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "MBC Drama | ام بي سي دراما",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Karameesh TV | كراميش",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Equidia",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Aflam | المغربية 7",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Bab Al Hara | باب الحارة",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Baraem | براعم",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Echorouk | الشروق",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Echorouk News | الشروق نيوز",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  },
+  {
+   "id": null,
+   "name": "Shahid Alsham | شاهد الشام",
+   "topic": null,
+   "streams": [],
+   "agent": null
+  }
+ ]
+}
