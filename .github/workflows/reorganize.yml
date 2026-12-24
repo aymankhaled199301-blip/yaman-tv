@@ -1,0 +1,34 @@
+name: Reorganize versions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move each version under YamanTV/<version>/
+        run: |
+          set -euo pipefail
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          mkdir -p YamanTV
+          for v in v0.3.0 v0.3.1 v0.3.2; do
+            if [ -d "$v" ]; then
+              git mv "$v" "YamanTV/${v#v}"
+              echo "moved $v -> YamanTV/${v#v}"
+            fi
+          done
+          sed -i 's#v0\.3\.2/source#YamanTV/0.3.2/source#g; s#v0\.3\.2/android#YamanTV/0.3.2/android#g' .github/workflows/build-0.3.2.yml .github/workflows/check-links.yml
+          git add -A
+          git commit -m "Reorganize: project folder YamanTV/<version>/ (APK, source, VERIFICATION)" || true
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD
+          git log --oneline -3
+          ls YamanTV
