@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=Yaman FM, O=Yaman, C=YE
+V3.0 Signer: certificate SHA-256 digest: 8597d7ba865671309240d1ed1400e8f33e494006b7c59439e8a77cba57ab5ceb
+V3.0 Signer: certificate SHA-1 digest: 3c590d3c760c2496c9ef0887dbd42061e44afc2c
+V3.0 Signer: certificate MD5 digest: 9b814459d2b207937ba210c0ef0144d5
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: fd8619f0390595b330e7d75cb95e17f550fc0b04c0d5f5b376f8c9994f2cdf42
+V3.0 Signer: public key SHA-1 digest: 60e7ee33126ccb03752a513c2346031d01b6440e
+V3.0 Signer: public key MD5 digest: 0f3dff84449e0a10fead6dbb3d358aea
