@@ -1,356 +1,753 @@
 {
- "count": 50,
- "with_stream": 0,
+ "count": 80,
+ "with_stream": 57,
  "channels": [
   {
-   "id": null,
+   "id": "live_tv_beinsport1",
    "name": "Bein S. 1",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_beinsport2",
    "name": "Bein S. 2",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_marrocow1",
    "name": "Al Aoula | قناة الاولى",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "double_redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_marrocow2",
    "name": "2M | المغربية 2",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8\\",
+    "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8\\",
+    "http://185.9.2.18/chid_218/mono.m3u8",
+    "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8\\",
+    "http://185.9.2.18/chid_218/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_morrowcowsport",
    "name": "Arryadia 3 | الرياضية المغربية 3",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://149.100.11.252:8000/play/a065/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbc4",
    "name": "MBC 4 | ام بي سي 4",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
+    "http://185.9.2.18/chid_377/mono.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8\\",
+    "https://shls-mbc4-prod-dub.shahid.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8\\",
+    "https://shls-masr-prod-dub.shahid.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8\\",
+    "https://mbc4-prod-dub-enc.edgenextcdn.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbcbolyod",
    "name": "MBC Bollywood |  ام بي سي بوليود",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8",
+    "http://185.9.2.18/chid_845/mono.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8\\",
+    "https://shls-mbcbollywood-prod-dub.shahid.net/out/v1/a79c9d7ef2a64a54a64d5c4567b3462a/index.m3u8\\",
+    "https://mbcbollywood-prod-dub-enc.edgenextcdn.net/out/v1/d5bbe570e1514d3d9a142657d33d85e6/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_beinsport3",
    "name": "Bein S. 3",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_almayadin",
    "name": "Al Mayadeen | الميادين",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
+    "http://185.9.2.18/chid_386/mono.m3u8",
+    "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_islamqurankareem",
    "name": "Quran | القران الكريم",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "double_redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_mbc2",
    "name": "MBC 2 | ام بي سي 2",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_375/mono.m3u8",
+    "http://185.9.2.18/chid_375/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbc1",
    "name": "MBC 1 | ام بي سي 1",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8",
+    "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8?aws.manifestfilter=video_height:144-576;video_codec:H264&video_height=144-576&video_codec=H264",
+    "http://185.9.2.18/chid_374/mono.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8\\",
+    "https://mbc-1-usa-ak.akamaized.net/out/v1/8c1ce74bfd0743aab1026ef5b2aecfa4/index.m3u8\\",
+    "https://mbc1-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8\\",
+    "https://d2ow8h651gs7dx.cloudfront.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8\\",
+    "https://mbc1-usa-enc.edgenextcdn.net/out/v1/8c1ce74bfd0743aab1026ef5b2aecfa4/index.m3u8\\",
+    "https://shls-mbc1na-prod-dub.shahid.net/out/v1/84ab37e99d6e4b16b33c6600f94f6ccb/index.m3u8\\",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8\\",
+    "https://shls-live-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_cartoonnetwork",
    "name": "Cartoon Network Arabia | كرتون نيتورك",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://149.100.11.252:8000/play/a056/index.m3u8",
+    "https://shls-cartoon-net-prod-dub.shahid.net/out/v1/dc4aa87372374325a66be458f29eab0f/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_beinsportnews",
    "name": "Bein S. News",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_nationaljeo",
    "name": "National Geographic | ناشيونال جيوغرافيك",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/national_geo/national_geo_hls_nd/index.m3u8",
+    "https://streamer1.qna.org.qa/148133202_live/148133202_63.sdp/playlist.m3u8",
+    "http://185.9.2.18/chid_597/mono.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_aljeria1",
    "name": "Algeria 1 | الجزائر 1",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://149.62.177.98:8000/play/a00i/index.m3u8",
+    "https://cdn02.hta.dz/abr_htatv/PROGRAMME_NATIONAL/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbc3",
    "name": "MBC 3 | ام بي سي 3",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
+    "http://185.9.2.18/chid_376/mono.m3u8",
+    "http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_3/index.m3u8",
+    "https://shls-mbc3-prod-dub.shahid.net/out/v1/d5bbe570e1514d3d9a142657d33d85e6/index.m3u8\\",
+    "https://mbc3-usa-enc.edgenextcdn.net/out/v1/8bbfec9446d84c9ea0dfa34edede6db9/index.m3u8\\",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8\\",
+    "https://mbc-3-usa-ak.akamaized.net/out/v1/8bbfec9446d84c9ea0dfa34edede6db9/index.m3u8\\",
+    "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbciraq",
    "name": "MBC IRAQ | ام بي سي العراق",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8\\",
+    "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8\\",
+    "https://iraq-prod-dub-enc.edgenextcdn.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_aljaded",
    "name": "Al Jadeed | الجديد",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_391/mono.m3u8",
+    "https://samaflix.com:12103/channel7/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_spacetoon",
    "name": "Spacetoon | سبيس تون",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-spacetoon/d8382fb9ab4b2307058f12c7ea90db54/index.m3u8",
+    "https://spacetoon-prod-dub-enc.edgenextcdn.net/out/v1/6240b773a3f34cca95d119f9e76aec02/index.m3u8",
+    "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_qataraljajeera",
    "name": "Aljazeera Ar | الجزيرة",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://live-hls-web-aja.getaj.net/AJA/03.m3u8\\",
+    "https://live-hls-web-aja.getaj.net/AJA/01.m3u8\\",
+    "https://live-hls-web-aja.getaj.net/AJA/06.m3u8\\",
+    "https://live-hls-web-aja.getaj.net/AJA/index.m3u8\\",
+    "https://live-hls-web-aja-gcp.thehlive.com/AJA/index.m3u8",
+    "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_algeriaelnahar",
    "name": "Ennahar TV | النهار تي في",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_1289/mono.m3u8",
+    "https://raw.githubusercontent.com/fraudiay79/strm/refs/heads/main/platforms/links/dz/ennahartv.m3u8\\",
+    "https://live20.bozztv.com/gin-36bay3/ga-ennahartv/index.m3u8\\",
+    "https://ennahar-live.dzsecurity.net/fullres/EnnaharTV_First/playlist.m3u8\\",
+    "https://ennahar-live.dzsecurity.net/fullsrc/EnnaharTV/chunks.m3u8\\",
+    "https://cdn02.hta.dz/abr_htatv/ENNAHAR_TV/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_netflixaction1",
    "name": "NF ACTION 1",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_faa15ecea6c7504c06970d3e4d8b9cc3",
    "name": "Al Jazeera Now | الجزيرة الان",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_rotanaaflam",
    "name": "Rotana Aflam Plus |  روتانا افلام بلس",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://cdn1.iptvcdn.tv/mcnc/ROTANA_AFLAMPLUS/playlist.m3u8?token=demo",
+    "https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/rotana-aflam-plus/master.m3u8\\",
+    "https://cdn1.iptvcdn.tv/mcnc/ROTANA_AFLAMPLUS/playlist.m3u8?token=demo\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_d5057e9359c21d97a931eeb4e2cf1c47",
    "name": "Aljazeera Ar 2 | 2 الجزيرة",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_9a5369624be1fa945cc78c45b2591475",
    "name": "One 1 | وان 1",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_mbc5",
    "name": "MBC 5 | ام بي سي 5",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
+    "http://185.9.2.18/chid_3788/mono.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8\\",
+    "https://shls-mbc5-prod-dub.shahid.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_2276b6b0c11c142e853d90ca36c54a89",
    "name": "5 KIDS | كيدز 5",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
    "name": "Alwan 1 | الوان 1",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_rotanacinema2",
    "name": "Rotana Cinema 2 | 2 روتانا سينما",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_290/mono.m3u8",
+    "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_live_tv_natgeowild",
    "name": "National Geographic Wild | ناشيونال جيوغرافيك البرية",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_almanar",
    "name": "Al Manar | المنار",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://edge.fastpublish.me/live/index.m3u8",
+    "https://edge.fastpublish.me/live/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_rotanacinema",
    "name": "Rotana Cinema | روتانا سينما",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_288/mono.m3u8",
+    "https://rotana.hibridcdn.net/rotananet/cinemamasr_net-7Y83PP5adWixDF93/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mtvleb",
    "name": "MTV Lebanon | ام تي في اللبنانية",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
+    "http://185.9.2.18/chid_387/mono.m3u8",
+    "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv_lebanon/live.livx/playlist.m3u8\\",
+    "https://hms.pfs.gdn/v1/broadcast/mtv/playlist.m3u8\\",
+    "https://shls-live-enc.edgenextcdn.net/out/v1/45ad6fbe1f7149ad9f05f8aefc38f6c0/index.m3u8\\",
+    "https://hms.pfs.gdn/hms/v1/stream/mtv.m3u8?token=m67zo\\",
+    "https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_aljeriaelheddaf",
    "name": "El Heddaf TV | الهداف تي في",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://live.eighty-eight.tv:7770/elheddaf1/index.m3u8\\",
+    "https://cdn02.hta.dz/abr_htatv/EL_HEDDAF_TV/playlist.m3u8\\",
+    "https://live.elheddaftv.com:8081/elheddaftv/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_artaflam1",
    "name": "ART Aflam 1 | 1 ار تي افلام",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_mbcmax",
    "name": "MBC Max | ام بي سي ماكس",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_379/mono.m3u8"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_zeealwan",
    "name": "ZEE Alwan | زي الوان",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_new_auto_e7c9ed111655b4f7626cb2f678de3096",
    "name": "Spacetoon Turkey | سبيس تون تركي",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://live-tr-next.spacetoongo.com/ST_TR_NEXT/hls/h7qefeiwfbjn1.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_new_auto_60064120b6da2538130a7724bf907a4e",
    "name": "Tom And Jerry | توم و جيري",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://183.giatvcdn.com/giatvplayout7/giatv-208314/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_mbcdrama",
    "name": "MBC Drama | ام بي سي دراما",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8",
+    "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "http://185.9.2.18/chid_382/mono.m3u8",
+    "https://mbc1-enc.edgenextcdn.net/out/v1/b0b3a0e6750d4408bb86d703d5feffd1/index.m3u8\\",
+    "https://mbcdrama-usa-enc.edgenextcdn.net/out/v1/876f960feec24a8aba9e9d3f9023174b/index.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_jordankaramish",
    "name": "Karameesh TV | كراميش",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_new_auto_5b9578f534b633404d5d81ec031544c9",
    "name": "Equidia",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/equidia/live2.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_marrocow7",
    "name": "Aflam | المغربية 7",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_new_auto_2cf6c1e0a0970efb1cc04a5e791aa191",
    "name": "Bab Al Hara | باب الحارة",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_e226f979ad3573b86043ba6ca4a3c0b9",
    "name": "Baraem | براعم",
-   "topic": null,
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
   },
   {
-   "id": null,
+   "id": "live_tv_aljeriaalshrouq",
    "name": "Echorouk | الشروق",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://raw.githubusercontent.com/fraudiay79/strm/refs/heads/main/platforms/links/dz/echorouktv.m3u8\\",
+    "https://live20.bozztv.com/gin-36bay3/ga-echorouktv/index.m3u8\\",
+    "https://hls-distrib-rlb1.dzsecurity.net/live/EchoroukTV/playlist.m3u8?e=&token=\\",
+    "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/dzflix/echorouktv.m3u8\\",
+    "https://cdn02.hta.dz/abr_htatv/Echorouk_TV_HD/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_aljershoroqnews",
    "name": "Echorouk News | الشروق نيوز",
-   "topic": null,
-   "streams": [],
-   "agent": null
+   "topic": "Most watched",
+   "streams": [
+    "https://raw.githubusercontent.com/fraudiay79/strm/refs/heads/main/platforms/links/dz/echorouknews.m3u8\\",
+    "https://live20.bozztv.com/gin-36bay3/ga-echorouknews/index.m3u8\\",
+    "https://hls-distrib-rlb1.dzsecurity.net/live/EchoroukNews/playlist.m3u8?e=&token=\\",
+    "https://bledflix-echorouk-news.b-cdn.net/master.m3u8\\",
+    "https://raw.githubusercontent.com/ipstreet312/freeiptv/master/ressources/dzflix/echorouknews.m3u8\\",
+    "https://cdn02.hta.dz/abr_htatv/ECHOROUK_NEWS/playlist.m3u8\\"
+   ]
   },
   {
-   "id": null,
+   "id": "live_tv_panel_0774d8498da2b3f93371173c45dc9fad",
    "name": "Shahid Alsham | شاهد الشام",
-   "topic": null,
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264"
+   ]
+  },
+  {
+   "id": "live_tv_mbcaction",
+   "name": "MBC Action | ام بي سي أكشن",
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_378/mono.m3u8"
+   ]
+  },
+  {
+   "id": "live_tv_disneychannel",
+   "name": "Disney Channel | ديزني",
+   "topic": "Most watched",
    "streams": [],
-   "agent": null
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_panel_f09fffddf32a7988966fb69adb5bc5b9",
+   "name": "Alsuria | السورية",
+   "topic": "Most watched",
+   "streams": [
+    "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_iraqnews",
+   "name": "Al Iraqiya News | العراقية الاخبارية",
+   "topic": "Most watched",
+   "streams": [
+    "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+    "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_rotanaclassic",
+   "name": "Rotana Classic | روتانا كلاسيك",
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_286/mono.m3u8",
+    "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8\\",
+    "https://rotana.hibridcdn.net/rotananet/classical_net-7Y83PP5adWixDF93/playlist.m3u8\\",
+    "https://bcovlive-a.akamaihd.net/0debf5648e584e5fb795c3611c5c0252/eu-central-1/6057955906001/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_panel_1d856fd8a51137df7b0619ab52ab6c66",
+   "name": "MBC Shahid Sports 1 | ام بي سي شاهد الرياضية 1",
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8"
+   ]
+  },
+  {
+   "id": "live_tv_mbcmsr",
+   "name": "MBC Masr 1 |  ام بي سي مصر 1",
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8",
+    "http://185.9.2.18/chid_742/mono.m3u8",
+    "https://shls-masr-prod-dub.shahid.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8\\",
+    "https://mbc1-enc.edgenextcdn.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8\\",
+    "https://shls-live-enc.edgenextcdn.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8\\",
+    "https://masr-usa-enc.edgenextcdn.net/out/v1/5fcaf05b5cd64b3cb4a969e0470080c8/index.m3u8\\",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8\\",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_panel_7e11728e99f5c374a09ac1fb5c4dcbd1",
+   "name": "Alquran | القرآن",
+   "topic": "Most watched",
+   "streams": [
+    "https://ktvlive.online/stream/hls/ch1.m3u8",
+    "https://ktvlive.online/stream/hls/ch1.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_AlgerrieCanal",
+   "name": "Algeria 2 | الجزائر 2",
+   "topic": "Most watched",
+   "streams": [
+    "http://185.9.2.18/chid_347/mono.m3u8",
+    "http://69.64.57.208/canalalgerie/playlist.m3u8",
+    "http://162.212.179.33/dvrfl05/gin-canalalgerie/index.m3u8",
+    "http://69.64.57.208/canalalgerie/playlist.m3u8\\",
+    "http://162.212.179.33/dvrfl05/gin-canalalgerie/index.m3u8\\",
+    "http://149.62.177.98:8000/play/a01s/index.m3u8",
+    "https://cdn02.hta.dz/abr_htatv/CANAL_ALGERIE/playlist.m3u8\\",
+    "http://185.9.2.18/chid_347/index.m3u8"
+   ]
+  },
+  {
+   "id": "live_tv_tuniswatanya1",
+   "name": "Watania 1 | الوطنية التونسية 1",
+   "topic": "Most watched",
+   "streams": [
+    "http://live.watania1.tn:1935/live/watanya1.stream/playlist.m3u8",
+    "https://fl1002.bozztv.com/ga-elwatania1/index.m3u8\\",
+    "https://new.cache-stream.workers.dev/stream/UCdvWVsmQBROkgcGzVep73oA/live.m3u8\\",
+    "https://ythls.armelin.one/channel/UCdvWVsmQBROkgcGzVep73oA.m3u8\\",
+    "http://live.watania1.tn:1935/live/watanya1.stream/playlist.m3u8\\",
+    "https://stream.castr.com/62c18c3f14d09a0b7e5355a5/live_1b36cfb0ba2411ee9700956e0f7084c8/index.fmp4.m3u8\\",
+    "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_shahidarabicaction1",
+   "name": "Shahid ACTION 1",
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264"
+   ]
+  },
+  {
+   "id": "live_tv_murmediar",
+   "name": "Medi1TV Arabic | ميدي 1 تي في العربية",
+   "topic": "Most watched",
+   "streams": [
+    "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_mbcdramaplus",
+   "name": "MBC Drama Plus | ام بي سي دراما بلس",
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
+    "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8\\",
+    "https://shls-mbcplusdrama-prod-dub.shahid.net/out/v1/97ca0ce6fc6142f4b14c0a694af59eab/index.m3u8\\",
+    "https://mbcplusdrama-prod-dub-enc.edgenextcdn.net/out/v1/97ca0ce6fc6142f4b14c0a694af59eab/index.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_panel_9cf285f059320095b0217a35071f7960",
+   "name": "ANA SYRIA | انا سوريا",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_aljeria3",
+   "name": "Algeria 3 | الجزائر 3",
+   "topic": "Most watched",
+   "streams": [
+    "http://149.62.177.98:8000/play/a01z/index.m3u8",
+    "https://cdn02.hta.dz/abr_htatv/A3_HD/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_new_auto_62c2aaedfb32351b6cd4c64b7362000b",
+   "name": "TF1",
+   "topic": "Most watched",
+   "streams": [
+    "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_new_auto_544f98f1dc6de52f03315fdeb1b9afd9",
+   "name": "BBC Arabic | بي بي سي العربية",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "Mozilla"
+  },
+  {
+   "id": "live_tv_jordanrowea",
+   "name": "Roya TV | رؤيا",
+   "topic": "Most watched",
+   "streams": [
+    "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_tuniswatanya2",
+   "name": "Watania 2 | الوطنية التونسية 2",
+   "topic": "Most watched",
+   "streams": [
+    "http://live.watania2.tn:1935/live/watanya2.stream/playlist.m3u8",
+    "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR\\",
+    "https://fl1002.bozztv.com/ga-elwatania2/index.m3u8\\",
+    "https://new.cache-stream.workers.dev/stream/UCJW9gatYczI191TunQxMGbA/live.m3u8\\",
+    "https://ythls.armelin.one/channel/UCJW9gatYczI191TunQxMGbA.m3u8\\",
+    "http://live.watania2.tn:1935/live/watanya2.stream/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_netflixhorror1",
+   "name": "NF HORROR 1",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_AL24news",
+   "name": "AL24 News | قناة الجزائر الدولية",
+   "topic": "Most watched",
+   "streams": [
+    "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8",
+    "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+    "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8\\",
+    "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/playlist.m3u8\\",
+    "https://cdn02.hta.dz/abr_htatv/AL24_News/playlist.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_panel_df262d9c09a3cdd471628b53590d55dc",
+   "name": "MBC GEOGRAPHIC 1 | 1 ام بي سي جيوغرافيك",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_panel_e43224cf887042733e2caf1c4bfd15da",
+   "name": "USHUAIA TV",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_alkaas1",
+   "name": "Alkass 1 | الكاس 1",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_livematches_3b6eddac8924e98ed153219a228cf1b5DaddyLive",
+   "name": " Gaziantep FK ð¹ð·  x  BalÄ±kesirspor ð¹ð·",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_lana",
+   "name": "Lana | لنا",
+   "topic": "Most watched",
+   "streams": [
+    "https://cdn.streamlane.tv/hls/ltv/master.m3u8",
+    "https://cdn.bestream.io/ltv1/ltv1.m3u8",
+    "http://185.9.2.18/chid_6308/mono.m3u8",
+    "https://cdn.streamlane.tv/hls/ltv/master.m3u8\\",
+    "https://p-ltv.akamaized.net/ltv/ltv.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_panel_722631e846d450cdfd7005236e983c36",
+   "name": "Shahid Aflam | شاهد افلام",
+   "topic": "Most watched",
+   "streams": [
+    "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264"
+   ]
+  },
+  {
+   "id": "live_tv_jsdec",
+   "name": "Aljazeera Documentary | الجزيرة الوثائقية",
+   "topic": "Most watched",
+   "streams": [
+    "https://live-hls-web-ajd-gcp.thehlive.com/AJD/index.m3u8",
+    "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8\\"
+   ]
+  },
+  {
+   "id": "live_tv_youtube_ca80731d946d4c0bb276baa6f8ce83ec",
+   "name": "Diana and Roma Friendly Family Stories for Children - Best Adventures",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
+  },
+  {
+   "id": "live_tv_youtube_8ef3d097a38e7826bdf997daa48b54d9",
+   "name": "🔴 Nordpol Live: Webcams aus der Weihnachtswerkstatt",
+   "topic": "Most watched",
+   "streams": [],
+   "agent": "redirect"
   }
  ]
 }
