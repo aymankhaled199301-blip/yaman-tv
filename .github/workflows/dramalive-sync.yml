@@ -16,76 +16,75 @@ jobs:
           set -euo pipefail
           pip install --quiet pycryptodome
           python3 - <<'PY'
-          import json, base64, urllib.request, time
+          import json, base64, urllib.request, time, os
           from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
           KEY = b'43fc9b1a3f854049'
           CODE = '232425'
           BASE = 'https://li.highperformanceconnect.shop/api/live/livedrama/v13.0.0/'
-          HDR = {'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) okhttp/4.9', 'Accept': '*/*'}
+          HDR = {
+              'Accept': '*/*',
+              'Accept-Language': 'en-US,en;q=0.9',
+              'Origin': 'https://web.dramalive.cc',
+              'Referer': 'https://web.dramalive.cc/',
+              'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+          }
 
-          def decrypt_text(t):
-              t = t.strip()
-              if t.startswith('"') and t.endswith('"'):
-                  t = json.loads(t)
-              if isinstance(t, str) and ':' in t:
-                  c, iv = t.split(':', 1)
-                  cipher = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv))
-                  out = cipher.decrypt(base64.b64decode(c))
-                  pad = out[-1]
-                  if 0 < pad <= 16:
-                      out = out[:-pad]
-                  return out.decode('utf-8', 'replace')
-              return t if isinstance(t, str) else json.dumps(t)
+          def enc(obj):
+              iv = os.urandom(16)
+              ct = AES.new(KEY, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode('utf-8'), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
 
-          def post(path, body):
-              req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), headers=HDR)
-              raw = urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace')
-              text = decrypt_text(raw)
-              try:
-                  return json.loads(text)
-              except Exception:
-                  print('non-json for', path, text[:300])
-                  return {}
+          def dec(text):
+              t = text.strip()
+              c, iv = t.split(':', 1)
+              raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+
+          def post(path, obj, ctype='text/plain; charset=utf-8'):
+              body = enc(obj).encode()
+              h = dict(HDR)
+              h['Content-Type'] = ctype
+              h['Content-Length'] = str(len(body))
+              req = urllib.request.Request(BASE + path, data=body, headers=h, method='POST')
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  return dec(r.read().decode('utf-8', 'replace'))
 
           topics = post('glt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv'})
-          print('topics response keys:', list(topics)[:10] if isinstance(topics, dict) else type(topics))
-          tl = topics.get('topics') or topics.get('live') or topics.get('data') or []
+          tl = topics.get('live_topics') or topics.get('topics') or []
           if isinstance(tl, dict):
               tl = list(tl.values())
-          print('topic count', len(tl))
+          print('topic count:', len(tl))
           seen = {}
           for t in tl:
-              tid = t.get('id_topic') or t.get('id') or t.get('topic') or t.get('name')
+              tid = t.get('id_topic') or t.get('id') or t.get('topic')
               tname = t.get('name') or t.get('title') or str(tid)
               if not tid:
                   continue
               try:
-                  res = post('glbt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv', 'topic': tid})
+                  res = post('glbt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv', 'topic': tid}, 'application/json')
               except Exception as e:
-                  print('topic failed', tid, e)
+                  print('topic failed', tid, type(e).__name__, e)
                   continue
-              chs = res.get('live') or res.get('channels') or res.get('data') or []
+              chs = res.get('live') or []
               if isinstance(chs, dict):
                   chs = list(chs.values())
-              n = 0
               for c in chs:
                   if not isinstance(c, dict):
                       continue
                   lid = c.get('id_live') or c.get('id') or c.get('name')
-                  if not lid:
+                  if not lid or lid in seen:
                       continue
-                  if lid not in seen:
-                      c = dict(c)
-                      c['topic_name'] = tname
-                      seen[lid] = c
-                  n += 1
-              print('topic', tid, tname, 'channels', n)
-              time.sleep(0.2)
-          print('unique channels', len(seen))
-          out = list(seen.values())
-          import os
+                  c = dict(c)
+                  c['topic_name'] = tname
+                  seen[lid] = c
+              print('topic', tid, '|', tname, '| channels', len(chs))
+              time.sleep(0.15)
+          print('unique channels:', len(seen))
           os.makedirs('staging', exist_ok=True)
-          json.dump({'count': len(out), 'channels': out}, open('staging/dramalive.json', 'w'), ensure_ascii=False, indent=1)
+          json.dump({'count': len(seen), 'channels': list(seen.values())},
+                    open('staging/dramalive.json', 'w'), ensure_ascii=False, indent=1)
           PY
           git config user.name "pally-bot"
           git config user.email "pally-bot@users.noreply.github.com"
