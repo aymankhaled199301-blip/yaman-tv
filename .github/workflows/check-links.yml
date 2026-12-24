@@ -18,7 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, os, time, ssl, urllib.request, urllib.error, socket
+          import json, os, time, ssl, urllib.request, urllib.error, socket, urllib.parse
           from concurrent.futures import ThreadPoolExecutor
 
           SRC = 'v0.3.2/source/channels.json'
@@ -46,9 +46,10 @@ jobs:
               if not url.lower().startswith('http'):
                   out['status'] = 'not-http'
                   return out
+              safe = urllib.parse.quote(url, safe=":/?&=%#+~@[]!$&'()*;,=")
               for method in ('HEAD', 'GET'):
                   try:
-                      req = urllib.request.Request(url, method=method, headers={
+                      req = urllib.request.Request(safe, method=method, headers={
                           'User-Agent': UA, 'Accept': '*/*',
                           'Range': 'bytes=0-2047'})
                       with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
@@ -69,6 +70,8 @@ jobs:
                           return out
                   except (urllib.error.URLError, socket.timeout, OSError) as e:
                       out['status'] = type(e).__name__
+                  except Exception as e:
+                      out['status'] = 'error:' + type(e).__name__
               return out
 
           results = []
