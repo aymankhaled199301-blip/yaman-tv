@@ -1,0 +1,6456 @@
+{
+  "schema": 1,
+  "updated": "2026-12-24T10:47:22Z",
+  "channels": [
+    {
+      "id": "pita-al24news",
+      "name": "AL24News",
+      "aliases": [
+        "قناة AL24News الجزائرية"
+      ],
+      "section": "أخبار",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=al24news-server-0-5c8ysb"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=al24news"
+        }
+      ]
+    },
+    {
+      "id": "pita-7",
+      "name": "الشروق نيوز",
+      "aliases": [
+        "EchoroukNews الشروق نيوز"
+      ],
+      "section": "أخبار",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=echorouk_news"
+        }
+      ]
+    },
+    {
+      "id": "pita-asharq-news",
+      "name": "Asharq News",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/asharq-news-live.php"
+        }
+      ]
+    },
+    {
+      "id": "pita-111",
+      "name": "السعودية الآن",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=saudi_now"
+        }
+      ]
+    },
+    {
+      "id": "pita-113",
+      "name": "العربية الحدث",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alarabiya_alhadath1"
+        }
+      ]
+    },
+    {
+      "id": "pita-103",
+      "name": "القناة الإخبارية",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=ekhbariyatv"
+        }
+      ]
+    },
+    {
+      "id": "pita-128",
+      "name": "قناة الشرق",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=asharq_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-112",
+      "name": "قناة العربية",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alarabiya1"
+        }
+      ]
+    },
+    {
+      "id": "pita-124",
+      "name": "قناة الواقع",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/youtube.php?id=alwaqetv"
+        }
+      ]
+    },
+    {
+      "id": "pita-168",
+      "name": "الشرقية الاخبارية",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=charkiyanews1"
+        }
+      ]
+    },
+    {
+      "id": "pita-159",
+      "name": "العراقية الاخبارية",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aliraqya_news"
+        }
+      ]
+    },
+    {
+      "id": "pita-167",
+      "name": "تلفزيون الشرقية",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alsharqiya1"
+        }
+      ]
+    },
+    {
+      "id": "pita-24-x",
+      "name": "تلفزيون عراق 24",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=iraq24hd"
+        }
+      ]
+    },
+    {
+      "id": "pita-153",
+      "name": "قناة اي نيوز",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=i_news"
+        }
+      ]
+    },
+    {
+      "id": "elyssa-tv",
+      "name": "Elyssa TV | قناة عليسة الإخبارية",
+      "aliases": [
+        "Elyssa TV",
+        "قناة عليسة الإخبارية",
+        "عليسة"
+      ],
+      "section": "أخبار",
+      "country": "تونس",
+      "company": "Elyssa TV",
+      "language": "ar",
+      "provider": "https://elyssatv.com/about/",
+      "live_page": "https://elyssatv.com/live",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.elyssatv.com",
+          "stream": "https://tv.elyssatv.com/live/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-cnews",
+      "name": "CNEWS",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=cnews-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-qahera-news",
+      "name": "Al Qahera News",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alqahera_news"
+        }
+      ]
+    },
+    {
+      "id": "pita-extra-news",
+      "name": "Extra News",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=cbc_extranews"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-news",
+      "name": "Nile News",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_news"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-ghad-tv",
+      "name": "Al Ghad TV",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=al-ghad-tv-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-mayadeen",
+      "name": "Al Mayadeen",
+      "aliases": [
+        "Almayadeen"
+      ],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=al-mayadeen-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-bbc",
+      "name": "BBC العربية",
+      "aliases": [
+        "قناة BBC العربية"
+      ],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bbc-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-dw-arabic-tv",
+      "name": "DW Arabic TV",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=dw-arabic-tv-server-1-2"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=dwtvarabia"
+        }
+      ]
+    },
+    {
+      "id": "pita-france-24-arabic",
+      "name": "France 24 Arabic",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=france-24-arabic-br4v0o"
+        }
+      ]
+    },
+    {
+      "id": "pita-rt",
+      "name": "RT روسيا اليوم",
+      "aliases": [],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rt-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-193",
+      "name": "التلفزيون العربي",
+      "aliases": [
+        "Alaraby TV"
+      ],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=server-1-24741d"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=alarabytv"
+        }
+      ]
+    },
+    {
+      "id": "pita-185",
+      "name": "الجزيرة",
+      "aliases": [
+        "قناة الجزيرة الإخبارية"
+      ],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=server-1-7b87bd"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=server-2-7e87c1"
+        }
+      ]
+    },
+    {
+      "id": "pita-192",
+      "name": "المنار",
+      "aliases": [
+        "قناة المنار"
+      ],
+      "section": "أخبار",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 2",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=manartv3"
+        }
+      ]
+    },
+    {
+      "id": "pita-ksa-sports-1",
+      "name": "KSA Sports 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=saudi_sport"
+        }
+      ]
+    },
+    {
+      "id": "pita-ksa-sports-2",
+      "name": "KSA Sports 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=saudi_sport2"
+        }
+      ]
+    },
+    {
+      "id": "pita-ksa-sports-3",
+      "name": "KSA Sports 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=saudi_sport3"
+        }
+      ]
+    },
+    {
+      "id": "pita-ksa-sports-4",
+      "name": "KSA Sports 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=saudi_sport4"
+        }
+      ]
+    },
+    {
+      "id": "pita-160",
+      "name": "العراقية الرياضية",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aliraqya_sport"
+        }
+      ]
+    },
+    {
+      "id": "pita-l-equipe",
+      "name": "L'Equipe",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=l-equipe-server-0-2"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/l_equipe/live.livx/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-ajyal-tv",
+      "name": "Ajyal TV",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ajyal-tv-8piakw"
+        }
+      ]
+    },
+    {
+      "id": "pita-248",
+      "name": "السلام",
+      "aliases": [
+        "قناة السلام الفلسطينية"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-97l80w"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=salam_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-1-x-x",
+      "name": "الفجر 1",
+      "aliases": [
+        "قناة الفجر الفلسطينية الأولى"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alfajertv"
+        }
+      ]
+    },
+    {
+      "id": "pita-2-x-x",
+      "name": "الفجر 2",
+      "aliases": [
+        "قناة الفجر الفلسطينية الثانية"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alfajertv2"
+        }
+      ]
+    },
+    {
+      "id": "pita-3-x",
+      "name": "الفجر 3",
+      "aliases": [
+        "قناة الفجر الفلسطينية الثالثة"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alfajertv3"
+        }
+      ]
+    },
+    {
+      "id": "pita-4-x",
+      "name": "الفجر 4",
+      "aliases": [
+        "قناة الفجر الفلسطينية الرابعة"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alfajertv4"
+        }
+      ]
+    },
+    {
+      "id": "pita-5-x",
+      "name": "الفجر 5",
+      "aliases": [
+        "قناة الفجر الفلسطينية الخامسة"
+      ],
+      "section": "رياضة",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alfajertv5"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-sport",
+      "name": "Nile Sport",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nilesport"
+        }
+      ]
+    },
+    {
+      "id": "pita-on-sport",
+      "name": "ON Sport",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=on_sport"
+        }
+      ]
+    },
+    {
+      "id": "pita-on-time-sports-1",
+      "name": "On Time Sports 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=on_time_sports1"
+        }
+      ]
+    },
+    {
+      "id": "pita-on-time-sports-2",
+      "name": "On Time Sports 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=on_time_sports2"
+        }
+      ]
+    },
+    {
+      "id": "pita-zamalek-sports",
+      "name": "Zamalek Sports",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=zamalek"
+        }
+      ]
+    },
+    {
+      "id": "pita-ad-sport-1-hd",
+      "name": "AD SPORT 1 HD",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://vlcdc.org:80/lYG1EKR6m8/uXcRu8sQ2S/222"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-1-hd-server-1-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-ad-sport-2-hd",
+      "name": "AD SPORT 2 HD",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-2-hd-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-1",
+      "name": "Alkass 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-1-d233k2"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=one"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-2",
+      "name": "Alkass 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-2-4ahggy"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=two"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-3",
+      "name": "Alkass 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-3-ofpi1v"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=three"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-4",
+      "name": "Alkass 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-4-5tp6u9"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=four"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-5",
+      "name": "Alkass 5",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-5-4l92n1"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=five"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-6",
+      "name": "Alkass 6",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-6-t405qp"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=six"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-7",
+      "name": "Alkass 7",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-7-4hz4uu"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=seven"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkass-8",
+      "name": "Alkass 8",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alkass-8-kpr3wd"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/live/alkass-net.php?id=eight"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-1",
+      "name": "ALWAN SPORTS 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan-g9li8k"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-2",
+      "name": "ALWAN SPORTS 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan2-5avoqg"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan2-server2-knvmim"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-3",
+      "name": "ALWAN SPORTS 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan3-q8pw7s"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-4",
+      "name": "ALWAN SPORTS 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan4-bs080x"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-5",
+      "name": "ALWAN SPORTS 5",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan5-flsemp"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan5-server2-gz6bpc"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://andam.uk/ytlive/alwansport/index.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-alwan-sports-6",
+      "name": "ALWAN SPORTS 6",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alwan6-6g6zxl"
+        }
+      ]
+    },
+    {
+      "id": "pita-aso-sport",
+      "name": "ASO SPORT",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Fasosport.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-ava-sport",
+      "name": "AVA SPORT",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Favasport.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fsmall-mouse-6148.yusfhaval131.workers.dev%2Fchanles8%2Fplaylist.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-1",
+      "name": "Bein Sport 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora1/480p/index.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-server-1-0szom2"
+        },
+        {
+          "name": "Server 3",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 4 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-server-2-99ko5e"
+        },
+        {
+          "name": "Server 6",
+          "stream": "https://hls.goodgame.ru/hls/223869-video.m3u8"
+        },
+        {
+          "name": "Server 7",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein1-3od764"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-1-fr",
+      "name": "BEIN SPORT 1 FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-fr-server-2-klvd5v"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-fr-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-10",
+      "name": "Bein Sport 10",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_10_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 1 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_10_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 3",
+          "stream": "https://2cdn.syria-player.info/play.php?channel=bein10"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-2",
+      "name": "Bein Sport 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora2/480p/index.m3u8"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=kora2bein-tjlztx"
+        },
+        {
+          "name": "Server 3",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 4 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein2-kyqbtx"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-2-fr",
+      "name": "BEIN SPORT 2 FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-2-fr-server-2-awkgd1"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-2-fr-server-0"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-2-fr-server-1"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-3",
+      "name": "Bein Sport 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-ar-0re88x"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-frbein-sport-3-h1m8h7"
+        },
+        {
+          "name": "Server 2 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora3/480p/index.m3u8"
+        },
+        {
+          "name": "Server 3 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=kora3bein-nols9o"
+        },
+        {
+          "name": "Server 4",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 6",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein3-s47njx"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-3-fr",
+      "name": "BEIN SPORT 3 FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-fr-server1-ajem3m"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-fr-server2-7pfyuc"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-fr-5ppwbc"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-4",
+      "name": "Bein Sport 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-4-ar-ix2lrz"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-4-hfwecv"
+        },
+        {
+          "name": "Server 2 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora4/480p/index.m3u8"
+        },
+        {
+          "name": "Server 3 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=kora4bein-3uawcl"
+        },
+        {
+          "name": "Server 4",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 6",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein4-vqkin5"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-4-max-fr",
+      "name": "BEIN SPORT 4 MAX FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-4-fr-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-5",
+      "name": "Bein Sport 5",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-5-ar-nwndiv"
+        },
+        {
+          "name": "Server 2 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora5/480p/index.m3u8"
+        },
+        {
+          "name": "Server 3 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=kora5bein-quqamj"
+        },
+        {
+          "name": "Server 4",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 6",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein5-15zauc"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-5-max-fr",
+      "name": "BEIN SPORT 5 MAX FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-5-fr-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-6",
+      "name": "Bein Sport 6",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-6-ar-nsvl1k"
+        },
+        {
+          "name": "Server 2 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://kolos.354564.sbs/hls/kora6/480p/index.m3u8"
+        },
+        {
+          "name": "Server 3 SD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=kora6bein-4frk9p"
+        },
+        {
+          "name": "Server 4",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 5 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 6",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein6-6pgwor"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-7",
+      "name": "Bein Sport 7",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-7-ar-gphksf"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 3 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 4",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein7-oe8xct"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-8",
+      "name": "Bein Sport 8",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 2 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 3",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein8-xn9ext"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-9",
+      "name": "Bein Sport 9",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_hd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 2 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_fhd/tracks-v1a1/mono.ts.m3u8"
+        },
+        {
+          "name": "Server 3",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=syriabein9-sk04lc"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-global",
+      "name": "Bein Sport Global",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-global-czq8gl"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-global-server-2"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/tracks-v1a1/mono.m3u8"
+        },
+        {
+          "name": "Server 3 FHD",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_fhd/tracks-v1a1/mono.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-news",
+      "name": "Bein Sport News",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-news-uviea4"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-news-server2-k4j8lb"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sport-usa",
+      "name": "Bein Sport USA",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-usa-eseego"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sports-eng-xtra-720p",
+      "name": "Bein Sports ENG Xtra (720p)",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-eng-xtra-720p-hw76h5"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sports-xtra-1-ar",
+      "name": "Bein Sports Xtra 1 AR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-xtra-1-ar-0x3jzk"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-sports-xtra-2-ar",
+      "name": "Bein Sports Xtra 2 AR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-xtra-2-ar-79k7rt"
+        }
+      ]
+    },
+    {
+      "id": "pita-canal-sport",
+      "name": "CANAL+ SPORT",
+      "aliases": [
+        "CANAL+ SPORT 360"
+      ],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-server-2-6t45pd"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-server-1-6t2mvq"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-server-0"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-360-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-falcon-eye-1",
+      "name": "FALCON EYE 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Ffalcone1.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-falcon-eye-2",
+      "name": "FALCON EYE 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Ffalcone2.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-falcon-eye-3",
+      "name": "FALCON EYE 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ku/ku/mtv/mtv_sport/tracks-v1a1/mono.ts.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-irib-3",
+      "name": "IRIB 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=irib-3-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-irib-varzesh",
+      "name": "IRIB Varzesh",
+      "aliases": [
+        "IRIB VARZESH"
+      ],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=irib-varzesh-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-koora-sport",
+      "name": "Koora Sport",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://sportsoonline.click/channels/hd/hd4.php"
+        }
+      ]
+    },
+    {
+      "id": "pita-ligue-1",
+      "name": "ligue 1+",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ligue-1-48iufa"
+        }
+      ]
+    },
+    {
+      "id": "pita-nrt-sport",
+      "name": "NRT SPORT",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Fnrtsport.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-rmc-sport-1-fr",
+      "name": "RMC SPORT 1 FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-1-hd-fr-2h45tq"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-1-hd-fr-4gyjkh"
+        },
+        {
+          "name": "Server 2",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-1-fr-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-rmc-sport-2-fr",
+      "name": "RMC SPORT 2 FR",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-2-fr-hzgxnv"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-2-hd-fr-apn4dx"
+        }
+      ]
+    },
+    {
+      "id": "pita-rmc-sport-access",
+      "name": "Rmc sport Access",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-access-82jcis"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-1",
+      "name": "Sport 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_2_fhd%2Ftracks-v1a1%2Fmono.ts.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport1"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-2",
+      "name": "Sport 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport2"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-3",
+      "name": "Sport 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport3"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-4",
+      "name": "Sport 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport4"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-5",
+      "name": "Sport 5",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport5"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-6",
+      "name": "Sport 6",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_6_hd%2Ftracks-v1a1%2Fmono.ts.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport6"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-7",
+      "name": "Sport 7",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_7_hd%2Ftracks-v1a1%2Fmono.ts.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport7"
+        }
+      ]
+    },
+    {
+      "id": "pita-sport-8",
+      "name": "Sport 8",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch.html?id=sport8"
+        }
+      ]
+    },
+    {
+      "id": "pita-sports-shahid",
+      "name": "Sports Shahid",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Fmbc1.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-sports-shahid-2",
+      "name": "Sports Shahid 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://yusfstore.ai.studio/live/mbc2.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-sports-shahid-3",
+      "name": "Sports Shahid 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=https://yusfstore.ai.studio/live/mbc3.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-starzplaysport-1",
+      "name": "StarzPlaySport 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pl.matchlivehd.com/?dash_play=ef4fd4e637bcc135e39b7178"
+        }
+      ]
+    },
+    {
+      "id": "pita-thmanyah-1",
+      "name": "Thmanyah 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_1hevc/tracks-v1a1/mono.ts.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-thmanyah-2",
+      "name": "Thmanyah 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_2hevc/tracks-v1a1/mono.ts.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-thmanyah-3",
+      "name": "Thmanyah 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_3hevc/tracks-v1a1/mono.ts.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-256",
+      "name": "الشارقة الرياضية",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=al_sharjah_sport1"
+        }
+      ]
+    },
+    {
+      "id": "pita-2-x-x-x",
+      "name": "الشارقة الرياضية 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=al_sharjah_sport2"
+        }
+      ]
+    },
+    {
+      "id": "pita-international",
+      "name": "اقرأ International",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=iqraa_africa"
+        }
+      ]
+    },
+    {
+      "id": "pita-101",
+      "name": "السنة النبوية",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=suna_tv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-100",
+      "name": "القرآن الكريم",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-2akhqr"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=qoran_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-122",
+      "name": "قناة اقرأ",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-8novir"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=iqraa_arabic"
+        }
+      ]
+    },
+    {
+      "id": "pita-134",
+      "name": "قناة الحديث النبوي",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_hadeeth"
+        }
+      ]
+    },
+    {
+      "id": "pita-132",
+      "name": "قناة المجد",
+      "aliases": [
+        "المجد"
+      ],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=majid_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-131",
+      "name": "قناة المجد للقرآن الكريم",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_quran"
+        }
+      ]
+    },
+    {
+      "id": "pita-118",
+      "name": "قناة دعوة",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/daawah-live.php"
+        }
+      ]
+    },
+    {
+      "id": "pita-155",
+      "name": "قناة الرافدين",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alrafidain"
+        }
+      ]
+    },
+    {
+      "id": "pita-85",
+      "name": "الأقصى",
+      "aliases": [
+        "قناة الأقصى الفلسطينية"
+      ],
+      "section": "قنوات دينية",
+      "country": "فلسطين",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-hbcdey"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aqsatv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-azhari-tv",
+      "name": "Azhari TV",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=azharitv"
+        }
+      ]
+    },
+    {
+      "id": "restaurando-vidas",
+      "name": "Radio y TV Restaurando Vidas",
+      "aliases": [
+        "Restaurando Vidas",
+        "TV Restaurando Vidas"
+      ],
+      "section": "قنوات دينية",
+      "country": "غير محدد",
+      "company": "Restaurando Vidas",
+      "language": "es",
+      "provider": "https://tvrestaurandovidas.ovalcast.com/",
+      "live_page": "https://tvrestaurandovidas.ovalcast.com/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tvrestaurandovidas.ovalcast.com",
+          "stream": "https://tvrestaurandovidas.ovalcast.com/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-iqraa-quran",
+      "name": "Iqraa Quran",
+      "aliases": [],
+      "section": "قنوات دينية",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=iqraa-quran-w1gesk"
+        }
+      ]
+    },
+    {
+      "id": "pita-135",
+      "name": "قناة المجد العلمية",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_scientific"
+        }
+      ]
+    },
+    {
+      "id": "pita-138",
+      "name": "قناة بسمة",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_bassma"
+        }
+      ]
+    },
+    {
+      "id": "pita-139",
+      "name": "قناة تغاريد",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_taghreed"
+        }
+      ]
+    },
+    {
+      "id": "pita-137",
+      "name": "قناة روضة",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_rawda"
+        }
+      ]
+    },
+    {
+      "id": "pita-136",
+      "name": "قناة مجد للأطفال",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_kids"
+        }
+      ]
+    },
+    {
+      "id": "pita-4kids-tv-algeria",
+      "name": "4Kids_TV Algeria",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=4kids-tv-algeria-i8y37b"
+        }
+      ]
+    },
+    {
+      "id": "pita-amou-yazid-tv",
+      "name": "Amou Yazid TV",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=amou-yazid-tv-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-babytv-mena",
+      "name": "BabyTV MENA",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=babytv-mena-z7opa4"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-3",
+      "name": "MBC 3",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-3-server-0-2"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc3&title=MBC%203&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-spacetoon",
+      "name": "Spacetoon",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=spacetoon-server-0"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=spacetoon_live"
+        }
+      ]
+    },
+    {
+      "id": "pita-284",
+      "name": "أطفال ومواهب",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=server-0-33f3c5"
+        }
+      ]
+    },
+    {
+      "id": "pita-285",
+      "name": "براعم",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=baraem"
+        }
+      ]
+    },
+    {
+      "id": "pita-286",
+      "name": "جيم",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=jscc1"
+        }
+      ]
+    },
+    {
+      "id": "pita-287",
+      "name": "طيور الجنة",
+      "aliases": [],
+      "section": "أطفال",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=toyoraljanah"
+        }
+      ]
+    },
+    {
+      "id": "pita-141",
+      "name": "قناة المجد الطبيعية",
+      "aliases": [],
+      "section": "وثائقيات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_taabeaa"
+        }
+      ]
+    },
+    {
+      "id": "pita-133",
+      "name": "قناة المجد الوثائقية",
+      "aliases": [],
+      "section": "وثائقيات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_documentary"
+        }
+      ]
+    },
+    {
+      "id": "pita-24",
+      "name": "الوثائقية المصرية",
+      "aliases": [
+        "Alwathaeqya الوثائقية المصرية"
+      ],
+      "section": "وثائقيات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-a1w8tn"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alwathaeqya"
+        }
+      ]
+    },
+    {
+      "id": "pita-ad-nat-geo-hd",
+      "name": "AD NAT GEO HD",
+      "aliases": [],
+      "section": "وثائقيات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dnational_geo&title=AD%20NAT%20GEO%20HD&bare=1"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-nat-geo-hd-server-0-htfe7j"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-jazeera-documentary",
+      "name": "Al Jazeera Documentary",
+      "aliases": [],
+      "section": "وثائقيات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=al-jazeera-documentary-5tw2kf"
+        }
+      ]
+    },
+    {
+      "id": "pita-asharq-documentary",
+      "name": "Asharq Documentary",
+      "aliases": [],
+      "section": "وثائقيات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=asharq-documentary-bo05pl"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-action",
+      "name": "MBC Action",
+      "aliases": [
+        "MBC_ACTION"
+      ],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-3"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-drama",
+      "name": "MBC Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-drama-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-drama-2",
+      "name": "MBC Drama +2",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc_drama_plus&title=MBC%20Drama%20%2B2&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-max",
+      "name": "MBC Max",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc_max&title=MBC%20Max&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-126",
+      "name": "الأماكن دراما",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=alamakendrama"
+        }
+      ]
+    },
+    {
+      "id": "pita-tf1-series-films",
+      "name": "TF1 Series Films",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=tf1-series-films-s7a639"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-nahar-drama",
+      "name": "Al-Nahar Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nahar_drama1"
+        }
+      ]
+    },
+    {
+      "id": "pita-alhayat-drama",
+      "name": "Alhayat Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alhayat_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-cbc-drama",
+      "name": "CBC Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=cbc_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-dmc-drama",
+      "name": "dmc Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=dmc_drama_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-masr-drama",
+      "name": "MBC Masr Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-masr-drama-ecudad"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=mbc_masr_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-cinema",
+      "name": "Nile Cinema",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_cinema"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-drama",
+      "name": "Nile Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-on-drama",
+      "name": "ON Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=on_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-panorama-drama",
+      "name": "Panorama drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=panorama_drama"
+        }
+      ]
+    },
+    {
+      "id": "pita-panorama-drama-2",
+      "name": "Panorama drama 2",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=panorama_drama2"
+        }
+      ]
+    },
+    {
+      "id": "pita-panorama-film",
+      "name": "Panorama Film",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=panorama_film"
+        }
+      ]
+    },
+    {
+      "id": "pita-sada-elbalad-drama",
+      "name": "Sada Elbalad Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=sadadrama"
+        }
+      ]
+    },
+    {
+      "id": "pita-aflam",
+      "name": "Aflam",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=aflam-vzrj7t"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-movies-1-premiere",
+      "name": "Bein Movies 1 Premiere",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-1-premiere-720p-ojo18f"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-movies-2-action",
+      "name": "Bein Movies 2 Action",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-2-action-1w2j10"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-movies-3-drama",
+      "name": "Bein Movies 3 Drama",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-3-drama-6g1xko"
+        }
+      ]
+    },
+    {
+      "id": "pita-bein-movies-4-family",
+      "name": "Bein Movies 4 Family",
+      "aliases": [],
+      "section": "أفلام ومسلسلات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-4-family-ufgso1"
+        }
+      ]
+    },
+    {
+      "id": "pita-el-djazair-n1",
+      "name": "El Djazair N1",
+      "aliases": [
+        "Dzair TV"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=dzair_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-samira-tv",
+      "name": "Samira TV",
+      "aliases": [
+        "قناة Samira TV الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=samiratv"
+        }
+      ]
+    },
+    {
+      "id": "pita-1",
+      "name": "الأرضية الجزائرية",
+      "aliases": [
+        "قناة الأرضية الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=entv_algerie"
+        }
+      ]
+    },
+    {
+      "id": "pita-12",
+      "name": "البلاد الجزائرية",
+      "aliases": [
+        "قناة البلاد الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=elbilad1"
+        }
+      ]
+    },
+    {
+      "id": "pita-2",
+      "name": "الجزائرية الثالثة",
+      "aliases": [
+        "قناة الجزائرية الثالثة"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=link-nbe0x3"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=thalitha"
+        }
+      ]
+    },
+    {
+      "id": "pita-3",
+      "name": "الجزائرية الثانية",
+      "aliases": [
+        "قناة الجزائرية الثانية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=algerie"
+        }
+      ]
+    },
+    {
+      "id": "pita-4",
+      "name": "الجزائرية السادسة",
+      "aliases": [
+        "قناة الجزائرية السادسة"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=algerie6"
+        }
+      ]
+    },
+    {
+      "id": "pita-8",
+      "name": "الشروق تي في",
+      "aliases": [
+        "EchoroukHD الشروق تي في"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=echorouk_tvhd"
+        }
+      ]
+    },
+    {
+      "id": "pita-5",
+      "name": "الفجر الجزائرية",
+      "aliases": [
+        "قناة الفجر الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=el_fadjr_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-6",
+      "name": "النهار تي في",
+      "aliases": [
+        "Ennahar Tv النهار تي في"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=alnahartvnews"
+        }
+      ]
+    },
+    {
+      "id": "pita-11",
+      "name": "الهداف الجزائرية",
+      "aliases": [
+        "قناة الهداف الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/algeria_live.php?id=elheddaf"
+        }
+      ]
+    },
+    {
+      "id": "pita-one",
+      "name": "قناة الجزائرية ONE",
+      "aliases": [
+        "ONE الجزائرية"
+      ],
+      "section": "منوّعات",
+      "country": "الجزائر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=one-hgco4a"
+        }
+      ]
+    },
+    {
+      "id": "pita-alarabiya-business",
+      "name": "Alarabiya Business",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alarabiya_business"
+        }
+      ]
+    },
+    {
+      "id": "pita-alarabiya-english",
+      "name": "Alarabiya English",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=al_arabiya_english"
+        }
+      ]
+    },
+    {
+      "id": "pita-alarabiya-programs",
+      "name": "Alarabiya Programs",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=alarabiya_programs"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkhalijtv",
+      "name": "AlKhalijTV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=al_khalij"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-1",
+      "name": "MBC 1",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-1-server-0-2"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-1-server-1-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-2",
+      "name": "MBC 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc2&title=MBC%202&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-4",
+      "name": "MBC 4",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-4-server-0"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-5",
+      "name": "MBC 5",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc5&title=MBC%205&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-persia",
+      "name": "MBC Persia",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=mbc_persia"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-variety",
+      "name": "MBC Variety",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc_variety&title=MBC%20Variety&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-sbc-channel",
+      "name": "SBC Channel",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=sbc_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-102",
+      "name": "الأولى السعودية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=saudi_1"
+        }
+      ]
+    },
+    {
+      "id": "pita-110",
+      "name": "الثقافية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=saudi_thaqafiya"
+        }
+      ]
+    },
+    {
+      "id": "pita-120",
+      "name": "قناة الرسول",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alresoul"
+        }
+      ]
+    },
+    {
+      "id": "pita-130",
+      "name": "قناة الصحراء",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alsahraatv"
+        }
+      ]
+    },
+    {
+      "id": "pita-125",
+      "name": "قناة ايات",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=ayat_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-109",
+      "name": "قناة ذكريات",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=thikrayat_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-119",
+      "name": "قناة زاد",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=zad_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-121",
+      "name": "قناة صاد",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=ahl_alquran"
+        }
+      ]
+    },
+    {
+      "id": "pita-140",
+      "name": "قناة ماسة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channel.php?id=almajd_masa"
+        }
+      ]
+    },
+    {
+      "id": "pita-117",
+      "name": "قناة مكة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "السعودية",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=makkahtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-rabiaa-one",
+      "name": "Al Rabiaa one",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alrabiaa_one"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-rabiaa-two",
+      "name": "Al Rabiaa two",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/watchtv.php?id=alrabiaa_two"
+        }
+      ]
+    },
+    {
+      "id": "pita-ishtar-tv",
+      "name": "Ishtar TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=ishtartv"
+        }
+      ]
+    },
+    {
+      "id": "pita-kurdistantv",
+      "name": "KurdistanTV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=kurdistan_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-kurdsat-tv",
+      "name": "Kurdsat tv",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/live/channels.php?id=104"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-iraq",
+      "name": "MBC Iraq",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-iraq-server-0-x16e4f"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=mbciraq_tv_1"
+        }
+      ]
+    },
+    {
+      "id": "pita-rudaw-tv",
+      "name": "Rudaw TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=rudawtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-utv",
+      "name": "UTV العراق",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=utv_iraq"
+        }
+      ]
+    },
+    {
+      "id": "pita-156",
+      "name": "القناة التاسعة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alqanattv"
+        }
+      ]
+    },
+    {
+      "id": "pita-166",
+      "name": "قناة افاق",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=afaqtv_1"
+        }
+      ]
+    },
+    {
+      "id": "pita-177",
+      "name": "قناة الاتجاه",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aletejahtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-163",
+      "name": "قناة البغدادية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=albaghdadia1"
+        }
+      ]
+    },
+    {
+      "id": "pita-170",
+      "name": "قناة التغيير",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=taghier"
+        }
+      ]
+    },
+    {
+      "id": "pita-164",
+      "name": "قناة الرشيد",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alrasheedtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-165",
+      "name": "قناة السومرية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=alsumaria"
+        }
+      ]
+    },
+    {
+      "id": "pita-158",
+      "name": "قناة العراقية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aliraqya_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-169",
+      "name": "قناة الفرات",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alforat"
+        }
+      ]
+    },
+    {
+      "id": "pita-157",
+      "name": "قناة الفلوجة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alfallujah_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-180",
+      "name": "قناة المسرى",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=almasra"
+        }
+      ]
+    },
+    {
+      "id": "pita-171",
+      "name": "قناة الموصلية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=almawsleya"
+        }
+      ]
+    },
+    {
+      "id": "pita-174",
+      "name": "قناة ان ار تي",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nrt_tv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-181",
+      "name": "قناة بلادي",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=beladitv"
+        }
+      ]
+    },
+    {
+      "id": "pita-173",
+      "name": "قناة دجلة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=dijlahtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-176",
+      "name": "قناة زاكروس",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=zagrosnews"
+        }
+      ]
+    },
+    {
+      "id": "pita-154",
+      "name": "قناة سامراء",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=samarratv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-172",
+      "name": "هنا بغداد",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "العراق",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=honabaghdad"
+        }
+      ]
+    },
+    {
+      "id": "pita-2m-monde",
+      "name": "2M monde",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "المغرب",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3D2mmonde&title=Server%201&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-15",
+      "name": "الاولى المغربية",
+      "aliases": [
+        "الأولى المغربية"
+      ],
+      "section": "منوّعات",
+      "country": "المغرب",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/radiant.php?id=aloula1"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://snrt.player.easybroadcast.io/events/73_aloula_w1dqfwm"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=arryadia1"
+        }
+      ]
+    },
+    {
+      "id": "pita-16",
+      "name": "العيون",
+      "aliases": [
+        "AlAoula Laayoune"
+      ],
+      "section": "منوّعات",
+      "country": "المغرب",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=aloula1"
+        }
+      ]
+    },
+    {
+      "id": "pita-1-x",
+      "name": "الوطنية 1",
+      "aliases": [
+        "alWataniya الوطنية التونسية 1"
+      ],
+      "section": "منوّعات",
+      "country": "تونس",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=1-server-0-e1db42"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=watania1"
+        }
+      ]
+    },
+    {
+      "id": "pita-2-x",
+      "name": "الوطنية 2",
+      "aliases": [
+        "alWataniya الوطنية التونسية 2"
+      ],
+      "section": "منوّعات",
+      "country": "تونس",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=2-server-0-69e540"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=watania2"
+        }
+      ]
+    },
+    {
+      "id": "pita-arte",
+      "name": "ARTE",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=arte-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-chasse-et-p-che",
+      "name": "Chasse et pêche",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=chasse-et-pe-che-geapgm"
+        }
+      ]
+    },
+    {
+      "id": "pita-france-2",
+      "name": "France 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=france-2-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-france-3",
+      "name": "France 3",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=france-3-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-france-4",
+      "name": "France 4",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=france-4-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-france-5",
+      "name": "France 5",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=france-5-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-m6",
+      "name": "M6",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=m6-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-tf1",
+      "name": "TF1",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=tf1-yqeinw"
+        }
+      ]
+    },
+    {
+      "id": "pita-w9",
+      "name": "W9",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "فرنسا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=w9-server-0-2"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-ahly-tv",
+      "name": "Al Ahly TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alahly_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-masriyah",
+      "name": "Al Masriyah",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=almasriyah"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-nahar",
+      "name": "Al-Nahar",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nahar_tv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-nahar-life",
+      "name": "Al-Nahar Life",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nahar_life"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-rahma",
+      "name": "Al Rahma",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alrahma_1"
+        }
+      ]
+    },
+    {
+      "id": "pita-al-shams",
+      "name": "Al Shams",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alshamstv"
+        }
+      ]
+    },
+    {
+      "id": "pita-alfath-tv",
+      "name": "Alfath TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=alfath-tv-7071u7"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alfath_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-alghad-tv",
+      "name": "Alghad TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alghad_alarab"
+        }
+      ]
+    },
+    {
+      "id": "pita-alhadath-alyoum",
+      "name": "AlHadath Alyoum",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alhadath_alyoum"
+        }
+      ]
+    },
+    {
+      "id": "pita-alhayat-tv",
+      "name": "AlHayat TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alhayat_1"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkahera-walnas",
+      "name": "AlKahera WalNas",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alkaherawalnas1"
+        }
+      ]
+    },
+    {
+      "id": "pita-alkahera-walnas2",
+      "name": "AlKahera WalNas2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alkaherawalnas2"
+        }
+      ]
+    },
+    {
+      "id": "pita-alshoub-tv",
+      "name": "Alshoub TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=alshoobtv"
+        }
+      ]
+    },
+    {
+      "id": "pita-cbc-egypt",
+      "name": "CBC Egypt",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=cbc_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-cbc-sofra",
+      "name": "CBC Sofra",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=cbc_sofra"
+        }
+      ]
+    },
+    {
+      "id": "pita-cima-tv",
+      "name": "Cima TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=cima-tv-3fcv0n"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=cima"
+        }
+      ]
+    },
+    {
+      "id": "pita-dmc-live",
+      "name": "dmc Live",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=dmc_live_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-egyptian-tv",
+      "name": "Egyptian Tv",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=egyptian_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-el-sharq",
+      "name": "El Sharq",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=el-sharq-c3597u"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=elsharqtv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-elnas-tv",
+      "name": "Elnas TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=elnastv"
+        }
+      ]
+    },
+    {
+      "id": "pita-ertu-1",
+      "name": "ERTU 1",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=egypt_channel1"
+        }
+      ]
+    },
+    {
+      "id": "pita-ertu-2",
+      "name": "ERTU 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=al_thaniya"
+        }
+      ]
+    },
+    {
+      "id": "pita-extra-live",
+      "name": "Extra Live",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://www.elahmad.ru/tv/youtube.php?id=extralivetv"
+        }
+      ]
+    },
+    {
+      "id": "pita-maspero-zaman",
+      "name": "Maspero Zaman",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=MasperoZaman"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-masr",
+      "name": "MBC Masr",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-masr-server-0-2"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc_masr&title=Server%201&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mbc-masr-2",
+      "name": "MBC Masr 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pitadz14.github.io/PITA_Tv/watch-elahmad.html?url=https%3A%2F%2Fwww.elahmad.ru%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Dmbc_masr2&title=MBC%20Masr%202&bare=1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mehwar-tv",
+      "name": "Mehwar TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=elmehwar"
+        }
+      ]
+    },
+    {
+      "id": "pita-mekameleen",
+      "name": "Mekameleen",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mekameleen-zqjma8"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=mekameleen_tv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-mix-bel-araby",
+      "name": "Mix Bel Araby",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=mixbelaraby"
+        }
+      ]
+    },
+    {
+      "id": "pita-mix-bel-araby-1",
+      "name": "Mix Bel Araby 1",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=mix_bel_araby"
+        }
+      ]
+    },
+    {
+      "id": "pita-mix-one",
+      "name": "Mix one",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=mix_one"
+        }
+      ]
+    },
+    {
+      "id": "pita-mix-tv",
+      "name": "Mix TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=mix_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-comedy",
+      "name": "Nile Comedy",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_comedy"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-culture",
+      "name": "Nile Culture",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/arabic-tv-online.php?id=nileculture"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-family",
+      "name": "Nile Family",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_family"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-life",
+      "name": "Nile Life",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_life"
+        }
+      ]
+    },
+    {
+      "id": "pita-nile-tv",
+      "name": "Nile TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=nile_tv"
+        }
+      ]
+    },
+    {
+      "id": "pita-on-ent",
+      "name": "ON Ent",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=ontv1"
+        }
+      ]
+    },
+    {
+      "id": "pita-panorama-food",
+      "name": "Panorama Food",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=panorama_food"
+        }
+      ]
+    },
+    {
+      "id": "pita-sada-elbalad",
+      "name": "Sada Elbalad",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=sadaelbalad"
+        }
+      ]
+    },
+    {
+      "id": "pita-sada-elbalad2",
+      "name": "Sada Elbalad2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=elbaladtv2"
+        }
+      ]
+    },
+    {
+      "id": "pita-safa-tv",
+      "name": "Safa TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=safatv"
+        }
+      ]
+    },
+    {
+      "id": "pita-ten-tv",
+      "name": "Ten TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=tentv"
+        }
+      ]
+    },
+    {
+      "id": "pita-watan-tv",
+      "name": "Watan TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "مصر",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=watan-tv-sbipt3"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=watanegypt"
+        }
+      ]
+    },
+    {
+      "id": "the-upper-left",
+      "name": "TheUpperLeft",
+      "aliases": [
+        "The Upper Left",
+        "Bellingham Bay"
+      ],
+      "section": "طبيعة واسترخاء",
+      "country": "الولايات المتحدة",
+      "company": "The Sprawl",
+      "language": "ambient",
+      "provider": "https://theupperleft.thesprawl.online/",
+      "live_page": "https://theupperleft.thesprawl.online/",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "theupperleft.thesprawl.online",
+          "stream": "https://theupperleft.thesprawl.online/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "rtv-opensalerno",
+      "name": "RTV OpenSalerno",
+      "aliases": [
+        "OpenSalerno",
+        "RTV Salerno"
+      ],
+      "section": "تقنية وثقافة",
+      "country": "إيطاليا",
+      "company": "RTV OpenSalerno",
+      "language": "it",
+      "provider": "https://www.opensalerno.it/guida-allo-streaming-su-rtv-opensalerno",
+      "live_page": "https://rtv.opensalerno.it/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "rtv.opensalerno.it",
+          "stream": "https://rtv.opensalerno.it/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "toninhos-tv",
+      "name": "Toninhos TV (TV WEB)",
+      "aliases": [
+        "Toninhos TV",
+        "Toninhos"
+      ],
+      "section": "ثقافة ومجتمع",
+      "country": "البرازيل",
+      "company": "Toninhos TV",
+      "language": "pt",
+      "provider": "https://toninhos.tv.br/",
+      "live_page": "https://toninhos.tv.br/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "toninhos.tv.br",
+          "stream": "https://toninhos.tv.br/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "retrostrange-tv",
+      "name": "RetroStrange TV",
+      "aliases": [
+        "RetroStrange",
+        "RSTV1"
+      ],
+      "section": "أفلام كلاسيكية",
+      "country": "غير محدد",
+      "company": "RetroStrange",
+      "language": "en",
+      "provider": "https://retrostrange.com/channels/",
+      "live_page": "https://live.retrostrange.com/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "live.retrostrange.com",
+          "stream": "https://live.retrostrange.com/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "the-indie-beat-television",
+      "name": "The Indie Beat Television",
+      "aliases": [
+        "The Indie Beat TV",
+        "TIBtv"
+      ],
+      "section": "موسيقى ورسوم",
+      "country": "غير محدد",
+      "company": "The Indie Beat",
+      "language": "multilingual / music",
+      "provider": "https://theindiebeat.fm/the-indie-beat-tv/",
+      "live_page": "https://tv.theindiebeat.fm/?t=1797267409",
+      "directory_required": false,
+      "flash": true,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.theindiebeat.fm",
+          "stream": "https://tv.theindiebeat.fm/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "rucphen-rtv",
+      "name": "Rucphen RTV",
+      "aliases": [
+        "Rucphen"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "Rucphen RTV",
+      "language": "nl",
+      "provider": "https://rucphenrtv.nl/kijk-live/",
+      "live_page": "https://owncast3.zuidwest.cloud/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "owncast3.zuidwest.cloud",
+          "stream": "https://owncast3.zuidwest.cloud/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sleutelstad-tv",
+      "name": "Sleutelstad TV",
+      "aliases": [
+        "Sleutelstad",
+        "Sleutelstad TV Leiden"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "Sleutelstad",
+      "language": "nl",
+      "provider": "https://sleutelstad.nl/tv/",
+      "live_page": "https://tv.sleutelstad.nl/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "tv.sleutelstad.nl",
+          "stream": "https://tv.sleutelstad.nl/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "xon",
+      "name": "XON",
+      "aliases": [
+        "XON TV",
+        "Omroep Net"
+      ],
+      "section": "قنوات محلية",
+      "country": "هولندا",
+      "company": "XON",
+      "language": "nl",
+      "provider": "https://xon.nu/stream-xon/",
+      "live_page": "https://live.omroepnet.nl/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "live.omroepnet.nl",
+          "stream": "https://live.omroepnet.nl/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "owncast-tv",
+      "name": "Owncast TV",
+      "aliases": [
+        "Owncast"
+      ],
+      "section": "بث تجريبي مباشر",
+      "country": "غير محدد",
+      "company": "Owncast",
+      "language": "en",
+      "provider": "https://watch.owncast.online/",
+      "live_page": "https://watch.owncast.online/",
+      "directory_required": true,
+      "flash": false,
+      "technical_demo": true,
+      "servers": [
+        {
+          "name": "watch.owncast.online",
+          "stream": "https://watch.owncast.online/hls/stream.m3u8"
+        }
+      ]
+    }
+  ]
+}
