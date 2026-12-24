@@ -25,7 +25,6 @@ jobs:
               echo "moved $v -> YamanTV/${v#v}"
             fi
           done
-          sed -i 's#v0\.3\.2/source#YamanTV/0.3.2/source#g; s#v0\.3\.2/android#YamanTV/0.3.2/android#g' .github/workflows/build-0.3.2.yml .github/workflows/check-links.yml
           git add -A
           git commit -m "Reorganize: project folder YamanTV/<version>/ (APK, source, VERIFICATION)" || true
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
