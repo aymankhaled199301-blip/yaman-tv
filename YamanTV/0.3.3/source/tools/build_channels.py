@@ -66,20 +66,28 @@ def fold(text):
 
 _ARABIC_NOISE_FOLDED = tuple(fold(w) for w in _ARABIC_NOISE)
 
+_FILLER_WORDS = set()
+for _w in ("tv", "channel", "live", "ar", "arabic", "hd", "fhd", "uhd", "sd", "4k", "8k",
+           "1080p", "720p", "540p", "480p", "h265", "hevc", "قناة", "قناه", "بث", "مباشر",
+           "لايف", "تي", "في", "تيڤي", "الفضائية", "عربيه", "عربية"):
+    _FILLER_WORDS.add(fold(_w))
+
 
 def name_key(name):
-    """Normalised identity of a channel name: two records with the same key are one channel."""
+    """مفتاح هوية القناة: صيغتان لنفس القناة يعطيان نفس المفتاح.
+
+    - يحذف الأقواس والوصف، والتشكيل والهمزات (fold).
+    - يحذف كلمات لا تغيّر الهوية: tv, channel, live, ar, arabic, hd, 1080p, قناة, بث, مباشر...
+    - يرتّب الكلمات أبجدياً حتى يتساوى «TV Universitaria» و«Universitaria TV».
+    """
     text = fold(name)
     text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)      # drop bracketed descriptors
     for noise in _ARABIC_NOISE_FOLDED:
         text = text.replace(noise, " ")
     text = _LATIN_NOISE.sub(" ", text)
     text = _NON_WORD.sub(" ", text)
-    words = [w for w in text.split() if w]
-    # "XON TV" == "XON", "قناة X" == "X"
-    while words and words[-1] in ("tv", "تي", "في", "تيڤي"):
-        words.pop()
-    return " ".join(words)
+    words = [w for w in text.split() if w and w not in _FILLER_WORDS]
+    return " ".join(sorted(words))
 
 
 def text_key(value):
