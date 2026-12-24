@@ -18,7 +18,7 @@ permissions:
 jobs:
   resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Resolve each channel to a playable stream
@@ -87,8 +87,9 @@ jobs:
           M3U8 = re.compile(r'https?://[^\s"\',]+?\.m3u8[^\s"\',]*', re.I)
 
           def resolve(ch):
-              cid = ch.get('id')
-              out = {'id': cid, 'name': ch.get('name'), 'topic': ch.get('section'), 'streams': []}
+              cid = ch.get('id_live') or ch.get('id')
+              out = {'id': cid, 'name': ch.get('name'),
+                     'topic': ch.get('topic_name') or ch.get('section'), 'streams': []}
               try:
                   res = glasbi(cid)
               except Exception as e:
