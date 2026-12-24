@@ -1,0 +1,93 @@
+name: Fetch DramaLive channel list
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and decrypt DramaLive channels
+        run: |
+          set -euo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, time
+          from Crypto.Cipher import AES
+          KEY = b'43fc9b1a3f854049'
+          CODE = '232425'
+          BASE = 'https://li.highperformanceconnect.shop/api/live/livedrama/v13.0.0/'
+          HDR = {'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) okhttp/4.9', 'Accept': '*/*'}
+
+          def decrypt_text(t):
+              t = t.strip()
+              if t.startswith('"') and t.endswith('"'):
+                  t = json.loads(t)
+              if isinstance(t, str) and ':' in t:
+                  c, iv = t.split(':', 1)
+                  cipher = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv))
+                  out = cipher.decrypt(base64.b64decode(c))
+                  pad = out[-1]
+                  if 0 < pad <= 16:
+                      out = out[:-pad]
+                  return out.decode('utf-8', 'replace')
+              return t if isinstance(t, str) else json.dumps(t)
+
+          def post(path, body):
+              req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), headers=HDR)
+              raw = urllib.request.urlopen(req, timeout=40).read().decode('utf-8', 'replace')
+              text = decrypt_text(raw)
+              try:
+                  return json.loads(text)
+              except Exception:
+                  print('non-json for', path, text[:300])
+                  return {}
+
+          topics = post('glt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv'})
+          print('topics response keys:', list(topics)[:10] if isinstance(topics, dict) else type(topics))
+          tl = topics.get('topics') or topics.get('live') or topics.get('data') or []
+          if isinstance(tl, dict):
+              tl = list(tl.values())
+          print('topic count', len(tl))
+          seen = {}
+          for t in tl:
+              tid = t.get('id_topic') or t.get('id') or t.get('topic') or t.get('name')
+              tname = t.get('name') or t.get('title') or str(tid)
+              if not tid:
+                  continue
+              try:
+                  res = post('glbt', {'KEY_ACTIVATED_TYPE': CODE, 'type': 'tv', 'topic': tid})
+              except Exception as e:
+                  print('topic failed', tid, e)
+                  continue
+              chs = res.get('live') or res.get('channels') or res.get('data') or []
+              if isinstance(chs, dict):
+                  chs = list(chs.values())
+              n = 0
+              for c in chs:
+                  if not isinstance(c, dict):
+                      continue
+                  lid = c.get('id_live') or c.get('id') or c.get('name')
+                  if not lid:
+                      continue
+                  if lid not in seen:
+                      c = dict(c)
+                      c['topic_name'] = tname
+                      seen[lid] = c
+                  n += 1
+              print('topic', tid, tname, 'channels', n)
+              time.sleep(0.2)
+          print('unique channels', len(seen))
+          out = list(seen.values())
+          import os
+          os.makedirs('staging', exist_ok=True)
+          json.dump({'count': len(out), 'channels': out}, open('staging/dramalive.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add staging/dramalive.json
+          git diff --cached --quiet || (git commit -m "DramaLive: channel list fetched" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
