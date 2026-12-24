@@ -21,17 +21,29 @@ jobs:
           import json, os, time, ssl, urllib.request, urllib.error, socket, urllib.parse
           from concurrent.futures import ThreadPoolExecutor
 
-          SRC = 'v0.3.2/source/channels.json'
+          SRC = 'YamanTV/0.3.2/source/channels.json'
           doc = json.load(open(SRC))
+
+          def clean(u):
+              u = (u or '').strip()
+              while u.endswith('\\'):
+                  u = u[:-1].strip()
+              return u
+
           servers = []
           seen = set()
+          dirty = 0
           for ch in doc['channels']:
               for s in ch.get('servers') or []:
-                  u = s.get('stream') or ''
+                  raw = s.get('stream') or ''
+                  u = clean(raw)
+                  if u != raw:
+                      dirty += 1
                   if not u or u in seen:
                       continue
                   seen.add(u)
                   servers.append((ch['name'], u))
+          print('cleaned urls', dirty, flush=True)
           print('unique servers', len(servers), flush=True)
 
           UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
@@ -88,6 +100,7 @@ jobs:
           dead = [r for r in results if not r['ok']]
           report = {
               'source': SRC,
+              'cleaned_urls': dirty,
               'checked': len(results),
               'alive': alive,
               'dead': len(dead),
@@ -101,6 +114,6 @@ jobs:
           git config user.name "pally-bot"
           git config user.email "pally-bot@users.noreply.github.com"
           git add reports/link-check-0.3.2.json
-          git diff --cached --quiet || (git commit -m "Link check report for 0.3.2 channels" || true)
+          git diff --cached --quiet || (git commit -m "Link check report for 0.3.2 channels (cleaned urls)" || true)
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
           git push origin HEAD || true
