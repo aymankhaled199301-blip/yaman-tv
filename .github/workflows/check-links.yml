@@ -1,0 +1,103 @@
+name: Check channel links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Probe every server link
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, time, ssl, urllib.request, urllib.error, socket
+          from concurrent.futures import ThreadPoolExecutor
+
+          SRC = 'v0.3.2/source/channels.json'
+          doc = json.load(open(SRC))
+          servers = []
+          seen = set()
+          for ch in doc['channels']:
+              for s in ch.get('servers') or []:
+                  u = s.get('stream') or ''
+                  if not u or u in seen:
+                      continue
+                  seen.add(u)
+                  servers.append((ch['name'], u))
+          print('unique servers', len(servers), flush=True)
+
+          UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
+          ctx = ssl.create_default_context()
+          ctx.check_hostname = False
+          ctx.verify_mode = ssl.CERT_NONE
+          TIMEOUT = 12
+
+          def probe(item):
+              name, url = item
+              out = {'name': name, 'url': url, 'ok': False}
+              if not url.lower().startswith('http'):
+                  out['status'] = 'not-http'
+                  return out
+              for method in ('HEAD', 'GET'):
+                  try:
+                      req = urllib.request.Request(url, method=method, headers={
+                          'User-Agent': UA, 'Accept': '*/*',
+                          'Range': 'bytes=0-2047'})
+                      with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
+                          code = r.getcode()
+                          out['status'] = code
+                          if 200 <= code < 400:
+                              if method == 'GET':
+                                  head = r.read(2048)
+                                  out['kind'] = 'hls' if b'#EXT' in head else 'bytes'
+                              else:
+                                  out['kind'] = 'head'
+                              out['ok'] = True
+                              return out
+                          out['status'] = code
+                  except urllib.error.HTTPError as e:
+                      out['status'] = e.code
+                      if 400 <= e.code < 500 and e.code not in (401, 403, 408, 429):
+                          return out
+                  except (urllib.error.URLError, socket.timeout, OSError) as e:
+                      out['status'] = type(e).__name__
+              return out
+
+          results = []
+          alive = 0
+          t0 = time.time()
+          with ThreadPoolExecutor(max_workers=64) as pool:
+              for i, r in enumerate(pool.map(probe, servers), 1):
+                  results.append(r)
+                  if r['ok']:
+                      alive += 1
+                  if i % 1000 == 0:
+                      print(f'{i} done, alive {alive}, {time.time()-t0:.0f}s', flush=True)
+
+          dead = [r for r in results if not r['ok']]
+          report = {
+              'source': SRC,
+              'checked': len(results),
+              'alive': alive,
+              'dead': len(dead),
+              'checked_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'dead_servers': dead,
+          }
+          os.makedirs('reports', exist_ok=True)
+          json.dump(report, open('reports/link-check-0.3.2.json', 'w'), ensure_ascii=False, indent=1)
+          print('alive', alive, 'dead', len(dead))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add reports/link-check-0.3.2.json
+          git diff --cached --quiet || (git commit -m "Link check report for 0.3.2 channels" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
