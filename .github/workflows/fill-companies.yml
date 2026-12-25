@@ -1,0 +1,104 @@
+name: Fill companies in catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  companies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive company (network) from channel name where unknown
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+
+          RULES = [
+              ('beIN', r'\\bbein\\b'),
+              ('MBC', r'\\bmbc\\b'),
+              ('Rotana', r'روتانا|\\brotana\\b'),
+              ('ART', r'\\bart\\b'),
+              ('Al Jazeera', r'الجزيرة|\\bal jazeera\\b'),
+              ('Al Arabiya', r'العربية|\\bal arabiya\\b'),
+              ('Sky News', r'\\bsky news\\b'),
+              ('Sky Sports', r'\\bsky sports?\\b'),
+              ('CNN', r'\\bcnn\\b'),
+              ('BBC', r'\\bbbc\\b'),
+              ('DW', r'\\bdw\\b|دويتشه'),
+              ('France 24', r'france ?24'),
+              ('RT', r'\\brt\\b'),
+              ('Abu Dhabi Media', r'أبو ?ظبي|ابو ?ظبي|\\bad sport|abudhabi'),
+              ('Al Sharqiya', r'الشرقية'),
+              ('Saudi TV', r'السعودية|\\bksa\\b|saudi'),
+              ('Dubai TV', r'دبي|\\bdubai\\b'),
+              ('Sharjah TV', r'الشارقة|sharjah'),
+              ('Ajman TV', r'عجمان|ajman'),
+              ('Qatar TV', r'قطر|\\bqatar\\b'),
+              ('Kuwait TV', r'الكويت|\\bktv\\b|kuwait'),
+              ('Bahrain TV', r'البحرين|bahrain'),
+              ('Oman TV', r'عمان|oman'),
+              ('Jordan TV', r'الأردن|jordan'),
+              ('Iraq TV', r'العراق|iraqiya|iraq'),
+              ('Lebanon TV', r'لبنان|lebanon|lbci'),
+              ('Syria TV', r'سوريا|syria'),
+              ('Egypt TV', r'مصر|\\bnile\\b|egypt'),
+              ('Morocco TV', r'المغرب|morocco|snrt'),
+              ('Algeria TV', r'الجزائر|algeria'),
+              ('Tunisia TV', r'تونس|tunisia'),
+              ('Libya TV', r'ليبيا|libya'),
+              ('Sudan TV', r'السودان|sudan'),
+              ('Yemen TV', r'اليمن|yemen'),
+              ('Pluto TV', r'pluto tv'),
+              ('Samsung TV Plus', r'samsung tv'),
+              ('Rakuten TV', r'rakuten'),
+              ('Plex', r'\\bplex\\b'),
+              ('Tubi', r'\\btubi\\b'),
+              ('Red Bull', r'red bull'),
+              ('MTV', r'\\bmtv\\b'),
+              ('National Geographic', r'nat geo|national geographic'),
+              ('Discovery', r'discovery'),
+              ('Cartoon Network', r'cartoon network'),
+              ('Nickelodeon', r'nickelodeon|nick\\.'),
+              ('Disney', r'\\bdisney\\b'),
+              ('Fox', r'\\bfox\\b'),
+              ('ESPN', r'\\bespn\\b'),
+              ('DAZN', r'\\bdazn\\b'),
+              ('SABC', r'\\bsabc\\b'),
+              ('CGTN', r'\\bcgtn\\b'),
+              ('TRT', r'\\btrt\\b'),
+              ('Reuters', r'reuters'),
+              ('Bloomberg', r'bloomberg'),
+              ('Euronews', r'euronews'),
+              ('CNBC', r'\\bcnbc\\b'),
+          ]
+          COMPILED = [(name, re.compile(p, re.IGNORECASE)) for name, p in RULES]
+
+          UNKNOWN = {'', 'غير محدد', 'unknown'}
+          filled = 0
+          for c in chs:
+              if c.get('company') and c['company'] not in UNKNOWN:
+                  continue
+              name = c.get('name', '')
+              for company, rx in COMPILED:
+                  if rx.search(name):
+                      c['company'] = company
+                      filled += 1
+                      break
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          known = sum(1 for c in chs if c.get('company') and c['company'] not in UNKNOWN)
+          print('filled', filled, '| channels with company', known, 'of', len(chs))
+          from collections import Counter
+          print(Counter(c.get('company') for c in chs).most_common(15))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: fill company (network) by channel name" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
