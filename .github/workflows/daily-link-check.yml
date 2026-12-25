@@ -17,7 +17,10 @@ jobs:
       - name: Probe links, prune dead, update channels.json
         run: |
           set -euo pipefail
-          if [ ! -f channels.json ]; then cp YamanTV/0.3.6/source/channels.json channels.json; fi
+          if [ ! -f channels.json ] || ! python3 -c "import json,sys; d=json.load(open('channels.json')); sys.exit(0 if len(d.get('channels',[]))>=1000 else 1)" 2>/dev/null; then
+            latest=$(ls -d YamanTV/*/source 2>/dev/null | sort -V | tail -1)
+            if [ -n "$latest" ] && [ -f "$latest/channels.json" ]; then cp "$latest/channels.json" channels.json; fi
+          fi
           python3 - <<'PY'
           import json, os, time, ssl, urllib.request, urllib.error, socket, urllib.parse
           from concurrent.futures import ThreadPoolExecutor
