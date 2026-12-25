@@ -1,0 +1,47 @@
+name: Fix duplicate ids in catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make channel ids unique and drop broken rows
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          seen = set()
+          fixed = 0
+          out = []
+          for i, c in enumerate(chs):
+              if not c.get('name') or not c.get('servers'):
+                  continue
+              srv = [s for s in c['servers'] if str(s.get('stream', '')).strip().lower().startswith('http')]
+              if not srv:
+                  continue
+              c['servers'] = srv
+              cid = str(c.get('id', '')).strip() or ('ch-' + str(i))
+              if cid in seen:
+                  cid = cid + '-' + str(i)
+                  fixed += 1
+              c['id'] = cid
+              seen.add(cid)
+              out.append(c)
+          d['channels'] = out
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('channels', len(out), 'fixed duplicate ids', fixed)
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: unique ids, valid servers only" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
