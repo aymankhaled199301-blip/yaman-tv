@@ -1,0 +1,235 @@
+{
+ "steps": [
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glasbi": {
+    "status": 201,
+    "len": 953,
+    "head": "\t\t\r\n                            BYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYm",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "live": {
+      "type": "tv",
+      "id_live": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+      "name": "Alwan 1 | الوان 1",
+      "url": "http://.LS.V2live_tv_custom_handler_alwan1_1_description_DL_/s",
+      "agent": "redirect",
+      "backup": "http://.LS.V2live_tv_custom_handler_alwan1_description_4K_/s -- redirect -;- http://.LS.V2live_tv_custom_handler_alwan1_description_HD_/s -- redirect -;- ",
+      "img_url": "http://logo.twoapistack.work/img/channels/live_tv_panel_985d709fdd1ab07f9f51c32558b49a50.png?v=1793745993"
+     }
+    }
+   }
+  },
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://con13.connectapis.cfd/tlatash/kcnjyljxhiuv/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://con13.connectapis.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "http://redirect.eastgoessouth.online/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://con13.connectapis.cfd/tlatash/kcnjyljxhiuv/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://con13.connectapis.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "https://redirect.eastgoessouth.online/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://con13.connectapis.cfd/tlatash/kcnjyljxhiuv/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://con13.connectapis.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "https://re.highperformanceconnect.shop/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glbr_custom": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://con13.connectapis.cfd/alwan4k/oikdtklamqpt/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://con13.connectapis.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "http://redirect.eastgoessouth.online/redirect/glbr",
+    "src": "http://.LS.V2live_tv_custom_handler_alwan1_description_4K_/s"
+   }
+  },
+  {
+   "id": "live_tv_panel_985d709fdd1ab07f9f51c32558b49a50",
+   "glbr_custom": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://con13.connectapis.cfd/alwanhd/azniognfgrsb/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://con13.connectapis.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "http://redirect.eastgoessouth.online/redirect/glbr",
+    "src": "http://.LS.V2live_tv_custom_handler_alwan1_description_HD_/s"
+   }
+  },
+  {
+   "id": "live_tv_beinsport1",
+   "glasbi": {
+    "status": 201,
+    "len": 2405,
+    "head": "\t\t\r\n                            BYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYm",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "live": {
+      "type": "tv",
+      "id_live": "live_tv_beinsport1",
+      "name": "Bein S. 1",
+      "url": "http://.LS.V2live_tv_custom_handler_live_tv_beinsport1_description_DL_/s",
+      "agent": "redirect",
+      "backup": "http://.LS.V2live_tv_custom_handler_live_tv_beinsport1_description_4K_/s -- redirect -;- {\"url\":\"https:\\/\\/ordernap.net\\/e\\/z7iiiknxnuqjk\",\"agent\":\"Mozilla\\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\\/537.36 (KHTML, like Gecko) Chrome\\/160.0.0.0 Safari\\/537.36\",\"iframe\":\"https:\\/\\/ordernap.net\\/e\\/z7iiiknxnuqjk\",\"headers\":{\"User-Agent\":\"Mozilla\\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\\/537.36 (KHTML, like Gecko) Chrome\\/160.0.0.0 Safari\\/537.36\"},\"description\":\"DLW\",\"data\":\" \"} -- double_redirect -;- http://.LS.V2LOAD_BALANCERlive_tv_beinsport1/s -- redirect -;- http://.LS.V2daddy_91/s -- redirect -;- {\"url\":\"https:\\/\\/quotarevival.net\\/e\\/yxtmusy4xj8tj\",\"agent\":\"Mozilla\\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\\/537.36 (KHTML, like Gecko) Chrome\\/160.0.0.0 Safari\\/537.36\",\"headers\":{\"User-Agent\":\"Mozilla\\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\\/537.36 (KHTML, like Gecko) Chrome\\/160.0.0.0 Safari\\/537.36\",\"Referer\":\"https:\\/\\/new.aflam4you.net\\/\",\"Origin\":\"https:\\/\\/new.aflam4you.net\"},\"description\":\"SD\",\"data\":\" \"} -- double_redirect -;- http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8 -- Mozilla -;- ",
+      "img_url": "http://logo.twoapistack.work/img/channels/live_tv_beinsport1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": "live_tv_beinsport1",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://ais23.aisupernet.cfd/pages/isxigxrsomiw/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://ais23.aisupernet.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "http://redirect.eastgoessouth.online/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_beinsport1",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://spe23.speedsuperai.cfd/pages/isxigxrsomiw/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://spe23.speedsuperai.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "https://redirect.eastgoessouth.online/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_beinsport1",
+   "glbr": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://ais23.aisupernet.cfd/pages/isxigxrsomiw/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://ais23.aisupernet.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "https://re.highperformanceconnect.shop/redirect/glbr"
+   }
+  },
+  {
+   "id": "live_tv_beinsport1",
+   "glbr_custom": {
+    "status": 201,
+    "len": 946,
+    "head": "\tBYIqWl1DrnbxBCNQQxBJCKDyAaCf4rtFIEktl/vc+137JsmRXugQo5BpfUMUkWwg9GYmXuN/irAi4jxQH1k5lU4+7CNsnryRSIL",
+    "dec": {
+     "result": 0,
+     "message": {
+      "en": "operation succeeded",
+      "ar": "تمت العملية بنجاح"
+     },
+     "data": {
+      "url": "{\"url\":\"https://cen16.centerfastnet.cfd/pages/mmsddrhhdvvd/index.html\",\"agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"acceptSSL\":\"1\",\"headers\":{\"User-Agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",\"Referer\":\"https://cen16.centerfastnet.cfd/\"},\"mediatype\":\"hls\",\"swap\":{\"k9x_\":\"\"}}",
+      "agent": "advanced"
+     }
+    },
+    "host": "http://redirect.eastgoessouth.online/redirect/glbr",
+    "src": "http://.LS.V2live_tv_custom_handler_live_tv_beinsport1_description_4K_/s"
+   }
+  }
+ ]
+}
