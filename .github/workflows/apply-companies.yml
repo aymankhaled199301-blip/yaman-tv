@@ -1,0 +1,43 @@
+name: Apply company map from the owner's excel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply company map to channels.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern 'company-map.json' --dir /tmp/map --clobber
+          python3 - <<'PY'
+          import json
+          m = json.load(open('/tmp/map/company-map.json'))
+          low = {k.strip().lower(): v for k, v in m.items()}
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          n = 0
+          for c in chs:
+              keys = [c.get('name', '')] + (c.get('aliases') or [])
+              for k in keys:
+                  v = low.get((k or '').strip().lower())
+                  if v:
+                      c['company'] = v
+                      n += 1
+                      break
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('applied', n, 'of', len(chs))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: apply company map from owner excel" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
