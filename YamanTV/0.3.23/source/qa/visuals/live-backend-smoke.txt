@@ -1,0 +1,12 @@
+Private QA backend smoke (device decoder not run); 2026-12-22T03:33:14.930037538Z
+PASS	Elyssa TV | قناة عليسة الإخبارية	3 variant playlist(s) and media packet checked	direct first-party path
+PASS	RetroStrange TV	3 variant playlist(s) and media packet checked	current directory match
+PASS	The Indie Beat Television	2 variant playlist(s) and media packet checked	direct first-party path
+PASS	XON	2 variant playlist(s) and media packet checked	current directory match
+PASS	RTV OpenSalerno	2 variant playlist(s) and media packet checked	current directory match
+PASS	Toninhos TV (TV WEB)	1 variant playlist(s) and media packet checked	current directory match
+PASS	TheUpperLeft	1 variant playlist(s) and media packet checked	direct first-party path
+PASS	Sleutelstad TV	1 variant playlist(s) and media packet checked	current directory match
+PASS	Owncast TV	3 variant playlist(s) and media packet checked	current directory match
+PASS	Rucphen RTV	3 variant playlist(s) and media packet checked	current directory match
+PASS	Radio y TV Restaurando Vidas	1 variant playlist(s) and media packet checked	current directory match
