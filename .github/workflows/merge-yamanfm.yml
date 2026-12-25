@@ -1,0 +1,72 @@
+name: Merge Yaman FM catalog first
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge yamanfm channels and put them first
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern 'yamanfm-channels.json' --dir /tmp/yf --clobber
+          python3 - <<'PY'
+          import json, re
+          incoming = json.load(open('/tmp/yf/yamanfm-channels.json'))
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+
+          def key(s):
+              s = (s or '').lower()
+              s = re.sub(r'[^\w\u0600-\u06FF ]', ' ', s)
+              for w in ['tv', 'channel', 'live', 'hd', 'fhd', 'uhd', 'sd', '4k', 'قناة', 'قناه', 'بث', 'مباشر', 'لايف']:
+                  s = re.sub(r'\b' + w + r'\b', ' ', s)
+              return ' '.join(sorted(s.split()))
+
+          index = {}
+          for c in chs:
+              for k in [c.get('name', '')] + (c.get('aliases') or []):
+                  index.setdefault(key(k), c)
+
+          merged, added, first = 0, 0, []
+          for rec in incoming:
+              k = key(rec['name'])
+              tgt = index.get(k)
+              if tgt is None:
+                  tgt = {'id': 'yf-' + str(len(first)), 'name': rec['name'], 'aliases': [], 'section': rec.get('section', ''),
+                         'country': 'غير محدد', 'company': rec.get('company', ''), 'language': 'ar', 'provider': '', 'live_page': '', 'servers': []}
+                  chs.append(tgt)
+                  index[k] = tgt
+                  added += 1
+              else:
+                  merged += 1
+              have = {s['stream'] for s in tgt.get('servers', [])}
+              new = [s for s in rec['servers'] if s['stream'] not in have]
+              tgt['servers'] = rec['servers'] + [s for s in tgt.get('servers', []) if s['stream'] not in {x['stream'] for x in rec['servers']}]
+              if rec.get('image'):
+                  tgt['image'] = rec['image']
+              if rec.get('keys'):
+                  tgt['keys'] = rec['keys']
+                  tgt['drm'] = rec.get('drm', 'clearkey')
+              if rec.get('company'):
+                  tgt['company'] = rec['company']
+              first.append(tgt)
+
+          first_ids = {id(c) for c in first}
+          d['channels'] = first + [c for c in chs if id(c) not in first_ids]
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('merged', merged, 'added', added, 'first', len(first), 'total', len(d['channels']))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: merge Yaman FM channels and list them first" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
