@@ -1,0 +1,230 @@
+name: Pull DramaLive v28 database
+
+on:
+  workflow_dispatch:
+    inputs:
+      threads:
+        description: Parallel requests
+        required: false
+        default: '32'
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch all topics, channels and stream URLs (v28 API)
+        env:
+          THREADS: ${{ github.event.inputs.threads }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, urllib.error, os, uuid, time, re, ssl
+          from concurrent.futures import ThreadPoolExecutor
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
+          KEY = b'43fc9b1a3f854049'
+          BASE = 'http://main.eastgoessouth.online/api/live/livedrama/v13.0.0/'
+          REDIR = 'http://redirect.eastgoessouth.online/redirect/glbr'
+          DEVICE = str(uuid.uuid4())
+          HDR = {
+              'Accept': '*/*',
+              'Accept-Language': 'en-US,en;q=0.9',
+              'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+          }
+          FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE, 'device_api': 'chrome/158.0.0.0', 'version_name': 'web_241',
+              'language': 'en', 'timezone': 'Asia/Aden', 'device_type': 'pc', 'os_platform': 'web', 'os': 'linux',
+              'KEY_ACTIVATED_TYPE': '232425', 'store': 'web', 'isStoreVersion': True, 'isPremium': False,
+              'isCoupon_active': False, 'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+          }
+          ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+
+          def enc(obj):
+              iv = os.urandom(16)
+              ct = AES.new(KEY, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode(), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
+
+          def dec(text):
+              t = text.strip(); c, iv = t.split(':', 1)
+              raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+
+          def post(url, obj, ctype='text/plain; charset=utf-8', tries=3):
+              last = None
+              for attempt in range(tries):
+                  try:
+                      body = enc(obj).encode(); h = dict(HDR); h['Content-Type'] = ctype; h['Content-Length'] = str(len(body))
+                      req = urllib.request.Request(url, data=body, headers=h, method='POST')
+                      with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
+                          raw = r.read().decode('utf-8', 'replace')
+                      return dec(raw)
+                  except Exception as e:
+                      last = e
+                      time.sleep(0.6 * (attempt + 1))
+              raise last
+
+          def body(extra):
+              b = dict(FIELDS); b.update(extra); return b
+
+          # 1. Topics and channels
+          topics = post(BASE + 'glt', body({'type': 'tv'}))
+          tl = topics.get('live_topics') or []
+          print('topics', len(tl), flush=True)
+          seen = {}
+          for t in tl:
+              tid = t.get('id_topic'); tname = t.get('name_topic') or str(tid)
+              if not tid:
+                  continue
+              try:
+                  res = post(BASE + 'glbt', body({'type': 'tv', 'topic': tid}), 'application/json')
+              except Exception as e:
+                  print('topic failed', tid, type(e).__name__, e, flush=True)
+                  continue
+              chs = res.get('live') or []
+              for c in chs:
+                  if not isinstance(c, dict):
+                      continue
+                  lid = c.get('id_live')
+                  if not lid:
+                      continue
+                  if lid not in seen:
+                      seen[lid] = {
+                          'id': lid, 'name': c.get('name'), 'img_url': c.get('img_url'),
+                          'url': c.get('url'), 'agent': c.get('agent'), 'backup': c.get('backup'),
+                          'type': c.get('type'), 'topics': [],
+                      }
+                  seen[lid]['topics'].append({'id': tid, 'name': tname})
+              time.sleep(0.08)
+          chs = list(seen.values())
+          os.makedirs('staging', exist_ok=True)
+          json.dump({'count': len(chs), 'topics': tl, 'channels': chs}, open('staging/dramalive-v28.json', 'w'), ensure_ascii=False)
+          print('unique channels', len(chs), flush=True)
+
+          # 2. Resolve each channel via glasbi (+ glbr redirect)
+          def parse_backup(live):
+              out = []
+              keys = []
+              backup = live.get('backup') or ''
+              for part in backup.split(' -;- '):
+                  p = part.strip().rstrip('\\')
+                  if not p:
+                      continue
+                  if p.startswith('{'):
+                      try:
+                          obj = json.loads(p)
+                      except Exception:
+                          continue
+                      u = (obj.get('url') or '').strip().rstrip('\\')
+                      drm = obj.get('drm')
+                      if isinstance(drm, dict) and drm.get('clearkey'):
+                          keys.append(str(drm.get('clearkey')))
+                      ul = u.lower()
+                      if u.startswith('http') and any(x in ul for x in ('.m3u8', '.mpd', 'm3u8?', '.m3u')):
+                          out.append({'url': u, 'kind': obj.get('description') or 'backup', 'agent': obj.get('agent'), 'drm': drm})
+                  else:
+                      u, _, ag = p.partition(' -- ')
+                      u = u.strip()
+                      ul = u.lower()
+                      if u.startswith('http') and '.ls.v2' not in ul and any(x in ul for x in ('.m3u8', '.mpd', 'm3u8?', '.m3u')):
+                          out.append({'url': u, 'kind': (ag or 'backup').strip(), 'agent': None})
+              lu = (live.get('url') or '').strip()
+              if lu.startswith('http') and '.ls.v2' not in lu.lower() and any(x in lu.lower() for x in ('.m3u8', '.mpd', 'm3u8?')):
+                  out.append({'url': lu, 'kind': 'primary', 'agent': live.get('agent')})
+              return out, keys
+
+          def redirect_streams(cid, url, agent):
+              res = []
+              if not url or 'http' not in url:
+                  return res
+              try:
+                  r = post(REDIR, body({'id': cid, 'url': url, 'agent': agent or 'redirect'}))
+              except Exception:
+                  return res
+              data = r.get('data') or {}
+              u = data.get('url')
+              if isinstance(u, str):
+                  try:
+                      obj = json.loads(u)
+                      if isinstance(obj, dict) and obj.get('url', '').startswith('http'):
+                          res.append({'url': obj['url'], 'kind': 'redirect-' + str(obj.get('mediatype') or 'hls'), 'agent': obj.get('agent')})
+                  except Exception:
+                      if u.startswith('http'):
+                          res.append({'url': u, 'kind': 'redirect', 'agent': data.get('agent')})
+              elif isinstance(u, dict) and (u.get('url') or '').startswith('http'):
+                  res.append({'url': u['url'], 'kind': 'redirect-' + str(u.get('mediatype') or 'hls'), 'agent': u.get('agent')})
+              return res
+
+          def resolve(ch):
+              cid = ch['id']
+              out = {'id': cid, 'name': ch.get('name'), 'image': ch.get('img_url'),
+                     'topics': [t['name'] for t in ch.get('topics', [])],
+                     'streams': [], 'keys': [], 'drm': '', 'resolved': False, 'agent': ch.get('agent')}
+              try:
+                  r = post(BASE + 'glasbi', body({'id': cid}))
+              except Exception as e:
+                  out['error'] = type(e).__name__ + ':' + str(e)[:80]
+                  r = {}
+              live = r.get('live') if isinstance(r, dict) else None
+              if isinstance(live, dict):
+                  out['name'] = live.get('name') or out['name']
+                  out['image'] = live.get('img_url') or out['image']
+                  streams, keys = parse_backup(live)
+                  # dedupe streams
+                  uniq = []
+                  have = set()
+                  for s in streams:
+                      if s['url'] in have:
+                          continue
+                      have.add(s['url']); uniq.append(s)
+                  if not uniq:
+                      # try redirect flow for custom handler url then backup placeholders
+                      ru = redirect_streams(cid, live.get('url'), live.get('agent'))
+                      if not ru:
+                          for part in (live.get('backup') or '').split(' -;- '):
+                              p = part.strip()
+                              if 'http' in p and '.ls.v2' in p.lower():
+                                  pu, _, pa = p.partition(' -- ')
+                                  ru = redirect_streams(cid, pu.strip(), (pa or 'redirect').strip())
+                                  if ru:
+                                      break
+                      uniq = ru
+                  out['streams'] = uniq
+                  out['keys'] = list(dict.fromkeys(keys))
+                  if out['keys']:
+                      out['drm'] = 'clearkey'
+                  out['resolved'] = bool(uniq)
+              return out
+
+          threads = int(os.environ.get('THREADS') or 32)
+          print('resolving', len(chs), 'channels with', threads, 'threads', flush=True)
+          results = []
+          t0 = time.time(); ok = 0
+          with ThreadPoolExecutor(max_workers=threads) as pool:
+              for i, r in enumerate(pool.map(resolve, chs), 1):
+                  results.append(r)
+                  if r['streams']:
+                      ok += 1
+                  if i % 500 == 0:
+                      print('done', i, 'resolved', ok, f'{time.time()-t0:.0f}s', flush=True)
+          print('resolved', len(results), 'channels with streams', ok, flush=True)
+          json.dump({'count': len(results), 'with_streams': ok, 'channels': results},
+                    open('staging/dramalive-v28-urls.json', 'w'), ensure_ascii=False)
+          summary = {'channels': len(results), 'with_streams': ok, 'servers': sum(len(r['streams']) for r in results),
+                     'clearkey_channels': sum(1 for r in results if r.get('keys')),
+                     'topics': len(tl), 'pulled_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          json.dump(summary, open('reports/dramalive-v28-pull-summary.json', 'w'), ensure_ascii=False, indent=1)
+          print(json.dumps(summary), flush=True)
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add staging/dramalive-v28.json staging/dramalive-v28-urls.json reports/dramalive-v28-pull-summary.json
+          git diff --cached --quiet || (git commit -m "DramaLive v28: full database and stream URLs pulled" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
