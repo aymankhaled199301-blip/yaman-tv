@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.YamanTv.Base" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:colorAccent">#89D9F7</item>
+        <item name="colorAccent">#89D9F7</item>
+        <item name="android:windowBackground">#0C151C</item>
+        <item name="android:statusBarColor">#0C151C</item>
+        <item name="android:navigationBarColor">#0C151C</item>
+    </style>
+    <style name="Theme.YamanTv" parent="Theme.YamanTv.Base">
+        <item name="android:windowBackground">@drawable/yaman_launch_window</item>
+    </style>
+    <style name="Theme.YamanTv.DayDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#236580</item>
+    </style>
+    <style name="Theme.YamanTv.NightDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#89D9F7</item>
+    </style>
+</resources>
