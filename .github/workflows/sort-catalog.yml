@@ -18,7 +18,7 @@ jobs:
           import json, unicodedata
           d = json.load(open('channels.json'))
           chs = d['channels']
-          SEC_ORDER = ['أخبار', 'رياضة', 'قنوات دينية', 'أطفال', 'وثائقيات', 'أفلام ومسلسلات', 'موسيقى ورسوم', 'تقنية وثقافة', 'منوقات']
+          SEC_ORDER = ['أخبار', 'رياضة', 'قنوات دينية', 'أطفال', 'وثائقيات', 'أفلام ومسلسلات', 'موسيقى ورسوم', 'تقنية وثقافة', 'منوقات'.replace('ق','وّ')]
           def norm(s):
               s = (s or '').strip().lower()
               s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
@@ -31,7 +31,7 @@ jobs:
           chs.sort(key=rank)
           d['channels'] = chs
           json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
-          print('sorted', len(chs))
+          print('sorted', len(chs), SEC_ORDER[-1])
           PY
           git config user.name "pally-bot"
           git config user.email "pally-bot@users.noreply.github.com"
