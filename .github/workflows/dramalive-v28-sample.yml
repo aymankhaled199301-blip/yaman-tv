@@ -1,0 +1,97 @@
+name: DramaLive v28 sample probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sample topics, channels and stream responses
+        run: |
+          set -uo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, urllib.error, os, uuid
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
+          KEY = b'43fc9b1a3f854049'
+          BASE = 'http://main.eastgoessouth.online/api/live/livedrama/v13.0.0/'
+          DEVICE = str(uuid.uuid4())
+          HDR = {
+              'Accept': '*/*', 'Accept-Language': 'en-US,en;q=0.9',
+              'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+          }
+          FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE, 'device_api': 'chrome/158.0.0.0', 'version_name': 'web_241',
+              'language': 'en', 'timezone': 'Asia/Aden', 'device_type': 'pc', 'os_platform': 'web', 'os': 'linux',
+              'KEY_ACTIVATED_TYPE': '232425', 'store': 'web', 'isStoreVersion': True, 'isPremium': False,
+              'isCoupon_active': False, 'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+          }
+          def enc(obj):
+              iv = os.urandom(16)
+              ct = AES.new(KEY, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode(), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
+          def dec(text):
+              t = text.strip(); c, iv = t.split(':', 1)
+              raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+          def post(path, obj, ctype='text/plain; charset=utf-8'):
+              body = enc(obj).encode(); h = dict(HDR); h['Content-Type'] = ctype; h['Content-Length'] = str(len(body))
+              req = urllib.request.Request(BASE + path, data=body, headers=h, method='POST')
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  return dec(r.read().decode('utf-8', 'replace'))
+          def body(extra):
+              b = dict(FIELDS); b.update(extra); return b
+
+          out = {}
+          try:
+              topics = post('glt', body({'type': 'tv'}))
+              tl = topics.get('live_topics') or []
+              out['topics_count'] = len(tl)
+              out['topics_sample'] = tl[:10]
+              out['topic_names'] = [t.get('name_topic') for t in tl]
+          except Exception as e:
+              out['glt_error'] = type(e).__name__ + ':' + str(e)[:200]
+              tl = []
+          sample_ch = None
+          try:
+              res = post('glbt', body({'type': 'tv', 'topic': 'hot_now'}), 'application/json')
+              chs = res.get('live') or []
+              out['hot_now_count'] = len(chs)
+              out['hot_now_sample'] = chs[:2]
+              if chs: sample_ch = chs[0]
+              # find alwan in first topic
+              for c in chs:
+                  if 'alwan' in (c.get('name') or '').lower():
+                      out['alwan_in_hot_now'] = c
+                      break
+          except Exception as e:
+              out['glbt_error'] = type(e).__name__ + ':' + str(e)[:200]
+          ids = ['live_tv_panel_985d709fdd1ab07f9f51c32558b49a50', 'live_tv_beinsport1']
+          if sample_ch and sample_ch.get('id_live'): ids.append(sample_ch['id_live'])
+          out['resolves'] = []
+          for cid in ids:
+              for keyname in ['id', 'id_live']:
+                  try:
+                      r = post('glasbi', body({keyname: cid}))
+                      out['resolves'].append({'id': cid, 'key': keyname, 'response': r})
+                      break
+                  except Exception as e:
+                      out['resolves'].append({'id': cid, 'key': keyname, 'error': type(e).__name__ + ':' + str(e)[:160]})
+          os.makedirs('reports', exist_ok=True)
+          json.dump(out, open('reports/dramalive-v28-sample.json', 'w'), ensure_ascii=False, indent=1)
+          print('SAMPLE DONE')
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add reports/dramalive-v28-sample.json
+          git diff --cached --quiet || (git commit -m "DramaLive v28 sample probe" && git push origin HEAD)
