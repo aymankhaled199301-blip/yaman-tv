@@ -3,6 +3,89 @@
   "updated": "2026-12-24T18:15:10Z",
   "channels": [
     {
+      "id": "sindbad-jordan-sport",
+      "name": "Jordan Sport",
+      "aliases": [
+        "Jordan Sport (1080p) [Geo-blocked]",
+        "Jordan Sport | الاردن الرياضية"
+      ],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "Jordan TV",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+        }
+      ],
+      "image": "http://logo.twoapistack.work/img/channels/live_tv_jordansport.png?v=1790468480"
+    },
+    {
+      "id": "sindbad-ifilm-arabic",
+      "name": "iFilm Arabic",
+      "aliases": [
+        "ifilm",
+        "iFilm Arabic (720p) [Not 24/7]"
+      ],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "image": "https://i.imgur.com/k5WdrWx.png",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://live.presstv.ir/hls/ifilmar.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://live.presstv.co.uk/hls/ifilmar.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://cdnlive.presstv.ir/cdnlive/smil:ifilmarcdn.smil/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "pita-iqraa-quran",
+      "name": "Iqraa Quran",
+      "aliases": [
+        "Iqraa Quran (1080p)"
+      ],
+      "section": "قنوات دينية",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "image": "https://i.imgur.com/HPVsIa4.png",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=iqraa-quran-w1gesk"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
+        }
+      ]
+    },
+    {
       "id": "live_tv_new_auto_6070f0c2c0328964ca47561639826fcd",
       "name": "10 TV",
       "aliases": [
@@ -26732,30 +26815,6 @@
       ]
     },
     {
-      "id": "sindbad-jordan-sport",
-      "name": "Jordan Sport",
-      "aliases": [
-        "Jordan Sport (1080p) [Geo-blocked]",
-        "Jordan Sport | الاردن الرياضية"
-      ],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "Jordan TV",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
-        }
-      ],
-      "image": "http://logo.twoapistack.work/img/channels/live_tv_jordansport.png?v=1790468480"
-    },
-    {
       "id": "live_tv_new_auto_96fec837051e0f49e140b3a9b95e81df",
       "name": "K19",
       "aliases": [],
@@ -40763,33 +40822,6 @@
         {
           "name": "المصدر",
           "stream": "https://amg01540-amg01540c1-amgplt0095.playout.now3.amagi.tv/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "pita-iqraa-quran",
-      "name": "Iqraa Quran",
-      "aliases": [
-        "Iqraa Quran (1080p)"
-      ],
-      "section": "قنوات دينية",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/HPVsIa4.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=iqraa-quran-w1gesk"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
         }
       ]
     },
@@ -142894,38 +142926,6 @@
         {
           "name": "المصدر",
           "stream": "https://s5.mexside.net:1936/xhbzc82/xhbzc82/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-ifilm-arabic",
-      "name": "iFilm Arabic",
-      "aliases": [
-        "ifilm",
-        "iFilm Arabic (720p) [Not 24/7]"
-      ],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/k5WdrWx.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://live.presstv.ir/hls/ifilmar.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live.presstv.co.uk/hls/ifilmar.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://cdnlive.presstv.ir/cdnlive/smil:ifilmarcdn.smil/playlist.m3u8"
         }
       ]
     },
