@@ -1,0 +1,135 @@
+name: DramaLive v28 API probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe API hosts, keys and endpoints
+        run: |
+          set -uo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, urllib.error, os, uuid
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
+          REPORT = {}
+          HOSTS = [
+              'http://main.eastgoessouth.online/api/live/livedrama/v13.0.0/',
+              'https://main.eastgoessouth.online/api/live/livedrama/v13.0.0/',
+              'http://live.eastgoessouth.online/api/live/livedrama/v13.0.0/',
+              'https://live.eastgoessouth.online/api/live/livedrama/v13.0.0/',
+              'http://main.backendcoreapi.com/api/live/livedrama/v13.0.0/',
+              'https://main.backendcoreapi.com/api/live/livedrama/v13.0.0/',
+              'http://main.swiftapi.org/api/live/livedrama/v13.0.0/',
+              'http://18.194.81.219:8787/api/live/livedrama/v13.0.0/',
+              'http://dramalive.app:8787/api/live/livedrama/v13.0.0/',
+              'https://li.highperformanceconnect.shop/api/live/livedrama/v13.0.0/',
+              'https://main.fastconnections.online/api/live/livedrama/v13.0.0/',
+          ]
+          KEYS = [b'43fc9b1a3f854049', b'5F50xTeaL75ULFuA', b'LkPTH+zAJ7QTLkcs']
+          DEVICE = str(uuid.uuid4())
+          HDR = {
+              'Accept': '*/*',
+              'Accept-Language': 'en-US,en;q=0.9',
+              'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+          }
+          BASE_FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE,
+              'device_api': 'chrome/158.0.0.0',
+              'version_name': 'web_241',
+              'language': 'en',
+              'timezone': 'Asia/Aden',
+              'device_type': 'pc',
+              'os_platform': 'web',
+              'os': 'linux',
+              'KEY_ACTIVATED_TYPE': '232425',
+              'store': 'web',
+              'isStoreVersion': True,
+              'isPremium': False,
+              'isCoupon_active': False,
+              'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+          }
+
+          def enc(key, obj):
+              iv = os.urandom(16)
+              ct = AES.new(key, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode(), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
+
+          def dec(key, text):
+              t = text.strip()
+              c, iv = t.split(':', 1)
+              raw = AES.new(key, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+
+          def post(base, path, key, obj, ctype='text/plain; charset=utf-8'):
+              body = enc(key, obj).encode()
+              h = dict(HDR)
+              h['Content-Type'] = ctype
+              h['Content-Length'] = str(len(body))
+              req = urllib.request.Request(base + path, data=body, headers=h, method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      raw = r.read().decode('utf-8', 'replace')
+                      status = r.status
+              except urllib.error.HTTPError as e:
+                  raw = e.read().decode('utf-8', 'replace')
+                  status = e.code
+              except Exception as e:
+                  return {'status': 'ERR:' + type(e).__name__ + ':' + str(e)[:100]}
+              out = {'status': status, 'head': raw[:160]}
+              try:
+                  d = dec(key, raw)
+                  out['decrypted_keys'] = list(d.keys())[:20] if isinstance(d, dict) else type(d).__name__
+                  out['decrypted_head'] = json.dumps(d, ensure_ascii=False)[:300]
+              except Exception as e:
+                  out['decrypt_err'] = type(e).__name__ + ':' + str(e)[:80]
+              return out
+
+          results = {'hosts': {}, 'posts': []}
+          for base in HOSTS:
+              entry = {}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base, headers=HDR), timeout=20) as r:
+                      entry['get_status'] = r.status
+                      entry['get_head'] = r.read(200).decode('utf-8', 'replace')
+              except urllib.error.HTTPError as e:
+                  entry['get_status'] = e.code
+                  entry['get_head'] = e.read(200).decode('utf-8', 'replace')
+              except Exception as e:
+                  entry['get_error'] = type(e).__name__ + ':' + str(e)[:100]
+              results['hosts'][base] = entry
+
+          seen_host_ok = []
+          for base in HOSTS:
+              h = results['hosts'][base]
+              if 'get_error' in h:
+                  continue
+              seen_host_ok.append(base)
+          targets = seen_host_ok[:4] + [HOSTS[0]]
+          targets = list(dict.fromkeys(targets))
+          for base in targets:
+              for key in KEYS:
+                  for path in ['glt', 'gs']:
+                      r = post(base, path, key, dict(BASE_FIELDS, type='tv'))
+                      r.update({'base': base, 'key': key.decode(errors='replace'), 'path': path})
+                      results['posts'].append(r)
+                      print(json.dumps(r, ensure_ascii=False)[:600], flush=True)
+          os.makedirs('reports', exist_ok=True)
+          json.dump(results, open('reports/dramalive-v28-probe.json', 'w'), ensure_ascii=False, indent=1)
+          print('PROBE DONE')
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add reports/dramalive-v28-probe.json
+          git diff --cached --quiet || (git commit -m "DramaLive v28 API probe" && git push origin HEAD)
