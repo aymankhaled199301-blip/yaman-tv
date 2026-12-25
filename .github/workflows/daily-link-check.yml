@@ -1,0 +1,101 @@
+name: Daily channel link check
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe links, prune dead, update channels.json
+        run: |
+          set -euo pipefail
+          if [ ! -f channels.json ]; then cp YamanTV/0.3.6/source/channels.json channels.json; fi
+          python3 - <<'PY'
+          import json, os, time, ssl, urllib.request, urllib.error, socket, urllib.parse
+          from concurrent.futures import ThreadPoolExecutor
+
+          doc = json.load(open('channels.json'))
+          servers, seen = [], set()
+          for ch in doc['channels']:
+              for s in ch.get('servers') or []:
+                  u = (s.get('stream') or '').strip()
+                  while u.endswith('\\'):
+                      u = u[:-1].strip()
+                  if not u or u in seen:
+                      continue
+                  seen.add(u)
+                  servers.append((ch['name'], u))
+          print('servers to probe', len(servers), flush=True)
+
+          UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
+          ctx = ssl.create_default_context()
+          ctx.check_hostname = False
+          ctx.verify_mode = ssl.CERT_NONE
+          TIMEOUT = 12
+
+          def probe(item):
+              name, url = item
+              out = {'url': url, 'ok': False}
+              if not url.lower().startswith('http'):
+                  out['status'] = 'not-http'
+                  return out
+              quoted = urllib.parse.quote(url, safe=":/?&=%#+~@[]!$&'()*;,=")
+              for method in ('GET', 'HEAD'):
+                  try:
+                      req = urllib.request.Request(quoted, method=method, headers={
+                          'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=0-2047'})
+                      with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
+                          code = r.getcode()
+                          out['status'] = code
+                          if 200 <= code < 400:
+                              out['ok'] = True
+                              return out
+                  except urllib.error.HTTPError as e:
+                      out['status'] = e.code
+                      if 400 <= e.code < 500 and e.code not in (401, 403, 408, 429):
+                          return out
+                  except (urllib.error.URLError, socket.timeout, OSError) as e:
+                      out['status'] = type(e).__name__
+              return out
+
+          results, alive, t0 = [], 0, time.time()
+          with ThreadPoolExecutor(max_workers=64) as pool:
+              for i, r in enumerate(pool.map(probe, servers), 1):
+                  results.append(r)
+                  if r['ok']:
+                      alive += 1
+                  if i % 1000 == 0:
+                      print(f'{i} done, alive {alive}, {time.time()-t0:.0f}s', flush=True)
+
+          GONE = {'404', '400', '410', '451'}
+          dead = {r['url'] for r in results if not r['ok'] and str(r['status']) in GONE}
+          kept = []
+          for ch in doc['channels']:
+              srv = [s for s in (ch.get('servers') or []) if (s.get('stream') or '').strip() not in dead]
+              if not srv:
+                  continue
+              ch['servers'] = srv
+              kept.append(ch)
+          doc['channels'] = kept
+          json.dump(doc, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          summary = {'checked': len(results), 'alive': alive, 'dead': len(results) - alive,
+                     'confirmed_dead_removed': len(dead), 'channels': len(kept),
+                     'servers': sum(len(c['servers']) for c in kept),
+                     'checked_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          json.dump(summary, open('last-check.json', 'w'), ensure_ascii=False, indent=1)
+          print(json.dumps(summary))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json last-check.json
+          git diff --cached --quiet || (git commit -m "Daily link check: update channels.json" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
