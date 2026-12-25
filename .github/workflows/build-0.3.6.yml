@@ -1,0 +1,181 @@
+name: Build Yaman TV 0.3.6 (clean links)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch the v0.3.6 source zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern 'v036-source.zip' --dir /tmp/src --clobber
+          rm -rf YamanTV/0.3.6/source
+          mkdir -p YamanTV/0.3.6/source
+          unzip -q /tmp/src/v036-source.zip -d YamanTV/0.3.6/source
+          grep -n versionCode YamanTV/0.3.6/source/build.gradle
+      - name: Probe every server link and drop the dead ones
+        run: |
+          set -euo pipefail
+          cd YamanTV/0.3.6/source
+          python3 - <<'PY'
+          import json, os, time, ssl, urllib.request, urllib.error, socket, urllib.parse
+          from concurrent.futures import ThreadPoolExecutor
+
+          doc = json.load(open('channels.json'))
+          servers, seen = [], set()
+          for ch in doc['channels']:
+              for s in ch.get('servers') or []:
+                  u = (s.get('stream') or '').strip()
+                  while u.endswith('\\'):
+                      u = u[:-1].strip()
+                  if not u or u in seen:
+                      continue
+                  seen.add(u)
+                  servers.append((ch['name'], u))
+          print('servers to probe', len(servers), flush=True)
+
+          UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
+          ctx = ssl.create_default_context()
+          ctx.check_hostname = False
+          ctx.verify_mode = ssl.CERT_NONE
+          TIMEOUT = 12
+
+          def probe(item):
+              name, url = item
+              out = {'name': name, 'url': url, 'ok': False}
+              if not url.lower().startswith('http'):
+                  out['status'] = 'not-http'
+                  return out
+              quoted = urllib.parse.quote(url, safe=":/?&=%#+~@[]!$&'()*;,=")
+              for method in ('GET', 'HEAD'):
+                  try:
+                      req = urllib.request.Request(quoted, method=method, headers={
+                          'User-Agent': UA, 'Accept': '*/*', 'Range': 'bytes=0-2047'})
+                      with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
+                          code = r.getcode()
+                          out['status'] = code
+                          if 200 <= code < 400:
+                              out['ok'] = True
+                              return out
+                  except urllib.error.HTTPError as e:
+                      out['status'] = e.code
+                      if 400 <= e.code < 500 and e.code not in (401, 403, 408, 429):
+                          return out
+                  except (urllib.error.URLError, socket.timeout, OSError) as e:
+                      out['status'] = type(e).__name__
+              return out
+
+          results, alive, t0 = [], 0, time.time()
+          with ThreadPoolExecutor(max_workers=64) as pool:
+              for i, r in enumerate(pool.map(probe, servers), 1):
+                  results.append(r)
+                  if r['ok']:
+                      alive += 1
+                  if i % 1000 == 0:
+                      print(f'{i} done, alive {alive}, {time.time()-t0:.0f}s', flush=True)
+
+          GONE = {'404', '400', '410', '451'}
+          dead = {r['url'] for r in results if not r['ok'] and str(r['status']) in GONE}
+          print('checked', len(results), 'alive', alive, 'dead', len(results) - alive, 'confirmed dead', len(dead), flush=True)
+
+          before_ch = len(doc['channels'])
+          before_srv = sum(len(c.get('servers') or []) for c in doc['channels'])
+          kept = []
+          for ch in doc['channels']:
+              srv = [s for s in (ch.get('servers') or []) if (s.get('stream') or '').strip() not in dead]
+              if not srv:
+                  continue
+              ch['servers'] = srv
+              kept.append(ch)
+          doc['channels'] = kept
+          after_ch = len(kept)
+          after_srv = sum(len(c['servers']) for c in kept)
+          print('after prune', after_ch, 'channels', after_srv, 'servers', flush=True)
+          json.dump(doc, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          os.makedirs('src/main/assets', exist_ok=True)
+          json.dump(doc, open('src/main/assets/channels.json', 'w'), ensure_ascii=False, indent=2)
+          summary = {'checked': len(results), 'alive': alive, 'dead': len(results) - alive,
+                     'confirmed_dead_removed': len(dead), 'channels_before': before_ch,
+                     'channels_after': after_ch, 'servers_before': before_srv, 'servers_after': after_srv,
+                     'checked_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+          json.dump(summary, open('clean-summary.json', 'w'))
+          print(json.dumps(summary))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A .
+          git diff --cached --quiet || (git commit -m "Yaman TV 0.3.6 source: merged shared streams, dead links pruned" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
+      - name: Build
+        working-directory: YamanTV/0.3.6/source
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+      - name: Sign
+        env:
+          PASS_YAMAN: ${{ secrets.PASS_YAMAN }}
+          KEYSTORE_YAMAN_B64: ${{ secrets.KEYSTORE_YAMAN_B64 }}
+        run: |
+          set +e
+          set -uo pipefail
+          mkdir -p out
+          cp YamanTV/0.3.6/source/build/outputs/apk/release/*.apk out/Yaman-TV-0.3.6-unsigned.apk
+          APK=out/Yaman-TV-0.3.6-unsigned.apk
+          KS="$RUNNER_TEMP/yaman.keystore"
+          printf '%s' "$KEYSTORE_YAMAN_B64" | tr -d '\r\n ' > "$RUNNER_TEMP/ks.b64"
+          base64 -d < "$RUNNER_TEMP/ks.b64" > "$KS"
+          LIST="$RUNNER_TEMP/keystore-list.txt"
+          FOUND=""
+          for cand in "$PASS_YAMAN" "$(printf '%s' "$PASS_YAMAN" | tr -d '\r\n')"; do
+            keytool -list -v -keystore "$KS" -storepass "$cand" > "$LIST" 2>&1
+            if grep -q 'Alias name' "$LIST"; then FOUND="$cand"; break; fi
+          done
+          if [ -n "$FOUND" ]; then
+            KSTYPE="$(grep -i 'Keystore type' "$LIST" | head -1 | sed 's/.*: //' | tr -d ' \r')"
+            ALIAS="$(grep -i 'Alias name' "$LIST" | head -1 | sed 's/.*Alias name: //' | tr -d ' \r')"
+            APKSIGNER="$(find /usr/local/lib/android/sdk -name apksigner -type f 2>/dev/null | sort -V | tail -1)"
+            export KSPASS="$FOUND"
+            echo "KSTYPE=$KSTYPE ALIAS=$ALIAS"
+            "$APKSIGNER" sign --ks "$KS" --ks-type "$KSTYPE" --ks-key-alias "$ALIAS" --ks-pass env:KSPASS --key-pass env:KSPASS --out out/Yaman-TV-0.3.6-signed.apk "$APK"
+            "$APKSIGNER" verify --verbose --print-certs out/Yaman-TV-0.3.6-signed.apk > out/verify.txt 2>&1
+            head -6 out/verify.txt
+            grep -q 'Verifies' out/verify.txt && rm -f "$APK"
+          else
+            echo "SIGNING_SKIPPED: keystore refused PASS_YAMAN"
+          fi
+          ls -la out
+          (cd out && sha256sum *.apk | tee SHA256SUMS)
+      - name: Keep the APK in YamanTV/0.3.6/android
+        run: |
+          set -uo pipefail
+          mkdir -p YamanTV/0.3.6/android
+          rm -f YamanTV/0.3.6/android/*.apk YamanTV/0.3.6/android/SHA256SUMS YamanTV/0.3.6/android/verify.txt
+          cp out/* YamanTV/0.3.6/android/
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A YamanTV/0.3.6/android
+          if git diff --cached --quiet; then echo "APK unchanged"; else git commit -m "Yaman TV 0.3.6: signed APK" || true; git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true; git push origin HEAD || true; fi
+      - name: Publish the v0.3.6 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view v0.3.6 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v0.3.6 out/*.apk out/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v0.3.6 out/*.apk out/SHA256SUMS --repo "$GITHUB_REPOSITORY" --prerelease --title "Yaman TV 0.3.6 — dedupe + clean links" --notes "Merged channels sharing a stream; dropped confirmed dead links."
+          fi
