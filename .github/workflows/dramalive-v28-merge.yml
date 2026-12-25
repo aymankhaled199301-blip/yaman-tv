@@ -1,0 +1,301 @@
+name: Merge DramaLive v28 into catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge v28 channels and streams into channels.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, unicodedata, time
+
+          doc = json.load(open('channels.json'))
+          chs = doc['channels']
+          before_ch = len(chs)
+          before_srv = sum(len(c.get('servers') or []) for c in chs)
+          orig_ids = [c.get('id') for c in chs]
+
+          dl = json.load(open('staging/dramalive-v28-urls.json'))
+          dlchs = dl.get('channels') or []
+
+          def norm(s):
+              s = (s or '').strip().lower()
+              s = ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
+              s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+              s = re.sub(r'[^\w\u0600-\u06FF ]', ' ', s)
+              return s
+
+          FILLER = set('tv channel live hd fhd uhd sd 4k hq قناة قناه بث مباشر لايف'.split())
+          def key(s):
+              toks = []
+              for t in norm(s).split():
+                  if t in FILLER:
+                      continue
+                  if t in ('s', 'sport', 'sports'):
+                      t = 'sport'
+                  toks.append(t)
+              return ' '.join(sorted(toks))
+
+          bb = doc['channels']
+          id_index = {}
+          name_index = {}
+          stream_map = {}
+          for c in bb:
+              cid = c.get('id')
+              if cid:
+                  id_index[cid] = c
+              for k in [c.get('name', '')] + (c.get('aliases') or []):
+                  kk = key(k)
+                  if kk and kk not in name_index:
+                      name_index[kk] = c
+              for s in c.get('servers') or []:
+                  u = (s.get('stream') or '').strip().rstrip('\\')
+                  if u and u not in stream_map:
+                      stream_map[u] = cid
+
+          SEC_ORDER = ['أخبار', 'رياضة', 'قنوات دينية', 'أطفال', 'وثائقيات', 'أفلام ومسلسلات', 'موسيقى ورسوم', 'تقنية وثقافة', 'منوّعات']
+          AR_SEC = ['أخبار', 'رياضة', 'قنوات دينية', 'أطفال', 'وثائقيات', 'أفلام ومسلسلات', 'موسيقى ورسوم', 'تقنية وثقافة', 'منوّعات']
+
+          COUNTRY = {
+              'Yemen': 'اليمن', 'Saudi Arabia': 'السعودية', 'Egypt': 'مصر', 'United Arab Emirates': 'الإمارات',
+              'Jordan': 'الأردن', 'Qatar': 'قطر', 'Iraq': 'العراق', 'Kuwait': 'الكويت', 'Oman': 'عمان',
+              'Bahrain': 'البحرين', 'Palestine': 'فلسطين', 'Sudan': 'السودان', 'Tunisia': 'تونس',
+              'Morocco': 'المغرب', 'Algeria': 'الجزائر', 'Libya': 'ليبيا', 'Somalia': 'الصومال',
+              'Syria': 'سوريا', 'Lebanon': 'لبنان', 'Turkey': 'تركيا', 'Iran': 'إيران', 'Israel': 'إسرائيل',
+              'United States': 'الولايات المتحدة', 'United Kingdom': 'بريطانيا', 'France': 'فرنسا', 'Germany': 'ألمانيا',
+              'Italy': 'إيطاليا', 'Spain': 'إسبانيا', 'Netherlands': 'هولندا', 'Belgium': 'بلجيكا', 'Sweden': 'السويد',
+              'Norway': 'النرويج', 'Denmark': 'الدنمارك', 'Switzerland': 'سويسرا', 'Austria': 'النمسا', 'Greece': 'اليونان',
+              'Poland': 'بولندا', 'Portugal': 'البرتغال', 'Ireland': 'أيرلندا', 'Finland': 'فنلندا', 'Romania': 'رومانيا',
+              'Hungary': 'المجر', 'Czech Republic': 'التشيك', 'Russia': 'روسيا', 'Russian Federation': 'روسيا',
+              'Ukraine': 'أوكرانيا', 'Belarus': 'بيلاروسيا', 'Canada': 'كندا', 'Mexico': 'المكسيك', 'Brazil': 'البرازيل',
+              'Argentina': 'الأرجنتين', 'Chile': 'تشيلي', 'Colombia': 'كولومبيا', 'Peru': 'البيرو', 'Venezuela': 'فنزويلا',
+              'Ecuador': 'الإكوادور', 'Bolivia': 'بوليفيا', 'Paraguay': 'باراغواي', 'Uruguay': 'أوروغواي',
+              'India': 'الهند', 'Pakistan': 'باكستان', 'Bangladesh': 'بنغلاديش', 'China': 'الصين', 'Japan': 'اليابان',
+              'Korea': 'كوريا', 'Indonesia': 'إندونيسيا', 'Malaysia': 'ماليزيا', 'Philippines': 'الفلبين',
+              'Thailand': 'تايلاند', 'Viet Nam': 'فيتنام', 'Singapore': 'سنغافورة', 'Australia': 'أستراليا',
+              'New Zealand': 'نيوزيلندا', 'South Africa': 'جنوب أفريقيا', 'Nigeria': 'نيجيريا', 'Kenya': 'كينيا',
+              'Ethiopia': 'إثيوبيا', 'Ghana': 'غانا', 'Afghanistan': 'أفغانستان', 'Kurdistan': 'كردستان',
+              'Taiwan': 'تايوان', 'Hong Kong': 'هونغ كونغ', 'Cyprus': 'قبرص', 'Croatia': 'كرواتيا', 'Serbia': 'صربيا',
+              'Bulgaria': 'بلغاريا', 'Slovakia': 'سلوفاكيا', 'Slovenia': 'سلوفينيا', 'Lithuania': 'ليتوانيا',
+              'Latvia': 'لاتفيا', 'Estonia': 'إستونيا', 'Moldova': 'مولدوفا', 'Georgia': 'جورجيا', 'Armenia': 'أرمينيا',
+              'Azerbaijan': 'أذربيجان', 'Kazakhstan': 'كازاخستان', 'Uzbekistan': 'أوزبكستان', 'Mongolia': 'منغوليا',
+              'Nepal': 'نيبال', 'Sri Lanka': 'سريلانكا', 'Myanmar': 'ميانمار', 'Cambodia': 'كمبوديا', 'Laos': 'لاوس',
+              'Albania': 'ألبانيا', 'Tanzania': 'تنزانيا', 'Uganda': 'أوغندا', 'Zimbabwe': 'زيمبابوي', 'Zambia': 'زامبيا',
+              'Mozambique': 'موزمبيق', 'Angola': 'أنغولا', 'Cameroon': 'الكاميرون', 'Senegal': 'السنغال', 'Mali': 'مالي',
+              'Madagascar': 'مدغشقر', 'Mauritania': 'موريتانيا', 'Djibouti': 'جيبوتي', 'Comoros': 'جزر القمر',
+              'Brunei Darussalam': 'بروناي', 'Maldives': 'جزر المالديف', 'Bhutan': 'بوتان', 'Fiji': 'فيجي',
+              'Papua New Guinea': 'بابوا غينيا الجديدة', 'Iceland': 'آيسلندا', 'Luxembourg': 'لوكسمبورغ', 'Malta': 'مالطا',
+              'Monaco': 'موناكو', 'Andorra': 'أندورا', 'San Marino': 'سان مارينو', 'Liechtenstein': 'ليختنشتاين',
+              'Jersey': 'جيرسي', 'Guernsey': 'غيرنزي', 'Isle Of Man': 'جزيرة مان', 'Gibraltar': 'جبل طارق',
+              'Kyrgyzstan': 'قيرغيزستان', 'Tajikistan': 'طاجيكستان', 'Turkmenistan': 'تركمانستان', 'Kurdistan Region': 'كردستان',
+          }
+          ARAB_COUNTRIES = set(COUNTRY.values())
+
+          def section_for(r):
+              name = (r.get('name') or '').lower()
+              topics = [str(t).lower() for t in (r.get('topics') or [])]
+              # name-based detection first (Alwan sub-channels etc.)
+              if any(w in name for w in ['sport', 'رياض', 'كورة', 'bein s', 'ssc', 'dazn']):
+                  return 'رياضة'
+              if any(w in name for w in ['اطفال', 'أطفال', 'atfal', 'kids', 'cartoon', 'toon', 'anime', 'انمي', 'أنمي']):
+                  return 'أطفال'
+              if any(w in name for w in ['وثائق', 'documentary', 'doc']):
+                  return 'وثائقيات'
+              if any(w in name for w in ['اخبار', 'أخبار', 'news', 'akhbar']):
+                  return 'أخبار'
+              if any(w in name for w in ['دين', 'قران', 'قرآن', 'quran', 'islam', 'religious', 'church', 'gospel']):
+                  return 'قنوات دينية'
+              if any(w in name for w in ['aflam', 'افلام', 'أفلام', 'film', 'movie', 'cinema', 'mosalsal', 'مسلسل', 'series', 'drama', 'دراما', 'turkey', 'turkish', 'تركي']):
+                  return 'أفلام ومسلسلات'
+              if any(w in name for w in ['music', 'موسيق', 'اغاني', 'أغاني', 'song', 'radio']):
+                  return 'موسيقى ورسوم'
+              if any(w in name for w in ['science', 'tech', 'تقني', 'ثقاف', 'cooking', 'طبخ']):
+                  return 'تقنية وثقافة'
+              for t in topics:
+                  if t in ('news',):
+                      return 'أخبار'
+                  if t in ('sports', 'sport', 'live matches', 'bein sport'):
+                      return 'رياضة'
+                  if t in ('religious', 'quran'):
+                      return 'قنوات دينية'
+                  if t in ('kids', 'anime', 'cartoon'):
+                      return 'أطفال'
+                  if t in ('documentary',):
+                      return 'وثائقيات'
+                  if t in ('movies', 'series', 'shahid', 'osn', 'netflix', 'weyyak', 'rotana', 'mbc', 'art', 'bein entertainment', 'arabic entertainment'):
+                      return 'أفلام ومسلسلات'
+                  if t in ('music',):
+                      return 'موسيقى ورسوم'
+                  if t in ('science', 'cooking', 'live twitch'):
+                      return 'تقنية وثقافة'
+              return 'منوّعات'
+
+          def country_for(r):
+              for t in (r.get('topics') or []):
+                  if t in COUNTRY:
+                      return COUNTRY[t]
+                  if t in ARAB_COUNTRIES:
+                      return t
+              return 'غير محدد'
+
+          def company_for(name):
+              n = (name or '').lower()
+              rules = [
+                  ('bein', 'BeIN'), ('alwan', 'ALWAN'), ('الوان', 'ALWAN'), ('ألوان', 'ALWAN'), ('mbc', 'MBC'),
+                  ('rotana', 'ROTANA'), ('osn', 'OSN'), ('shahid', 'Shahid'), ('netflix', 'NETFLIX'),
+                  ('dazn', 'DAZN'), ('ssc', 'SSC'), ('ksa', 'KSA'), ('bbc', 'BBC'), ('cnn', 'CNN'), ('sky', 'Sky'),
+                  ('dw', 'DW'), ('france', 'France TV'), ('euronews', 'Euronews'), ('al jazeera', 'Al Jazeera'),
+                  ('الجزيرة', 'Al Jazeera'), ('alarabiya', 'Al Arabiya'), ('العربية', 'Al Arabiya'),
+                  ('abu dhabi', 'Abu Dhabi'), ('ابو ظبي', 'Abu Dhabi'), ('أبوظبي', 'Abu Dhabi'), ('dubai', 'Dubai'),
+                  ('starz', 'STARZ'), ('discovery', 'Discovery'), ('national geographic', 'National Geographic'),
+                  ('fox', 'FOX'), ('art', 'ART'), ('roya', 'Roya'), ('alarab', 'Al Arab'), ('الراي', 'Al Rai'),
+              ]
+              for w, comp in rules:
+                  if w in n:
+                      return comp
+              return 'غير محدد'
+
+          added_new = []
+          added_servers_existing = 0
+          added_servers_new = 0
+          matched_existing = 0
+          skipped_dup_streams = 0
+          no_new_stream = 0
+          new_sections = {}
+          matched_dl_ids = set()
+          new_alwan = []
+
+          for r in dlchs:
+              cid = r.get('id')
+              streams = []
+              for s in r.get('streams') or []:
+                  u = (s.get('url') or '').strip().rstrip('\\')
+                  if u.startswith('http') and u not in streams:
+                      streams.append(u)
+              if not streams:
+                  continue
+              name = r.get('name') or cid
+              tgt = id_index.get(cid)
+              if tgt is None:
+                  parts = [p.strip() for p in re.split(r'[|｜]', name) if p.strip()]
+                  for p in parts:
+                      kk = key(p)
+                      if kk and kk in name_index:
+                          tgt = name_index[kk]
+                          break
+                  if tgt is None:
+                      kk = key(name)
+                      tgt = name_index.get(kk)
+              if tgt is not None:
+                  matched_existing += 1
+                  matched_dl_ids.add(tgt.get('id'))
+                  have = {(s.get('stream') or '').strip().rstrip('\\') for s in (tgt.get('servers') or [])}
+                  added_here = 0
+                  for u in streams:
+                      if u in have:
+                          skipped_dup_streams += 1
+                          continue
+                      owner = stream_map.get(u)
+                      if owner is not None and owner != tgt.get('id'):
+                          skipped_dup_streams += 1
+                          continue
+                      if owner is None:
+                          stream_map[u] = tgt.get('id')
+                      tgt.setdefault('servers', []).append({'name': 'المصدر' if not tgt.get('servers') else 'المصدر ' + str(len(tgt.get('servers', [])) + 1), 'stream': u})
+                      have.add(u)
+                      added_here += 1
+                  added_servers_existing += added_here
+                  if not tgt.get('image') and r.get('image'):
+                      tgt['image'] = r.get('image')
+                  if r.get('keys'):
+                      old = tgt.get('keys') or []
+                      merged = list(dict.fromkeys((old if isinstance(old, list) else [old]) + r['keys']))
+                      if merged != old:
+                          tgt['keys'] = merged
+                          tgt['drm'] = 'clearkey'
+                  # add alternate name as alias
+                  for p in [p.strip() for p in re.split(r'[|｜]', name) if p.strip()]:
+                      if p != tgt.get('name') and p not in (tgt.get('aliases') or []):
+                          tgt.setdefault('aliases', []).append(p)
+              else:
+                  fresh = []
+                  for u in streams:
+                      if u in stream_map:
+                          skipped_dup_streams += 1
+                          continue
+                      fresh.append(u)
+                  if not fresh:
+                      no_new_stream += 1
+                      continue
+                  nid = cid
+                  if nid in id_index:
+                      base = nid
+                      j = 2
+                      while f'{base}-{j}' in id_index:
+                          j += 1
+                      nid = f'{base}-{j}'
+                  parts = [p.strip() for p in re.split(r'[|｜]', name) if p.strip()]
+                  aliases = [p for p in parts[1:] if p] + [p for p in [name] if p and p != name]
+                  sec = section_for(r)
+                  newc = {
+                      'id': nid, 'name': name, 'aliases': list(dict.fromkeys(aliases)),
+                      'section': sec, 'country': country_for(r), 'company': company_for(name),
+                      'language': 'ar', 'provider': '', 'live_page': '',
+                      'directory_required': False, 'flash': False, 'technical_demo': False,
+                      'servers': [{'name': 'المصدر' if i == 0 else 'المصدر ' + str(i + 1), 'stream': u} for i, u in enumerate(fresh)],
+                  }
+                  if r.get('image'):
+                      newc['image'] = r['image']
+                  if r.get('keys'):
+                      newc['drm'] = 'clearkey'
+                      newc['keys'] = list(dict.fromkeys(r['keys']))
+                  added_new.append(newc)
+                  id_index[nid] = newc
+                  for k in [newc['name']] + newc['aliases']:
+                      kk = key(k)
+                      if kk and kk not in name_index:
+                          name_index[kk] = newc
+                  for u in fresh:
+                      stream_map[u] = nid
+                  added_servers_new += len(fresh)
+                  new_sections[sec] = new_sections.get(sec, 0) + 1
+                  if 'alwan' in name.lower() or 'الوان' in name or 'ألوان' in name:
+                      new_alwan.append({'id': nid, 'name': name, 'section': sec, 'servers': len(fresh)})
+
+          added_new.sort(key=lambda c: (SEC_ORDER.index(c['section']) if c['section'] in SEC_ORDER else len(SEC_ORDER), norm(c['name'])))
+          doc['channels'] = chs + added_new
+          doc['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+          # safety: every original id still present
+          now_ids = {c.get('id') for c in doc['channels']}
+          missing = [i for i in orig_ids if i and i not in now_ids]
+          assert not missing, f'missing original ids: {missing[:5]}'
+          json.dump(doc, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          after_ch = len(doc['channels'])
+          after_srv = sum(len(c.get('servers') or []) for c in doc['channels'])
+          report = {
+              'before_channels': before_ch, 'before_servers': before_srv,
+              'after_channels': after_ch, 'after_servers': after_srv,
+              'dramalive_v28_channels': len(dlchs), 'dramalive_v28_with_streams': sum(1 for r in dlchs if r.get('streams')),
+              'new_channels': len(added_new), 'new_servers': added_servers_new + added_servers_existing,
+              'added_servers_to_existing': added_servers_existing, 'added_servers_new_channels': added_servers_new,
+              'matched_existing_channels': matched_existing, 'skipped_duplicate_streams': skipped_dup_streams,
+              'no_new_stream_channels': no_new_stream,
+              'new_sections': new_sections, 'new_alwan_channels': new_alwan[:40], 'new_alwan_count': len(new_alwan),
+              'merged_at': doc['updated'],
+          }
+          json.dump(report, open('reports/dramalive-v28-merge.json', 'w'), ensure_ascii=False, indent=1)
+          print(json.dumps({k: v for k, v in report.items() if k != 'new_alwan_channels'}, ensure_ascii=False))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json reports/dramalive-v28-merge.json
+          git diff --cached --quiet || (git commit -m "Catalog: merge DramaLive v28 channels and servers" && git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD)
