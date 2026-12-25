@@ -50,7 +50,7 @@ final class Catalog {
         LinkedHashSet<String> values=new LinkedHashSet<>();
         for(Channel c:all){String v=dimensionValue(c,dimension);if(!v.isEmpty()&&!UNKNOWN.equals(v))values.add(v);}
         // 0.3.16: ترتيب الباقات مثل ما يجي من الكتالوج
-        return sorted;
+        return new ArrayList<>(values);
     }
     static boolean matches(Channel c,String q){return norm(c.title+" "+c.english+" "+c.topic+" "+c.country+" "+c.latinCountry+" "+c.company+" "+c.aliases).contains(q);}
     static List<Channel> filter(List<Channel> all,String selected,boolean countries,String query,Set<String> saved,List<String> recent){return filter(all,selected,countries?COUNTRY:SECTION,query,saved,recent);}
