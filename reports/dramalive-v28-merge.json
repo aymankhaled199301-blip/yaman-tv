@@ -1,0 +1,36 @@
+{
+ "before_channels": 10507,
+ "before_servers": 12477,
+ "after_channels": 10913,
+ "after_servers": 12945,
+ "dramalive_v28_channels": 15633,
+ "dramalive_v28_with_streams": 7718,
+ "new_channels": 406,
+ "new_servers": 468,
+ "added_servers_to_existing": 60,
+ "added_servers_new_channels": 408,
+ "matched_existing_channels": 6343,
+ "skipped_duplicate_streams": 7350,
+ "no_new_stream_channels": 969,
+ "new_sections": {
+  "رياضة": 118,
+  "أخبار": 11,
+  "أطفال": 5,
+  "منوّعات": 175,
+  "أفلام ومسلسلات": 36,
+  "موسيقى ورسوم": 26,
+  "وثائقيات": 3,
+  "قنوات دينية": 30,
+  "تقنية وثقافة": 2
+ },
+ "new_alwan_channels": [
+  {
+   "id": "live_tv_panel_7b6fb9cf2640af7bbd8601b32e455ffb",
+   "name": "Alwan 3 | الوان 3",
+   "section": "رياضة",
+   "servers": 1
+  }
+ ],
+ "new_alwan_count": 1,
+ "merged_at": "2026-12-25T15:13:48Z"
+}
