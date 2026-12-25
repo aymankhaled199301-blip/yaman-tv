@@ -1,0 +1,103 @@
+name: DramaLive v28 redirect probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe glbr redirect for Alwan and Bein
+        run: |
+          set -uo pipefail
+          pip install --quiet pycryptodome
+          python3 - <<'PY'
+          import json, base64, urllib.request, urllib.error, os, uuid, ssl
+          from Crypto.Cipher import AES
+          from Crypto.Util.Padding import pad, unpad
+
+          KEY = b'43fc9b1a3f854049'
+          BASE = 'http://main.eastgoessouth.online/api/live/livedrama/v13.0.0/'
+          DEVICE = str(uuid.uuid4())
+          HDR = {
+              'Accept': '*/*', 'Accept-Language': 'en-US,en;q=0.9',
+              'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+          }
+          FIELDS = {
+              'user_id': '1798111160044000_notloggedin.com_dramalive3',
+              'device_id': DEVICE, 'device_api': 'chrome/158.0.0.0', 'version_name': 'web_241',
+              'language': 'en', 'timezone': 'Asia/Aden', 'device_type': 'pc', 'os_platform': 'web', 'os': 'linux',
+              'KEY_ACTIVATED_TYPE': '232425', 'store': 'web', 'isStoreVersion': True, 'isPremium': False,
+              'isCoupon_active': False, 'hideAds': False,
+              'appCount': '{"runCount":1,"adsLoaded":0,"adsShowed":0,"adsFailed":0}',
+          }
+          ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+          def enc(obj):
+              iv = os.urandom(16)
+              ct = AES.new(KEY, AES.MODE_CBC, iv).encrypt(pad(json.dumps(obj, separators=(',', ':')).encode(), 16))
+              return base64.b64encode(ct).decode() + ':' + base64.b64encode(iv).decode()
+          def dec(text):
+              t = text.strip(); c, iv = t.split(':', 1)
+              raw = AES.new(KEY, AES.MODE_CBC, base64.b64decode(iv)).decrypt(base64.b64decode(c))
+              return json.loads(unpad(raw, 16).decode('utf-8', 'replace'))
+          def post(url, obj, ctype='text/plain; charset=utf-8'):
+              body = enc(obj).encode(); h = dict(HDR); h['Content-Type'] = ctype; h['Content-Length'] = str(len(body))
+              req = urllib.request.Request(url, data=body, headers=h, method='POST')
+              try:
+                  with urllib.request.urlopen(req, timeout=45, context=ctx) as r:
+                      raw = r.read().decode('utf-8', 'replace'); st = r.status
+              except urllib.error.HTTPError as e:
+                  raw = e.read().decode('utf-8', 'replace'); st = e.code
+              out = {'status': st, 'len': len(raw), 'head': raw[:100]}
+              try: out['dec'] = dec(raw)
+              except Exception as e: out['err'] = type(e).__name__ + ':' + str(e)[:100]
+              return out
+          def body(extra):
+              b = dict(FIELDS); b.update(extra); return b
+
+          res = {'steps': []}
+          for cid in ['live_tv_panel_985d709fdd1ab07f9f51c32558b49a50', 'live_tv_beinsport1']:
+              g = post(BASE + 'glasbi', body({'id': cid}))
+              live = (g.get('dec') or {}).get('live') or {}
+              res['steps'].append({'id': cid, 'glasbi': g})
+              req = body({'id': cid, 'url': live.get('url'), 'agent': live.get('agent')})
+              for host in ['http://redirect.eastgoessouth.online/redirect/glbr', 'https://redirect.eastgoessouth.online/redirect/glbr', 'https://re.highperformanceconnect.shop/redirect/glbr']:
+                  r = post(host, req)
+                  r['host'] = host
+                  res['steps'].append({'id': cid, 'glbr': r})
+              # also try each backup placeholder via glbr
+              backup = live.get('backup') or ''
+              for part in backup.split(' -;- '):
+                  p = part.strip()
+                  if not p: continue
+                  if p.startswith('{'):
+                      try:
+                          obj = json.loads(p)
+                      except Exception:
+                          continue
+                      if obj.get('url'):
+                          for host in ['http://redirect.eastgoessouth.online/redirect/glbr', 'https://re.highperformanceconnect.shop/redirect/glbr']:
+                              r = post(host, body({'id': cid, 'url': obj.get('url'), 'agent': obj.get('agent') or 'redirect'}))
+                              r['host'] = host; r['src'] = obj.get('url')
+                              res['steps'].append({'id': cid, 'glbr_backup': r})
+                  else:
+                      pp, _, ag = p.partition(' -- ')
+                      if 'custom_handler' in pp:
+                          for host in ['http://redirect.eastgoessouth.online/redirect/glbr', 'https://re.highperformanceconnect.shop/redirect/glbr']:
+                              r = post(host, body({'id': cid, 'url': pp.strip(), 'agent': (ag or 'redirect').strip()}))
+                              r['host'] = host; r['src'] = pp.strip()
+                              res['steps'].append({'id': cid, 'glbr_custom': r})
+                              break
+          os.makedirs('reports', exist_ok=True)
+          json.dump(res, open('reports/dramalive-v28-redirect.json', 'w'), ensure_ascii=False, indent=1)
+          print('REDIRECT DONE')
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add reports/dramalive-v28-redirect.json
+          git diff --cached --quiet || (git commit -m "DramaLive v28 redirect probe" && git push origin HEAD)
