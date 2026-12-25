@@ -1,0 +1,42 @@
+name: Put Yaman trusted channels first
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reorder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move trusted channels to the front of the catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern 'yaman-first.json' --dir /tmp/first --clobber
+          python3 - <<'PY'
+          import json
+          names = json.load(open('/tmp/first/yaman-first.json'))
+          low = [n.strip().lower() for n in names]
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          first, rest = [], []
+          for c in chs:
+              if (c.get('name') or '').strip().lower() in low:
+                  first.append(c)
+              else:
+                  rest.append(c)
+          first.sort(key=lambda c: low.index((c.get('name') or '').strip().lower()))
+          d['channels'] = first + rest
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('first', len(first), 'rest', len(rest))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: put Yaman trusted channels first" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
