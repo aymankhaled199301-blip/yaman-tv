@@ -13651,27 +13651,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_4a79b74bc7571e3415b34eee731f1b35",
-      "name": "News12 Bronx",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/d6xQiaf.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12XH_A1/index_new.m3u8?omap=https"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_05b9aceb4db3dea1a723bcebe439f857",
       "name": "News12 Brooklyn",
       "aliases": [],
@@ -13732,10 +13711,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12HH_A1/index_new.m3u8?omap=https"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_WC_A1/index_new.m3u8"
         }
       ]
@@ -13782,32 +13757,7 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12JH_CENT_A1/index_new.m3u8?omap=https"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NJ_A1/index_new.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_8c219823f2a24e8bf5d9683f420ac942",
-      "name": "News12+ New York",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.ibb.co/tThKYM09/news12plus-NYC.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NYC_A1/index_new.m3u8"
         }
       ]
     },
@@ -33839,10 +33789,6 @@
         {
           "name": "المصدر",
           "stream": "https://canalmasuruguay.com/hls/720p/index.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live-evg11.tv360.bitel.com.pe/bitel/mastvSRT/playlist.m3u8"
         }
       ]
     },
@@ -34800,27 +34746,6 @@
         {
           "name": "المصدر",
           "stream": "https://3abn.bozztv.com/3abn2/Fre_live/smil:Fre_live.smil/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_7bc4ac9d5cf70398e85892981a376263",
-      "name": "3ABN Latino",
-      "aliases": [],
-      "section": "قنوات دينية",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/DrGJhG3.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://138.59.177.78:9999/play/a0a3/index.m3u8"
         }
       ]
     },
@@ -84866,10 +84791,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "http://45.226.205.96:48000/play/a09p/index.m3u8"
-        },
-        {
-          "name": "المصدر",
           "stream": "http://210.210.155.37/qwr9ew/s/s08/index.m3u8"
         }
       ]
@@ -94154,27 +94075,6 @@
         {
           "name": "المصدر",
           "stream": "https://lbgo.bozztv.com/ssh101/ssh101/kalientecusco/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_a7733d6c6b8d434ee09b50622a006fa4",
-      "name": "TV MAR",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "البيرو",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/VXvbNjT.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
         }
       ]
     },
@@ -136969,29 +136869,6 @@
       ]
     },
     {
-      "id": "live_tv_panel_028336e3d3fe9e3fd3e3e74f0a48fe6f",
-      "name": "Almasirah Mubasher | المسيرة مباشر",
-      "aliases": [
-        "Al Masirah Mubacher (642p) [Not 24/7]"
-      ],
-      "section": "منوّعات",
-      "country": "اليمن",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://logo.twoapistack.work/img/channels/live_tv_panel_028336e3d3fe9e3fd3e3e74f0a48fe6f.png?v=1792780616",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_panel_022d3b36c9113c15d9c2cdb7f9460ab9",
       "name": "Assahat TV | الساحات",
       "aliases": [
@@ -137843,29 +137720,6 @@
         {
           "name": "المصدر",
           "stream": "https://ert-ucdn.broadpeak-aas.com/bpk-tv/VOULITV/default/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_51dbb82448f0a7f823324c92f27df4f7",
-      "name": "HELLENIC TV",
-      "aliases": [
-        "Hellenic TV"
-      ],
-      "section": "منوّعات",
-      "country": "اليونان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://www.tv14.net/wp-content/uploads/2010/10/Hellenic-TV.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://l5.cloudskep.com/hellenictv/htv/playlist.m3u8"
         }
       ]
     },
@@ -173833,27 +173687,6 @@
         {
           "name": "المصدر",
           "stream": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/srf_info/live.livx/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_21446ffc235aaa6b844561572b46161d",
-      "name": "Tele 1",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "سويسرا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://icanlive.tv/pictures/tele1.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tele1-live.ercdn.net/tele1/tele1.m3u8"
         }
       ]
     },
@@ -219154,27 +218987,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_47f91c20d2cedee3c88691cd35877955",
-      "name": "Ecua Stereo Radio TV",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/tnFZY5O.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://video.misistemareseller.com:3027/live/ecuastereotvlive.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_b5180a893c13acf913434793f102cbdb",
       "name": "El Sol Network TV",
       "aliases": [],
@@ -221921,27 +221733,6 @@
         {
           "name": "المصدر",
           "stream": "https://eu1.servers10.com:8081/8214/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_7e1e1d75c1881a4ca9dddf67a2438439",
-      "name": "Metropolitana del Cuzco",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/0B04qgM.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://video1.earthcam.com/myearthcam/075ff02f78c35af55564cf3af3b3f750.flv/playlist.m3u8"
         }
       ]
     },
