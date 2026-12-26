@@ -1,1 +1,10 @@
-0/51
+42/51
+002 seg=http://ar.ycncdn.online/0021012254/002/1008.js bytes=3235104 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+003 seg=http://ar.ycncdn.online/0021012254/003/1576.js bytes=1046972 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+004 seg=http://ar.ycncdn.online/0021012254/004/182.js bytes=3214236 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+005 seg=http://ar.ycncdn.online/0021012254/005/50.js bytes=4802084 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+007 seg=http://ar.ycncdn.online/0021012254/007/6617.js bytes=1061636 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+008 seg=http://ar.ycncdn.online/0021012254/008/1116.js bytes=4019440 head=b'G@\x00\x10\x00\x00\xb0\r\x00\x01\xc1\x00\x00\x00\x01\xf0'
+015 fail HTTP Error 404: Not Found
+106 fail HTTP Error 404: Not Found
+115 fail HTTP Error 404: Not Found
