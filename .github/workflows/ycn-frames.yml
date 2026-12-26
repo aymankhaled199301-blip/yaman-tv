@@ -1,0 +1,73 @@
+name: Grab ycncdn frames
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grab one frame per channel
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          mkdir -p reports/ycn-frames
+          python3 - <<'PY'
+          import json, subprocess, os
+          scan = json.load(open('reports/ycncdn-scan.json'))
+          ok = 0
+          for w in scan['working']:
+              num = w['number']; url = w['url']
+              out = f'reports/ycn-frames/{num}.jpg'
+              if os.path.exists(out) and os.path.getsize(out) > 2000:
+                  continue
+              cmd = ['ffmpeg','-y','-loglevel','error','-allowed_extensions','ALL','-rw_timeout','15000000',
+                     '-i', url, '-frames:v','1','-t','6','-vf','scale=480:270:force_original_aspect_ratio=decrease', out]
+              try:
+                  subprocess.run(cmd, timeout=40, check=False)
+              except Exception:
+                  pass
+              if os.path.exists(out) and os.path.getsize(out) > 2000:
+                  ok += 1
+          print('frames', ok, 'of', len(scan['working']))
+          PY
+      - name: Build contact sheets
+        run: |
+          python3 - <<'PY'
+          import os, glob
+          from PIL import Image, ImageDraw
+          files = sorted(glob.glob('reports/ycn-frames/*.jpg'))
+          good = []
+          for f in files:
+              try:
+                  im = Image.open(f); im.load(); good.append((os.path.basename(f)[:-4], im))
+              except Exception:
+                  pass
+          cols, rows = 4, 3
+          per = cols*rows
+          for i in range(0, len(good), per):
+              chunk = good[i:i+per]
+              sheet = Image.new('RGB', (cols*480, rows*270), (20,20,20))
+              d = ImageDraw.Draw(sheet)
+              for j,(num,im) in enumerate(chunk):
+                  x=(j%cols)*480; y=(j//cols)*270
+                  sheet.paste(im.convert('RGB').resize((480,270)), (x,y))
+                  d.rectangle([x,y,x+90,y+34], fill=(0,0,0))
+                  d.text((x+10,y+8), num, fill=(255,255,255))
+              sheet.save(f'reports/ycn-frames/sheet-{i//per+1}.jpg', quality=80)
+          print('sheets', (len(good)+per-1)//per, 'frames', len(good))
+          PY
+      - name: Commit frames
+        run: |
+          set -euo pipefail
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add reports/ycn-frames
+          git diff --cached --quiet || (git commit -m "Grab ycncdn channel frames" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
