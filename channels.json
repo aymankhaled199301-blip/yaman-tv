@@ -233962,6 +233962,732 @@
         }
       ],
       "image": "https://i.imgur.com/bZnDDPH.png"
+    },
+    {
+      "id": "ycn-002",
+      "name": "قناة إخبارية جزائرية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/002/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F002%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-003",
+      "name": "قناة جزائرية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/003/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F003%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-004",
+      "name": "قناة جزائرية (برنامج حكومي)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/004/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F004%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-005",
+      "name": "قناة رياضية (كرة قدم)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/005/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F005%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-007",
+      "name": "الجزائرية الثالثة (A3)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/007/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F007%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-008",
+      "name": "قناة جزائرية (دراما)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/008/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F008%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-009",
+      "name": "Dz+",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/009/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F009%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-021",
+      "name": "الشروق TV",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/021/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F021%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-022",
+      "name": "قناة رياضية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/022/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F022%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-023",
+      "name": "بلقيس",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/023/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F023%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-069",
+      "name": "قناة اجتماعية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/069/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F069%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-087",
+      "name": "ELBAZAR",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/087/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F087%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-091",
+      "name": "الجزائرية (إعلان)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/091/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F091%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-092",
+      "name": "AL24 News",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/092/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F092%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-093",
+      "name": "قناة دينية",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/093/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F093%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-100",
+      "name": "STARZPLAY دراما",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/100/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F100%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-102",
+      "name": "مسلسل مدبلج",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/102/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F102%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-107",
+      "name": "مسلسل",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/107/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F107%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-110",
+      "name": "كرتون Heroes Dinosaur",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/110/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F110%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-111",
+      "name": "مسلسل",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/111/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F111%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-112",
+      "name": "قناة (بث متوقف)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/112/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F112%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-113",
+      "name": "وثائقيات طبيعة",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/113/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F113%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-114",
+      "name": "مسلسل",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/114/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F114%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-116",
+      "name": "مسلسل فرنسي",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/116/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F116%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-117",
+      "name": "قناة رياضية (بادل)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/117/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F117%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-122",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/122/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F122%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-125",
+      "name": "قناة أفلام ACTION",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/125/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F125%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-136",
+      "name": "RMC Story",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/136/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F136%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-143",
+      "name": "France 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/143/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F143%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-144",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/144/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F144%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-145",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/145/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F145%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-150",
+      "name": "beIN Gourmet (طبخ)",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/150/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F150%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-156",
+      "name": "6ter",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/156/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F156%2Findex.m3u8"
+        }
+      ]
     }
   ]
 }
