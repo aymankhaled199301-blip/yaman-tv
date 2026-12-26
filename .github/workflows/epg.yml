@@ -1,0 +1,102 @@
+name: EPG update
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  epg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build epg.json from arabic-epg guide
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, gzip, sys, urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timedelta, timezone
+
+          GUIDE_URL = "https://raw.githubusercontent.com/iimnm/arabic-epg/output/guide.xml.gz"
+
+          def parse_time(s):
+              return datetime.strptime(s.strip(), "%Y%m%d%H%M%S %z").astimezone(timezone.utc)
+
+          def iso(dt):
+              return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          with open("epg_map.json", encoding="utf-8") as f:
+              m = json.load(f)
+          mapping = m.get("channels") if isinstance(m, dict) and isinstance(m.get("channels"), dict) else m
+          if not isinstance(mapping, dict) or not mapping:
+              print("epg_map.json has no channels map", file=sys.stderr)
+              sys.exit(1)
+
+          names = {}
+          try:
+              with open("channels.json", encoding="utf-8") as f:
+                  for c in json.load(f).get("channels", []):
+                      names[c.get("id")] = c.get("name", "")
+          except Exception:
+              pass
+
+          req = urllib.request.Request(GUIDE_URL, headers={"User-Agent": "yaman-tv-epg/1.0"})
+          with urllib.request.urlopen(req, timeout=120) as r:
+              raw = r.read()
+          xml_bytes = gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+          root = ET.fromstring(xml_bytes)
+
+          wanted = set(str(v) for v in mapping.values())
+          progs = {}
+          for p in root.iter("programme"):
+              ch = p.get("channel")
+              if ch not in wanted:
+                  continue
+              title_el = p.find("title")
+              title = (title_el.text or "").strip() if title_el is not None else ""
+              if not title:
+                  continue
+              try:
+                  start = parse_time(p.get("start"))
+                  stop = parse_time(p.get("stop"))
+              except Exception:
+                  continue
+              progs.setdefault(ch, []).append((start, stop, title))
+
+          now = datetime.now(timezone.utc)
+          horizon = now + timedelta(hours=48)
+          out = {}
+          for cid, tvg in mapping.items():
+              items = sorted(progs.get(str(tvg), []), key=lambda x: x[0])
+              cur = nxt = None
+              for start, stop, title in items:
+                  if start <= now < stop and cur is None:
+                      cur = {"title": title, "start": iso(start), "end": iso(stop)}
+                  if start > now and nxt is None and start <= horizon:
+                      nxt = {"title": title, "start": iso(start), "end": iso(stop)}
+              if cur or nxt:
+                  entry = {"name": names.get(cid, "")}
+                  if cur:
+                      entry["now"] = cur
+                  if nxt:
+                      entry["next"] = nxt
+                  out[cid] = entry
+
+          doc = {"updated": iso(now), "source": GUIDE_URL, "count": len(out), "channels": out}
+          with open("epg.json", "w", encoding="utf-8") as f:
+              json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+          print(f"wrote epg.json: {len(out)} channels, "
+                f"{sum(1 for v in out.values() if 'now' in v)} with now, "
+                f"{sum(1 for v in out.values() if 'next' in v)} with next")
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add epg.json
+          git diff --cached --quiet || (git commit -m "EPG update: refresh epg.json" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
