@@ -1,0 +1,48 @@
+name: Merge ycncdn channels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add working ycncdn channels to the catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, glob, os
+          scan = json.load(open('reports/ycncdn-scan.json'))
+          names = json.load(open('reports/ycncdn-names.json'))
+          framed = {os.path.basename(p)[:-4] for p in glob.glob('reports/ycn-frames/*.jpg') if not os.path.basename(p).startswith('sheet')}
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          have = {c.get('id') for c in chs}
+          have_streams = {s.get('stream') for c in chs for s in c.get('servers', [])}
+          added = 0
+          for w in scan['working']:
+              num = w['number']
+              if num not in framed:
+                  continue
+              cid = 'ycn-' + num
+              if cid in have or w['url'] in have_streams:
+                  continue
+              name = names.get(num) or ('ycncdn ' + num)
+              servers = [{'name': 'المصدر', 'stream': w['url']}, {'name': 'بروكسي', 'stream': w['proxy']}]
+              chs.append({'id': cid, 'name': name, 'aliases': [], 'section': 'منوقات', 'country': 'غير محدد',
+                          'company': '', 'language': 'ar', 'provider': '', 'live_page': '', 'image': '',
+                          'servers': servers})
+              have.add(cid); added += 1
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('added', added, 'total', len(chs))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: add working ycncdn channels" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
