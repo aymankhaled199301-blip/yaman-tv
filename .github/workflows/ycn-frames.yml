@@ -22,36 +22,38 @@ jobs:
           scan = json.load(open('reports/ycncdn-scan.json'))
           HDR = {'User-Agent': 'Mozilla/5.0'}
           ok = 0
+          diag = []
           for w in scan['working']:
               num = w['number']; url = w['url']
               out = f'reports/ycn-frames/{num}.jpg'
               if os.path.exists(out) and os.path.getsize(out) > 2000:
                   continue
-              # 1) ffmpeg مباشرة
               cmd = ['ffmpeg','-y','-loglevel','error','-allowed_extensions','ALL',
                      '-protocol_whitelist','file,http,https,tcp,tls,crypto',
                      '-user_agent','Mozilla/5.0','-i', url, '-frames:v','1','-t','6',
                      '-vf','scale=480:270:force_original_aspect_ratio=decrease', out]
               try: subprocess.run(cmd, timeout=40, check=False)
               except Exception: pass
-              # 2) تحميل أول مقطع ts وتصويره منه
               if not (os.path.exists(out) and os.path.getsize(out) > 2000):
                   try:
                       pl = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=10).read().decode('utf-8','ignore')
                       segs = [l.strip() for l in pl.splitlines() if l.strip() and not l.startswith('#')]
                       if segs:
-                          base = url.rsplit('/',1)[0] + '/'
-                          seg_url = segs[-1] if segs[-1].startswith('http') else base + segs[-1].lstrip('/')
+                          seg = segs[-1]
+                          u = urllib.parse.urlparse(url)
+                          seg_url = seg if seg.startswith('http') else (f'{u.scheme}://{u.netloc}{seg}' if seg.startswith('/') else url.rsplit('/',1)[0] + '/' + seg)
                           data = urllib.request.urlopen(urllib.request.Request(seg_url, headers=HDR), timeout=15).read()
                           open('/tmp/seg.ts','wb').write(data)
+                          if len(diag) < 6: diag.append(f'{num} seg={seg_url} bytes={len(data)} head={data[:16]!r}')
                           subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/seg.ts','-frames:v','1',
                                           '-vf','scale=480:270:force_original_aspect_ratio=decrease', out], timeout=30, check=False)
                   except Exception as e:
-                      print(num, 'fail', e)
+                      if len(diag) < 10: diag.append(f'{num} fail {e}')
               if os.path.exists(out) and os.path.getsize(out) > 2000:
                   ok += 1
           print('frames', ok, 'of', len(scan['working']))
-          open('reports/ycn-frames/_count.txt','w').write(f'{ok}/{len(scan["working"])}')
+          print('\n'.join(diag))
+          open('reports/ycn-frames/_count.txt','w').write(f'{ok}/{len(scan["working"])}\n' + '\n'.join(diag))
           PY
       - name: Build contact sheets
         run: |
