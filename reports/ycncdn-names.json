@@ -1,359 +1,45 @@
-[
- {
-  "number": "002",
-  "url": "http://ar.ycncdn.online/live/002/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:813\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/002/813.js\n#EXTINF:10.000,\n/0021012254/002/814.js\n#EXTINF:10.000,\n/0021012254/002/815.js\n#EXTINF:10.000,\n/0021012254/002/816.js\n#EXTINF:10.000,\n/0021012254/002/817.js\n",
-  "extinf": []
- },
- {
-  "number": "003",
-  "url": "http://ar.ycncdn.online/live/003/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1309\n#EXT-X-TARGETDURATION:12\n#EXTINF:8.000,\n/0021012254/003/1309.js\n#EXTINF:10.000,\n/0021012254/003/1310.js\n#EXTINF:12.000,\n/0021012254/003/1311.js\n#EXTINF:8.000,\n/0021012254/003/1312.js\n#EXTINF:10.000,\n/0021012254/003/1313.js\n",
-  "extinf": []
- },
- {
-  "number": "004",
-  "url": "http://ar.ycncdn.online/live/004/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:112\n#EXT-X-TARGETDURATION:13\n#EXTINF:10.000,\n/0021012254/004/112.js\n#EXTINF:6.600,\n/0021012254/004/113.js\n#EXTINF:10.640,\n/0021012254/004/114.js\n#EXTINF:12.600,\n/0021012254/004/115.js\n#EXTINF:9.200,\n/0021012254/004/116.js\n",
-  "extinf": []
- },
- {
-  "number": "005",
-  "url": "http://ar.ycncdn.online/live/005/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:87\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/005/87.js\n#EXTINF:10.000,\n/0021012254/005/88.js\n#EXTINF:10.000,\n/0021012254/005/89.js\n#EXTINF:10.000,\n/0021012254/005/90.js\n#EXTINF:10.000,\n/0021012254/005/91.js\n",
-  "extinf": []
- },
- {
-  "number": "007",
-  "url": "http://ar.ycncdn.online/live/007/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:6347\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.242,\n/0021012254/007/6347.js\n#EXTINF:8.896,\n/0021012254/007/6348.js\n#EXTINF:7.207,\n/0021012254/007/6349.js\n#EXTINF:7.207,\n/0021012254/007/6350.js\n#EXTINF:7.207,\n/0021012254/007/6351.js\n",
-  "extinf": []
- },
- {
-  "number": "008",
-  "url": "http://ar.ycncdn.online/live/008/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:920\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/008/920.js\n#EXTINF:10.000,\n/0021012254/008/921.js\n#EXTINF:10.000,\n/0021012254/008/922.js\n#EXTINF:10.000,\n/0021012254/008/923.js\n#EXTINF:10.000,\n/0021012254/008/924.js\n",
-  "extinf": []
- },
- {
-  "number": "009",
-  "url": "http://ar.ycncdn.online/live/009/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:371\n#EXT-X-TARGETDURATION:9\n#EXTINF:8.621,\n/0021012254/009/371.js\n#EXTINF:7.354,\n/0021012254/009/372.js\n#EXT-X-DISCONTINUITY\n#EXTINF:7.103,\n/0021012254/009/373.js\n#EXT-X-DISCONTINUITY\n#EXTINF:9.369,\n/0021012254/009/374.js\n#EXTINF:6.000,\n/0021012254/009/375.js\n",
-  "extinf": []
- },
- {
-  "number": "014",
-  "url": "http://ar.ycncdn.online/live/014/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:2844\n#EXT-X-TARGETDURATION:7\n#EXTINF:6.720,\n/0021012254/014/2844.js\n#EXTINF:6.480,\n/0021012254/014/2845.js\n#EXTINF:6.720,\n/0021012254/014/2846.js\n#EXTINF:6.720,\n/0021012254/014/2847.js\n#EXTINF:6.720,\n/0021012254/014/2848.js\n",
-  "extinf": []
- },
- {
-  "number": "015",
-  "url": "http://ar.ycncdn.online/live/015/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:258\n#EXT-X-TARGETDURATION:10\n#EXT-X-DISCONTINUITY\n#EXTINF:8.016,\n/0021012254/015/258.js\n#EXTINF:10.000,\n/0021012254/015/259.js\n#EXTINF:10.000,\n/0021012254/015/260.js\n#EXTINF:10.000,\n/0021012254/015/261.js\n#EXTINF:2.069,\n/0021012254/015/262.js\n",
-  "extinf": []
- },
- {
-  "number": "021",
-  "url": "http://ar.ycncdn.online/live/021/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1484\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.621,\n/0021012254/021/1484.js\n#EXTINF:7.207,\n/0021012254/021/1485.js\n#EXTINF:7.206,\n/0021012254/021/1486.js\n#EXTINF:9.276,\n/0021012254/021/1487.js\n#EXTINF:7.207,\n/0021012254/021/1488.js\n",
-  "extinf": []
- },
- {
-  "number": "022",
-  "url": "http://ar.ycncdn.online/live/022/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:6443\n#EXT-X-TARGETDURATION:9\n#EXTINF:7.207,\n/0021012254/022/6443.js\n#EXTINF:7.586,\n/0021012254/022/6444.js\n#EXTINF:6.380,\n/0021012254/022/6445.js\n#EXTINF:6.793,\n/0021012254/022/6446.js\n#EXTINF:9.344,\n/0021012254/022/6447.js\n",
-  "extinf": []
- },
- {
-  "number": "023",
-  "url": "http://ar.ycncdn.online/live/023/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:4536\n#EXT-X-TARGETDURATION:9\n#EXTINF:6.380,\n/0021012254/023/4536.js\n#EXTINF:7.206,\n/0021012254/023/4537.js\n#EXTINF:8.931,\n/0021012254/023/4538.js\n#EXTINF:7.207,\n/0021012254/023/4539.js\n#EXTINF:7.207,\n/0021012254/023/4540.js\n",
-  "extinf": []
- },
- {
-  "number": "068",
-  "url": "http://ar.ycncdn.online/live/068/index.m3u8",
-  "names": [],
-  "head": "",
-  "error": "HTTP Error 404: Not Found"
- },
- {
-  "number": "069",
-  "url": "http://ar.ycncdn.online/live/069/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:57\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/069/57.js\n#EXTINF:10.000,\n/0021012254/069/58.js\n#EXTINF:10.000,\n/0021012254/069/59.js\n#EXTINF:10.000,\n/0021012254/069/60.js\n#EXTINF:10.000,\n/0021012254/069/61.js\n",
-  "extinf": []
- },
- {
-  "number": "072",
-  "url": "http://ar.ycncdn.online/live/072/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:2070\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/072/2070.js\n#EXTINF:10.000,\n/0021012254/072/2071.js\n#EXTINF:10.000,\n/0021012254/072/2072.js\n#EXTINF:10.000,\n/0021012254/072/2073.js\n#EXTINF:10.000,\n/0021012254/072/2074.js\n",
-  "extinf": []
- },
- {
-  "number": "073",
-  "url": "http://ar.ycncdn.online/live/073/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1198\n#EXT-X-TARGETDURATION:8\n#EXTINF:7.800,\n/0021012254/073/1198.js\n#EXTINF:7.800,\n/0021012254/073/1199.js\n#EXTINF:7.799,\n/0021012254/073/1200.js\n#EXTINF:7.800,\n/0021012254/073/1201.js\n#EXTINF:7.800,\n/0021012254/073/1202.js\n",
-  "extinf": []
- },
- {
-  "number": "074",
-  "url": "http://ar.ycncdn.online/live/074/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:946\n#EXT-X-TARGETDURATION:12\n#EXTINF:9.681,\n/0021012254/074/946.js\n#EXTINF:9.680,\n/0021012254/074/947.js\n#EXTINF:12.281,\n/0021012254/074/948.js\n#EXTINF:9.681,\n/0021012254/074/949.js\n#EXTINF:9.679,\n/0021012254/074/950.js\n",
-  "extinf": []
- },
- {
-  "number": "076",
-  "url": "http://ar.ycncdn.online/live/076/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:901\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/076/901.js\n#EXTINF:10.000,\n/0021012254/076/902.js\n#EXTINF:10.000,\n/0021012254/076/903.js\n#EXTINF:10.000,\n/0021012254/076/904.js\n#EXTINF:10.000,\n/0021012254/076/905.js\n",
-  "extinf": []
- },
- {
-  "number": "077",
-  "url": "http://ar.ycncdn.online/live/077/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:909\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/077/909.js\n#EXTINF:10.000,\n/0021012254/077/910.js\n#EXTINF:10.000,\n/0021012254/077/911.js\n#EXTINF:10.000,\n/0021012254/077/912.js\n#EXTINF:10.000,\n/0021012254/077/913.js\n",
-  "extinf": []
- },
- {
-  "number": "078",
-  "url": "http://ar.ycncdn.online/live/078/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:905\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/078/905.js\n#EXTINF:10.000,\n/0021012254/078/906.js\n#EXTINF:10.000,\n/0021012254/078/907.js\n#EXTINF:10.000,\n/0021012254/078/908.js\n#EXTINF:10.000,\n/0021012254/078/909.js\n",
-  "extinf": []
- },
- {
-  "number": "079",
-  "url": "http://ar.ycncdn.online/live/079/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:192\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/079/192.js\n#EXTINF:10.000,\n/0021012254/079/193.js\n#EXTINF:10.000,\n/0021012254/079/194.js\n#EXTINF:10.000,\n/0021012254/079/195.js\n#EXTINF:10.000,\n/0021012254/079/196.js\n",
-  "extinf": []
- },
- {
-  "number": "080",
-  "url": "http://ar.ycncdn.online/live/080/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1468\n#EXT-X-TARGETDURATION:10\n#EXTINF:6.000,\n/0021012254/080/1468.js\n#EXTINF:6.000,\n/0021012254/080/1469.js\n#EXTINF:10.000,\n/0021012254/080/1470.js\n#EXTINF:6.000,\n/0021012254/080/1471.js\n#EXTINF:6.000,\n/0021012254/080/1472.js\n",
-  "extinf": []
- },
- {
-  "number": "081",
-  "url": "http://ar.ycncdn.online/live/081/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1101\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.433,\n/0021012254/081/1101.js\n#EXTINF:10.433,\n/0021012254/081/1102.js\n#EXTINF:10.434,\n/0021012254/081/1103.js\n#EXTINF:10.400,\n/0021012254/081/1104.js\n#EXTINF:10.433,\n/0021012254/081/1105.js\n",
-  "extinf": []
- },
- {
-  "number": "082",
-  "url": "http://ar.ycncdn.online/live/082/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:3291\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.600,\n/0021012254/082/3291.js\n#EXTINF:9.600,\n/0021012254/082/3292.js\n#EXTINF:6.400,\n/0021012254/082/3293.js\n#EXTINF:6.400,\n/0021012254/082/3294.js\n#EXTINF:6.400,\n/0021012254/082/3295.js\n",
-  "extinf": []
- },
- {
-  "number": "087",
-  "url": "http://ar.ycncdn.online/live/087/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:4260\n#EXT-X-TARGETDURATION:9\n#EXTINF:7.207,\n/0021012254/087/4260.js\n#EXTINF:6.759,\n/0021012254/087/4261.js\n#EXTINF:7.207,\n/0021012254/087/4262.js\n#EXTINF:8.345,\n/0021012254/087/4263.js\n#EXTINF:8.862,\n/0021012254/087/4264.js\n",
-  "extinf": []
- },
- {
-  "number": "090",
-  "url": "http://ar.ycncdn.online/live/090/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:953\n#EXT-X-TARGETDURATION:8\n#EXTINF:6.440,\n/0021012254/090/953.js\n#EXTINF:7.680,\n/0021012254/090/954.js\n#EXTINF:6.600,\n/0021012254/090/955.js\n#EXTINF:6.760,\n/0021012254/090/956.js\n#EXTINF:8.080,\n/0021012254/090/957.js\n",
-  "extinf": []
- },
- {
-  "number": "091",
-  "url": "http://ar.ycncdn.online/live/091/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1439\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.400,\n/0021012254/091/1439.js\n#EXTINF:6.400,\n/0021012254/091/1440.js\n#EXTINF:6.400,\n/0021012254/091/1441.js\n#EXTINF:6.400,\n/0021012254/091/1442.js\n#EXTINF:6.400,\n/0021012254/091/1443.js\n",
-  "extinf": []
- },
- {
-  "number": "092",
-  "url": "http://ar.ycncdn.online/live/092/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:3939\n#EXT-X-TARGETDURATION:10\n#EXTINF:10.000,\n/0021012254/092/3939.js\n#EXTINF:10.000,\n/0021012254/092/3940.js\n#EXTINF:10.000,\n/0021012254/092/3941.js\n#EXTINF:10.000,\n/0021012254/092/3942.js\n#EXTINF:10.000,\n/0021012254/092/3943.js\n",
-  "extinf": []
- },
- {
-  "number": "093",
-  "url": "http://ar.ycncdn.online/live/093/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:865\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/093/865.js\n#EXTINF:6.000,\n/0021012254/093/866.js\n#EXTINF:6.000,\n/0021012254/093/867.js\n#EXTINF:6.000,\n/0021012254/093/868.js\n#EXTINF:6.000,\n/0021012254/093/869.js\n",
-  "extinf": []
- },
- {
-  "number": "100",
-  "url": "http://ar.ycncdn.online/live/100/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:6987\n#EXT-X-TARGETDURATION:8\n#EXTINF:7.424,\n/0021012254/100/6987.js\n#EXTINF:7.765,\n/0021012254/100/6988.js\n#EXTINF:7.765,\n/0021012254/100/6989.js\n#EXTINF:7.573,\n/0021012254/100/6990.js\n#EXTINF:7.766,\n/0021012254/100/6991.js\n",
-  "extinf": []
- },
- {
-  "number": "102",
-  "url": "http://ar.ycncdn.online/live/102/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1522\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/102/1522.js\n#EXTINF:6.000,\n/0021012254/102/1523.js\n#EXTINF:6.000,\n/0021012254/102/1524.js\n#EXTINF:6.000,\n/0021012254/102/1525.js\n#EXTINF:6.000,\n/0021012254/102/1526.js\n",
-  "extinf": []
- },
- {
-  "number": "106",
-  "url": "http://ar.ycncdn.online/live/106/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1251\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.600,\n/0021012254/106/1251.js\n#EXTINF:6.400,\n/0021012254/106/1252.js\n#EXTINF:6.400,\n/0021012254/106/1253.js\n#EXTINF:6.400,\n/0021012254/106/1254.js\n#EXTINF:9.600,\n/0021012254/106/1255.js\n",
-  "extinf": []
- },
- {
-  "number": "107",
-  "url": "http://ar.ycncdn.online/live/107/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:3431\n#EXT-X-TARGETDURATION:12\n#EXTINF:11.866,\n/0021012254/107/3431.js\n#EXTINF:6.380,\n/0021012254/107/3432.js\n#EXTINF:11.865,\n/0021012254/107/3433.js\n#EXTINF:6.380,\n/0021012254/107/3434.js\n#EXTINF:11.865,\n/0021012254/107/3435.js\n",
-  "extinf": []
- },
- {
-  "number": "110",
-  "url": "http://ar.ycncdn.online/live/110/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1339\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.400,\n/0021012254/110/1339.js\n#EXTINF:6.400,\n/0021012254/110/1340.js\n#EXTINF:6.400,\n/0021012254/110/1341.js\n#EXTINF:6.400,\n/0021012254/110/1342.js\n#EXTINF:6.400,\n/0021012254/110/1343.js\n",
-  "extinf": []
- },
- {
-  "number": "111",
-  "url": "http://ar.ycncdn.online/live/111/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:68\n#EXT-X-TARGETDURATION:16\n#EXTINF:15.685,\n/0021012254/111/68.js\n#EXTINF:9.000,\n/0021012254/111/69.js\n#EXTINF:10.400,\n/0021012254/111/70.js\n#EXTINF:8.360,\n/0021012254/111/71.js\n#EXTINF:6.240,\n/0021012254/111/72.js\n",
-  "extinf": []
- },
- {
-  "number": "112",
-  "url": "http://ar.ycncdn.online/live/112/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:217\n#EXT-X-TARGETDURATION:11\n#EXTINF:10.886,\n/0021012254/112/217.js\n#EXTINF:6.590,\n/0021012254/112/218.js\n#EXTINF:7.007,\n/0021012254/112/219.js\n#EXTINF:6.506,\n/0021012254/112/220.js\n#EXTINF:6.924,\n/0021012254/112/221.js\n",
-  "extinf": []
- },
- {
-  "number": "113",
-  "url": "http://ar.ycncdn.online/live/113/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1272\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.542,\n/0021012254/113/1272.js\n#EXTINF:6.625,\n/0021012254/113/1273.js\n#EXTINF:8.125,\n/0021012254/113/1274.js\n#EXTINF:8.042,\n/0021012254/113/1275.js\n#EXTINF:10.208,\n/0021012254/113/1276.js\n",
-  "extinf": []
- },
- {
-  "number": "114",
-  "url": "http://ar.ycncdn.online/live/114/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:3695\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/114/3695.js\n#EXTINF:6.000,\n/0021012254/114/3696.js\n#EXTINF:6.000,\n/0021012254/114/3697.js\n#EXTINF:6.000,\n/0021012254/114/3698.js\n#EXTINF:6.000,\n/0021012254/114/3699.js\n",
-  "extinf": []
- },
- {
-  "number": "115",
-  "url": "http://ar.ycncdn.online/live/115/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:37\n#EXT-X-TARGETDURATION:7\n#EXTINF:6.006,\n/0021012254/115/37.js\n#EXTINF:6.006,\n/0021012254/115/38.js\n#EXTINF:1.209,\n/0021012254/115/39.js\n#EXT-X-DISCONTINUITY\n#EXTINF:6.523,\n/0021012254/115/40.js\n#EXTINF:3.503,\n/0021012254/115/41.js\n",
-  "extinf": []
- },
- {
-  "number": "116",
-  "url": "http://ar.ycncdn.online/live/116/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:908\n#EXT-X-TARGETDURATION:10\n#EXTINF:8.000,\n/0021012254/116/908.js\n#EXTINF:6.920,\n/0021012254/116/909.js\n#EXTINF:6.400,\n/0021012254/116/910.js\n#EXTINF:8.000,\n/0021012254/116/911.js\n#EXTINF:9.600,\n/0021012254/116/912.js\n",
-  "extinf": []
- },
- {
-  "number": "117",
-  "url": "http://ar.ycncdn.online/live/117/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:174\n#EXT-X-TARGETDURATION:50\n#EXTINF:10.000,\n/0021012254/117/174.js\n#EXTINF:50.000,\n/0021012254/117/175.js\n#EXT-X-DISCONTINUITY\n#EXTINF:13.980,\n/0021012254/117/176.js\n#EXTINF:6.000,\n/0021012254/117/177.js\n#EXTINF:40.000,\n/0021012254/117/178.js\n",
-  "extinf": []
- },
- {
-  "number": "122",
-  "url": "http://ar.ycncdn.online/live/122/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1624\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.400,\n/0021012254/122/1624.js\n#EXTINF:6.400,\n/0021012254/122/1625.js\n#EXTINF:6.400,\n/0021012254/122/1626.js\n#EXTINF:6.400,\n/0021012254/122/1627.js\n#EXTINF:6.400,\n/0021012254/122/1628.js\n",
-  "extinf": []
- },
- {
-  "number": "125",
-  "url": "http://ar.ycncdn.online/live/125/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:2116\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/125/2116.js\n#EXTINF:6.000,\n/0021012254/125/2117.js\n#EXTINF:6.000,\n/0021012254/125/2118.js\n#EXTINF:6.000,\n/0021012254/125/2119.js\n#EXTINF:6.000,\n/0021012254/125/2120.js\n",
-  "extinf": []
- },
- {
-  "number": "134",
-  "url": "http://ar.ycncdn.online/live/134/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:116\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/134/116.js\n#EXTINF:6.000,\n/0021012254/134/117.js\n#EXTINF:6.000,\n/0021012254/134/118.js\n#EXTINF:6.000,\n/0021012254/134/119.js\n#EXTINF:6.000,\n/0021012254/134/120.js\n",
-  "extinf": []
- },
- {
-  "number": "136",
-  "url": "http://ar.ycncdn.online/live/136/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:319\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/136/319.js\n#EXTINF:6.000,\n/0021012254/136/320.js\n#EXTINF:6.000,\n/0021012254/136/321.js\n#EXTINF:6.000,\n/0021012254/136/322.js\n#EXTINF:6.000,\n/0021012254/136/323.js\n",
-  "extinf": []
- },
- {
-  "number": "143",
-  "url": "http://ar.ycncdn.online/live/143/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1207\n#EXT-X-TARGETDURATION:8\n#EXTINF:7.680,\n/0021012254/143/1207.js\n#EXTINF:7.680,\n/0021012254/143/1208.js\n#EXTINF:7.680,\n/0021012254/143/1209.js\n#EXTINF:7.720,\n/0021012254/143/1210.js\n#EXTINF:7.640,\n/0021012254/143/1211.js\n",
-  "extinf": []
- },
- {
-  "number": "144",
-  "url": "http://ar.ycncdn.online/live/144/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1622\n#EXT-X-TARGETDURATION:8\n#EXTINF:7.680,\n/0021012254/144/1622.js\n#EXTINF:7.680,\n/0021012254/144/1623.js\n#EXTINF:7.680,\n/0021012254/144/1624.js\n#EXTINF:7.680,\n/0021012254/144/1625.js\n#EXTINF:7.680,\n/0021012254/144/1626.js\n",
-  "extinf": []
- },
- {
-  "number": "145",
-  "url": "http://ar.ycncdn.online/live/145/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:479\n#EXT-X-TARGETDURATION:10\n#EXTINF:6.400,\n/0021012254/145/479.js\n#EXTINF:6.400,\n/0021012254/145/480.js\n#EXTINF:9.600,\n/0021012254/145/481.js\n#EXTINF:9.600,\n/0021012254/145/482.js\n#EXTINF:9.600,\n/0021012254/145/483.js\n",
-  "extinf": []
- },
- {
-  "number": "146",
-  "url": "http://ar.ycncdn.online/live/146/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:5132\n#EXT-X-TARGETDURATION:7\n#EXTINF:7.040,\n/0021012254/146/5132.js\n#EXTINF:6.400,\n/0021012254/146/5133.js\n#EXTINF:6.040,\n/0021012254/146/5134.js\n#EXTINF:6.400,\n/0021012254/146/5135.js\n#EXTINF:6.400,\n/0021012254/146/5136.js\n",
-  "extinf": []
- },
- {
-  "number": "150",
-  "url": "http://ar.ycncdn.online/live/150/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1063\n#EXT-X-TARGETDURATION:10\n#EXTINF:6.400,\n/0021012254/150/1063.js\n#EXTINF:9.600,\n/0021012254/150/1064.js\n#EXTINF:9.600,\n/0021012254/150/1065.js\n#EXTINF:9.600,\n/0021012254/150/1066.js\n#EXTINF:9.600,\n/0021012254/150/1067.js\n",
-  "extinf": []
- },
- {
-  "number": "156",
-  "url": "http://ar.ycncdn.online/live/156/index.m3u8",
-  "names": [],
-  "head": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-MEDIA-SEQUENCE:1518\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.000,\n/0021012254/156/1518.js\n#EXTINF:6.000,\n/0021012254/156/1519.js\n#EXTINF:6.000,\n/0021012254/156/1520.js\n#EXTINF:6.000,\n/0021012254/156/1521.js\n#EXTINF:6.000,\n/0021012254/156/1522.js\n",
-  "extinf": []
- }
-]
+{
+ "002": "قناة إخبارية جزائرية",
+ "003": "قناة جزائرية",
+ "004": "قناة جزائرية (برنامج حكومي)",
+ "005": "قناة رياضية (كرة قدم)",
+ "007": "الجزائرية الثالثة (A3)",
+ "008": "قناة جزائرية (دراما)",
+ "009": "Dz+",
+ "021": "الشروق TV",
+ "022": "قناة رياضية",
+ "023": "بلقيس",
+ "069": "قناة اجتماعية",
+ "072": "beIN Drama",
+ "073": "beIN Fatafeat",
+ "074": "beIN Gourmet",
+ "076": "STARZPLAY Movies 1",
+ "077": "STARZPLAY Movies 2",
+ "078": "STARZPLAY Movies 3",
+ "079": "STARZPLAY Movies 4",
+ "080": "STARZPLAY Series 1",
+ "081": "STARZPLAY Series 2",
+ "082": "beIN Cartoon",
+ "087": "ELBAZAR",
+ "091": "الجزائرية (إعلان)",
+ "092": "AL24 News",
+ "093": "قناة دينية",
+ "100": "STARZPLAY دراما",
+ "102": "مسلسل مدبلج",
+ "107": "مسلسل",
+ "110": "كرتون Heroes Dinosaur",
+ "111": "مسلسل",
+ "112": "قناة (بث متوقف)",
+ "113": "وثائقيات طبيعة",
+ "114": "مسلسل",
+ "116": "مسلسل فرنسي",
+ "117": "قناة رياضية (بادل)",
+ "122": "كرتون",
+ "125": "قناة أفلام ACTION",
+ "136": "RMC Story",
+ "143": "France 2",
+ "144": "كرتون",
+ "145": "كرتون",
+ "150": "beIN Gourmet (طبخ)",
+ "156": "6ter"
+}
