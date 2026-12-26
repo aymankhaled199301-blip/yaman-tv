@@ -1,0 +1,8 @@
+Yaman TV 0.3.25 — ملف التحقق
+============================
+
+الإصدار: 0.3.25 — versionCode 37 — pp.ua.yamanclean — موقّع بمفتاح أيمن (لم يُنشر APK لها: فشل البناء)
+
+التغيير
+- قراءة هيدرات كل سيرفر من الكتالوج: ua / user_agent / agent (User-Agent) و referer / headers، وتجاهل القيم العامة (Mozilla/VLC).
+- المشغّل ExoPlayer يستخدم DefaultHttpDataSource.Factory بها الهيدرات + السماح بالتحويل بين http وhttps + مهل 15/20 ثانية.
