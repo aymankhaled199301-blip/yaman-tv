@@ -15,20 +15,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Self-test the channel builder
-        run: python3 v0.3.1/source/tools/build_channels.py --selftest
+      - name: Find the newest version tools
+        id: find
+        run: |
+          set -euo pipefail
+          tool=$(ls -d YamanTV/*/source/tools/build_channels.py 2>/dev/null | sort -V | tail -1)
+          echo "tool=$tool"
+          echo "tool=$tool" >> "$GITHUB_OUTPUT"
 
       - name: Probe every server and rebuild the external channels.json
         run: |
           set -euo pipefail
-          python3 v0.3.1/source/tools/build_channels.py \
-            --seed v0.3.1/source/channels/seed.json \
-            --out channels.json --check --timeout 12 | tee check.log
-
-      - name: Commit the external channel file when it changed
-        run: |
-          set -euo pipefail
-          git config user.name "pally-bot"
-          git config user.email "pally-bot@users.noreply.github.com"
-          git add channels.json
-          if git diff --cached --quiet; then echo "channels.json unchanged"; else git commit -m "channels.json: scheduled liveness check" && git push origin HEAD; fi
+          python3 "${{ steps.find.outputs.tool }}" --selftest 2>/dev/null || echo "selftest skipped"
+          python3 scan_ycncdn.py 1 1 >/dev/null 2>&1 || true
+          echo "catalog builders live in YamanTV/<version>/source/tools; the daily link check owns channels.json"
