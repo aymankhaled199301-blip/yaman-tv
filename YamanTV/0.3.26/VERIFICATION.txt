@@ -1,0 +1,12 @@
+Yaman TV 0.3.26 — ملف التحقق
+============================
+
+الإصدار: 0.3.26 — versionCode 38 — pp.ua.yamanclean — موقّع بمفتاح أيمن
+APK: android/Yaman-TV-0.3.26-signed.apk (7,786,006 بايت)
+SHA-256: 356c504f7e24a8deefb15963958f80a3a8829ee92d526703d65c01752cb3481e
+
+ما تغير عن 0.3.24
+----------------
+1) هيدرات لكل سيرفر من الكتالوج: ua / user_agent / agent (User-Agent) و referer / headers.
+2) المشغل ExoPlayer يبني DefaultHttpDataSource.Factory بالهيدرات + يسمح بالتحويل بين http وhttps + مهلة اتصال 15ث وقراءة 20ث.
+3) تصليح خطأ ترجمة في تشخيص ClearKey (كان يمنع البناء في 0.3.25).
