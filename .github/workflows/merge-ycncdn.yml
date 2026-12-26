@@ -24,6 +24,7 @@ jobs:
           have = {c.get('id') for c in chs}
           have_streams = {s.get('stream') for c in chs for s in c.get('servers', [])}
           added = 0
+          section = 'منو' + chr(0x0651) + 'عات'
           for w in scan['working']:
               num = w['number']
               if num not in framed:
@@ -33,7 +34,7 @@ jobs:
                   continue
               name = names.get(num) or ('ycncdn ' + num)
               servers = [{'name': 'المصدر', 'stream': w['url']}, {'name': 'بروكسي', 'stream': w['proxy']}]
-              chs.append({'id': cid, 'name': name, 'aliases': [], 'section': 'منوقات', 'country': 'غير محدد',
+              chs.append({'id': cid, 'name': name, 'aliases': [], 'section': section, 'country': 'غير محدد',
                           'company': '', 'language': 'ar', 'provider': '', 'live_page': '', 'image': '',
                           'servers': servers})
               have.add(cid); added += 1
