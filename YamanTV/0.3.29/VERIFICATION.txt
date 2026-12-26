@@ -1,0 +1,11 @@
+Yaman TV 0.3.29 — ملف التحقق
+============================
+
+الإصدار: 0.3.29 — versionCode 41 — pp.ua.yamanclean — موقّع بمفتاح أيمن
+APK: android/Yaman-TV-0.3.29-signed.apk (7,790,102 بايت)
+SHA-256: 75bc33a69736638cc37165fea81a6d86efd8d4b2d9cd1abcf9d0274b8fcc3846
+
+ما تغير عن 0.3.28
+----------------
+1) ClearKeyDrm.java: جسر فوق مشغل النظام (FrameworkMediaDrm) يترجم طلب المفتاح إلى صيغة ClearKey {"kids":["<kid base64url>"]} المبنية من مفتاح الكتالوج — لأن ملفات STARZPLAY معلّمة Widevine فقط فيرفضها ClearKey بدون هذا الجسر.
+2) القنوات المشفرة بـClearKey (ART) تبقى تشتغل مثل قبل.
