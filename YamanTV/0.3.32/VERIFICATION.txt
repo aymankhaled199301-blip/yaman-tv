@@ -1,0 +1,26 @@
+Yaman TV 0.3.32 (versionCode 44)
+================================
+
+سبب فشل 0.3.31
+--------------
+ERROR_CODE_DRM_CONTENT_ERROR: MissingSchemeDataException: Media does not support uuid: e2719d58...
+ExoPlayer يشترط في ContentProtection أن تكون فيه بيانات PSSH غير فارغة، وإلا يسقط العنصر
+ويقول إن الوسائط لا تدعم المعرّف. ملف ستارز لا يحوي PSSH أصلاً.
+
+ما الجديد
+----------
+- MpdRewrite.java يبني الآن صندوق PSSH صحيحاً صغيراً (إصدار 1) بمعرّف ClearKey و kid المفتاح،
+  ويضيفه داخل عنصر ContentProtection بصيغة <cenc:pssh>...</cenc:pssh> مع تبديل معرّف Widevine
+  بمعرّف ClearKey. فيمر-element التحقق ويوصصل طلب المفتاح إلى ClearKeyDrm.
+- باقي السلوك كما هو (كتالوج GitHub، دليل البرامج، تبديل السيرفرات).
+
+البناء
+------
+- المصدر: v0332-source.zip على إصدار v0.3.2
+- APK: 7,794,198 بايت
+- SHA-256: b885deb7b6f911e020d5168348715cc44e4b8b6f24f9abdef7c619101aa4dfe2
+- ✓ موقّع بمفتاح المستخدم
+
+ما لم يُختبر
+------------
+- لم يُختبر على جهاز فعلي بعد.
