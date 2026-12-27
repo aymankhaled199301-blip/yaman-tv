@@ -1,0 +1,26 @@
+Yaman TV 0.3.33 (versionCode 45)
+================================
+
+سبب فشل 0.3.32
+--------------
+ERROR_CODE_DRM_SYSTEM_ERROR: Failed to get key request: ERROR_DRM_CANNOT_HANDLE
+مشغّل ClearKey في أندرويد (InitDataParser) لا يقبل initData بصيغة JSON، بل يتوقع صندوق PSSH
+حقيقياً يحوي معرّف ClearKey و kid المفتاح.
+
+ما الجديد
+----------
+- ClearKeyDrm يأخذ الآن صندوق PSSH (MpdRewrite.buildPssh) بدل نص JSON.
+- ClearKeyPlayback يبني PSSH من kid المفتاح في الكتالوج ويمرره للجسر.
+- MpdRewrite (من 0.3.32) ما زال يبدّل Widevine بـClearKey ويضيف cenc:pssh في MPD.
+- باقي السلوك كما هو.
+
+البناء
+------
+- المصدر: v0333-source.zip على إصدار v0.3.2
+- APK: 7,794,198 بايت
+- SHA-256: 3cab9ca1c9d2f4f382e4b91d10138fff1ef882b68773487154fc2289a5ae0c75
+- ✓ موقّع بمفتاح المستخدم
+
+ما لم يُختبر
+------------
+- لم يُختبر على جهاز فعلي بعد.
