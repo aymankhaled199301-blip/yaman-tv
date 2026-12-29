@@ -1272,6 +1272,54 @@
       ]
     },
     {
+      "id": "pita-ad-sport-1-hd-44",
+      "name": "AD Sport 1 | ابو ظبي الرياضية 1",
+      "aliases": [
+        "أبوظبي الرياضية 1",
+        "AD SPORT 1 HD"
+      ],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "STARZ",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://adsp1.starzplayarabia.com/out/v1/bbb3c2aca3eb43138810b3303d932a12/index.mpd"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv/abudhabi_sports_1/abudhabi_sports_1_dash_enc/index.mpd"
+        },
+        {
+          "name": "Server 0",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://vlcdc.org:80/lYG1EKR6m8/uXcRu8sQ2S/222"
+        },
+        {
+          "name": "Server 1",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-1-hd-server-1-2"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/adsports/player/1"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/abudhabi_sports_1/abudhabi_sports_1_hls_nd/index.m3u8"
+        }
+      ],
+      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/abu_dhabi_sports_ae.jpg",
+      "drm": "clearkey",
+      "keys": [
+        "3abe3e0569181fe9be37769893db4aab:7b79353d7b840390d988d1bd6999302d"
+      ]
+    },
+    {
       "id": "pita-ad-sport-2-hd",
       "name": "AD Sport 2 | ابو ظبي الرياضية 2",
       "aliases": [
@@ -1311,6 +1359,50 @@
         {
           "name": "المصدر",
           "stream": "https://app404.neocities.org/api/adsports/player/2"
+        }
+      ],
+      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/abu_dhabi_sports_ae.jpg",
+      "drm": "clearkey",
+      "keys": [
+        "1ae76d26b3d348e3eb071c3342e940f8:cc9f0c73ad0dde1aa0953b17c0ba6b6f"
+      ]
+    },
+    {
+      "id": "pita-ad-sport-2-hd-45",
+      "name": "AD Sport 2 | ابو ظبي الرياضية 2",
+      "aliases": [
+        "أبوظبي الرياضية 2",
+        "AD SPORT 2 HD"
+      ],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "STARZ",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://adsp2.starzplayarabia.com/out/v1/6a5b2f1fea49459599ac1e58568c7e4a/index.mpd"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv/abudhabi_sports_2/abudhabi_sports_2_dash_enc/index.mpd"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-2-hd-server-0-2"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/adsports/player/2"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/abudhabi_sports_2/abudhabi_sports_2_hls_nd/index.m3u8"
         }
       ],
       "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/abu_dhabi_sports_ae.jpg",
@@ -1364,6 +1456,55 @@
         {
           "name": "المصدر",
           "stream": "https://app404.neocities.org/api/mbc/action/player"
+        }
+      ],
+      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/mbc_action_hd.jpg",
+      "keys": [
+        "73d6c44e70d24e09a1c4735bb6e2f696:22f2237a1722bf4d4623346a3ea08b7c"
+      ],
+      "drm": "clearkey"
+    },
+    {
+      "id": "pita-mbc-action-32",
+      "name": "MBC Action",
+      "aliases": [
+        "MBC_ACTION",
+        "MBC Action HD",
+        "MBC Action HD (الدوري الألماني)"
+      ],
+      "section": "أفلام ومسلسلات",
+      "country": "السعودية",
+      "company": "MBC",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-2"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-action/8ea6ca1108d03e03da5e61372354f5c8/index.mpd"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-3"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://mbc-action.catsbengal.com/tv01.php"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://play.arab-stream.live/p/mbc-action.html"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/mbc/action/player"
         }
       ],
       "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/mbc_action_hd.jpg",
@@ -1516,55 +1657,6 @@
         }
       ],
       "image": "https://www.google.com/s2/favicons?domain=pita-proxy.khaled26101992.workers.dev&sz=128"
-    },
-    {
-      "id": "pita-mbc-action-32",
-      "name": "MBC Action",
-      "aliases": [
-        "MBC_ACTION",
-        "MBC Action HD",
-        "MBC Action HD (الدوري الألماني)"
-      ],
-      "section": "أفلام ومسلسلات",
-      "country": "السعودية",
-      "company": "MBC",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-2"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-action/8ea6ca1108d03e03da5e61372354f5c8/index.mpd"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-3"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://mbc-action.catsbengal.com/tv01.php"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://play.arab-stream.live/p/mbc-action.html"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/mbc/action/player"
-        }
-      ],
-      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/mbc_action_hd.jpg",
-      "keys": [
-        "73d6c44e70d24e09a1c4735bb6e2f696:22f2237a1722bf4d4623346a3ea08b7c"
-      ],
-      "drm": "clearkey"
     },
     {
       "id": "yf-33",
@@ -1862,98 +1954,6 @@
       "image": "https://www.google.com/s2/favicons?domain=sps3.starzplayarabia.com&sz=128"
     },
     {
-      "id": "pita-ad-sport-1-hd-44",
-      "name": "AD Sport 1 | ابو ظبي الرياضية 1",
-      "aliases": [
-        "أبوظبي الرياضية 1",
-        "AD SPORT 1 HD"
-      ],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "STARZ",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://adsp1.starzplayarabia.com/out/v1/bbb3c2aca3eb43138810b3303d932a12/index.mpd"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv/abudhabi_sports_1/abudhabi_sports_1_dash_enc/index.mpd"
-        },
-        {
-          "name": "Server 0",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?u=http://vlcdc.org:80/lYG1EKR6m8/uXcRu8sQ2S/222"
-        },
-        {
-          "name": "Server 1",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-1-hd-server-1-2"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/adsports/player/1"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/abudhabi_sports_1/abudhabi_sports_1_hls_nd/index.m3u8"
-        }
-      ],
-      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/abu_dhabi_sports_ae.jpg",
-      "drm": "clearkey",
-      "keys": [
-        "3abe3e0569181fe9be37769893db4aab:7b79353d7b840390d988d1bd6999302d"
-      ]
-    },
-    {
-      "id": "pita-ad-sport-2-hd-45",
-      "name": "AD Sport 2 | ابو ظبي الرياضية 2",
-      "aliases": [
-        "أبوظبي الرياضية 2",
-        "AD SPORT 2 HD"
-      ],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "STARZ",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://adsp2.starzplayarabia.com/out/v1/6a5b2f1fea49459599ac1e58568c7e4a/index.mpd"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv/abudhabi_sports_2/abudhabi_sports_2_dash_enc/index.mpd"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-2-hd-server-0-2"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/adsports/player/2"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://admn-live-cdn-lb.starzplayarabia.com/out/v1/admn_tv_enc/abudhabi_sports_2/abudhabi_sports_2_hls_nd/index.m3u8"
-        }
-      ],
-      "image": "https://dsvecwakcrtjz.ngslbs.com/channel_original_image/Arabic/abu_dhabi_sports_ae.jpg",
-      "drm": "clearkey",
-      "keys": [
-        "1ae76d26b3d348e3eb071c3342e940f8:cc9f0c73ad0dde1aa0953b17c0ba6b6f"
-      ]
-    },
-    {
       "id": "drm-11",
       "name": "StarzPlay Golf",
       "aliases": [],
@@ -2104,7 +2104,75 @@
       ]
     },
     {
+      "id": "sindbad-bein-1-x",
+      "name": "Bein 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein1.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-240p.m3u8"
+        }
+      ]
+    },
+    {
       "id": "sindbad-bein-2",
+      "name": "Bein 2",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein2.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-240p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sindbad-bein-2-x",
       "name": "Bein 2",
       "aliases": [],
       "section": "رياضة",
@@ -2172,7 +2240,75 @@
       ]
     },
     {
+      "id": "sindbad-bein-3-x",
+      "name": "Bein 3",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein3.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-240p.m3u8"
+        }
+      ]
+    },
+    {
       "id": "sindbad-bein-4",
+      "name": "Bein 4",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein4.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-240p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sindbad-bein-4-x",
       "name": "Bein 4",
       "aliases": [],
       "section": "رياضة",
@@ -2240,7 +2376,75 @@
       ]
     },
     {
+      "id": "sindbad-bein-5-x",
+      "name": "Bein 5",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein5.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-240p.m3u8"
+        }
+      ]
+    },
+    {
       "id": "sindbad-bein-6",
+      "name": "Bein 6",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein6.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-1080p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-720p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-480p.m3u8"
+        },
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-240p.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sindbad-bein-6-x",
       "name": "Bein 6",
       "aliases": [],
       "section": "رياضة",
@@ -2396,6 +2600,24 @@
         {
           "name": "المصدر",
           "stream": "https://app404.neocities.org/api/special-stream/live/4732715/master.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "sindbad-1-x-x-x-x-x-x-x",
+      "name": "أبوظبي الرياضية بريميوم 1",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://app404.neocities.org/api/starz/player/starzplay1"
         }
       ]
     },
@@ -3978,210 +4200,6 @@
       ]
     },
     {
-      "id": "sindbad-bein-1-x",
-      "name": "Bein 1",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein1.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein1-240p.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-bein-2-x",
-      "name": "Bein 2",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein2.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein2-240p.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-bein-3-x",
-      "name": "Bein 3",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein3.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein3-240p.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-bein-4-x",
-      "name": "Bein 4",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein4.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein4-240p.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-bein-5-x",
-      "name": "Bein 5",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein5.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein5-240p.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-bein-6-x",
-      "name": "Bein 6",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein6.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-1080p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-720p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-480p.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/korasport/stream/bein6-240p.m3u8"
-        }
-      ]
-    },
-    {
       "id": "sindbad-2-x",
       "name": "الرابعة الرياضية 2",
       "aliases": [],
@@ -4536,24 +4554,6 @@
         {
           "name": "المصدر",
           "stream": "https://app404.neocities.org/api/elahmad/embed?path=%2Ftv%2Flive%2Fshahid_shaka.php%3Fid%3Ddubaisports2&name=%D8%AF%D8%A8%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9%202"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-1-x-x-x-x-x-x-x",
-      "name": "أبوظبي الرياضية بريميوم 1",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://app404.neocities.org/api/starz/player/starzplay1"
         }
       ]
     },
@@ -35192,6 +35192,26 @@
         }
       ],
       "image": "https://www.google.com/s2/favicons?domain=isstnjz4.megogo.xyz&sz=128"
+    },
+    {
+      "id": "live_tv_sport_PolsatSport1Poland",
+      "name": "Polsat Sport 1 Poland",
+      "aliases": [],
+      "section": "رياضة",
+      "country": "غير محدد",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://chaosdie.net/e/9pbv3z8o88kvi"
+        }
+      ]
     },
     {
       "id": "live_tv_sport_PolsatSportPremium1Poland",
@@ -97995,6 +98015,28 @@
       ]
     },
     {
+      "id": "ycn-156",
+      "name": "6ter",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/156/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F156%2Findex.m3u8"
+        }
+      ]
+    },
+    {
       "id": "live_tv_new_auto_ffeca83b756a33769205daa1f65a5c45",
       "name": "6ter",
       "aliases": [],
@@ -99162,6 +99204,27 @@
       ]
     },
     {
+      "id": "live_tv_new_auto_6eb272949a43d2842d45f5511fb194c5",
+      "name": "ABC TV Plus",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "أستراليا",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "image": "\"\"",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://c.mjh.nz/abc-tv-plus.m3u8"
+        }
+      ]
+    },
+    {
       "id": "live_tv_new_auto_ebff1f8091abc39c1739e81bfe95ed15",
       "name": "ABC TV ACT",
       "aliases": [],
@@ -99200,27 +99263,6 @@
         {
           "name": "المصدر",
           "stream": "https://c.mjh.nz/abc-nt.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_6eb272949a43d2842d45f5511fb194c5",
-      "name": "ABC TV Plus",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "أستراليا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "\"\"",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://c.mjh.nz/abc-tv-plus.m3u8"
         }
       ]
     },
@@ -103732,6 +103774,28 @@
         }
       ],
       "image": "http://logo.twoapistack.work/img/channels/live_tv_panel_f09fffddf32a7988966fb69adb5bc5b9.webp?v=1790296320"
+    },
+    {
+      "id": "ycn-092",
+      "name": "AL24 News",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/092/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F092%2Findex.m3u8"
+        }
+      ]
     },
     {
       "id": "sindbad-al24-news",
@@ -110443,6 +110507,27 @@
       ]
     },
     {
+      "id": "live_tv_new_auto_d9cea28df38591e71b14c327d2dfec0c",
+      "name": "AWE Plus",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "الولايات المتحدة",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "image": "https://i.imgur.com/hL8i7Ar.png",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8"
+        }
+      ]
+    },
+    {
       "id": "live_tv_new_auto_2d330a62a641e9be85a4b1177682a37b",
       "name": "AWE",
       "aliases": [],
@@ -110481,27 +110566,6 @@
         {
           "name": "المصدر",
           "stream": "https://a-cdn.klowdtv.com/live1/aweint/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_d9cea28df38591e71b14c327d2dfec0c",
-      "name": "AWE Plus",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الولايات المتحدة",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/hL8i7Ar.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8"
         }
       ]
     },
@@ -141535,6 +141599,28 @@
         {
           "name": "المصدر",
           "stream": "https://townnews.g-mana.live/media/c8c354e0-672f-4368-a17d-a862ee98af4a/main.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-143",
+      "name": "France 2",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/143/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F143%2Findex.m3u8"
         }
       ]
     },
@@ -232054,27 +232140,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_c727a913339d2aa4c6f2e0932ab091b8",
-      "name": "Wayanad Vision Movies",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الهند",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://play-lh.googleusercontent.com/UxJ6sG6LdpaAXZOvR8EJyYa9PVx3gZWzetMe6MKHeguGSyyDHBDzKX5gN6Z75cQCni609w3YyuLSlE5qWPhG-Q",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://online.wayanadvision.in/hls/wvmovies.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_4648d5d067cebcdb0b5245ef174c3b1e",
       "name": "Wayanad Vision Plus",
       "aliases": [],
@@ -232092,6 +232157,27 @@
         {
           "name": "المصدر",
           "stream": "https://online.wayanadvision.in/hls/streaming1.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "live_tv_new_auto_c727a913339d2aa4c6f2e0932ab091b8",
+      "name": "Wayanad Vision Movies",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "الهند",
+      "company": "غير محدد",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "directory_required": false,
+      "flash": false,
+      "technical_demo": false,
+      "image": "https://play-lh.googleusercontent.com/UxJ6sG6LdpaAXZOvR8EJyYa9PVx3gZWzetMe6MKHeguGSyyDHBDzKX5gN6Z75cQCni609w3YyuLSlE5qWPhG-Q",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "https://online.wayanadvision.in/hls/wvmovies.m3u8"
         }
       ]
     },
@@ -238255,6 +238341,72 @@
       "image": "https://www.google.com/s2/favicons?domain=prod-cdn-live.qi.tv&sz=128"
     },
     {
+      "id": "ycn-122",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/122/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F122%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-144",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/144/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F144%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-145",
+      "name": "كرتون",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/145/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F145%2Findex.m3u8"
+        }
+      ]
+    },
+    {
       "id": "sindbad-224",
       "name": "كرتون",
       "aliases": [],
@@ -239780,26 +239932,6 @@
       ]
     },
     {
-      "id": "live_tv_sport_PolsatSport1Poland",
-      "name": "Polsat Sport 1 Poland",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://chaosdie.net/e/9pbv3z8o88kvi"
-        }
-      ]
-    },
-    {
       "id": "live_tv_sport_PolsatSportExtra4Poland",
       "name": "Polsat Sport Extra 4 Poland",
       "aliases": [],
@@ -241317,28 +241449,6 @@
       ]
     },
     {
-      "id": "ycn-092",
-      "name": "AL24 News",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/092/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F092%2Findex.m3u8"
-        }
-      ]
-    },
-    {
       "id": "ycn-093",
       "name": "قناة دينية",
       "aliases": [],
@@ -241427,28 +241537,6 @@
       ]
     },
     {
-      "id": "ycn-110",
-      "name": "كرتون Heroes Dinosaur",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/110/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F110%2Findex.m3u8"
-        }
-      ]
-    },
-    {
       "id": "ycn-111",
       "name": "مسلسل",
       "aliases": [],
@@ -241467,6 +241555,50 @@
         {
           "name": "بروكسي",
           "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F111%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-114",
+      "name": "مسلسل",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/114/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F114%2Findex.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "ycn-110",
+      "name": "كرتون Heroes Dinosaur",
+      "aliases": [],
+      "section": "منوّعات",
+      "country": "غير محدد",
+      "company": "",
+      "language": "ar",
+      "provider": "",
+      "live_page": "",
+      "image": "",
+      "servers": [
+        {
+          "name": "المصدر",
+          "stream": "http://ar.ycncdn.online/live/110/index.m3u8"
+        },
+        {
+          "name": "بروكسي",
+          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F110%2Findex.m3u8"
         }
       ]
     },
@@ -241515,28 +241647,6 @@
       ]
     },
     {
-      "id": "ycn-114",
-      "name": "مسلسل",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/114/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F114%2Findex.m3u8"
-        }
-      ]
-    },
-    {
       "id": "ycn-116",
       "name": "مسلسل فرنسي",
       "aliases": [],
@@ -241577,28 +241687,6 @@
         {
           "name": "بروكسي",
           "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F117%2Findex.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "ycn-122",
-      "name": "كرتون",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/122/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F122%2Findex.m3u8"
         }
       ]
     },
@@ -241647,72 +241735,6 @@
       ]
     },
     {
-      "id": "ycn-143",
-      "name": "France 2",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/143/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F143%2Findex.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "ycn-144",
-      "name": "كرتون",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/144/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F144%2Findex.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "ycn-145",
-      "name": "كرتون",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/145/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F145%2Findex.m3u8"
-        }
-      ]
-    },
-    {
       "id": "ycn-150",
       "name": "beIN Gourmet (طبخ)",
       "aliases": [],
@@ -241731,28 +241753,6 @@
         {
           "name": "بروكسي",
           "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F150%2Findex.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "ycn-156",
-      "name": "6ter",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/156/index.m3u8"
-        },
-        {
-          "name": "بروكسي",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F156%2Findex.m3u8"
         }
       ]
     }
