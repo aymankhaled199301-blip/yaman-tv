@@ -1,0 +1,91 @@
+name: Merge all Sindbad channels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge Sindbad channels into the catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern channels-sindbad.json --dir /tmp/sin --clobber
+          python3 - <<'PY'
+          import json, re
+
+          def norm(s):
+              s = (s or '').lower()
+              s = re.sub(r'[\u064B-\u0652]', '', s)
+              s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+              s = re.sub(r'\b(hd|sd|fhd|4k|8k|uhd|full|plus|premium)\b', '', s)
+              s = re.sub(r'[^a-z0-9\u0600-\u06FF]+', ' ', s)
+              return ' '.join(s.split())
+
+          sind = json.load(open('/tmp/sin/channels-sindbad.json'))['channels']
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+
+          byname = {}
+          streams = set()
+          ids = set()
+          for ch in chs:
+              ids.add(ch.get('id'))
+              for key in [ch.get('name')] + (ch.get('aliases') or []):
+                  n = norm(key)
+                  if n and n not in byname:
+                      byname[n] = ch
+              for sv in ch.get('servers', []):
+                  streams.add(sv.get('stream'))
+
+          added_servers = 0
+          added_channels = 0
+          new_list = []
+          for sc in sind:
+              target = byname.get(norm(sc.get('name')))
+              srv = [sv for sv in sc.get('servers', []) if sv.get('stream') not in streams]
+              for sv in srv:
+                  streams.add(sv['stream'])
+              if target is not None:
+                  if srv:
+                      target.setdefault('servers', []).extend({'name': sv.get('name') or 'سندباد', 'stream': sv['stream']} for sv in srv)
+                      added_servers += len(srv)
+                  continue
+              cid = sc.get('id') or ('sindbad-' + norm(sc.get('name')).replace(' ', '-'))
+              base = cid; k = 1
+              while cid in ids:
+                  k += 1; cid = f'{base}-{k}'
+              ids.add(cid)
+              servers = [{'name': sv.get('name') or 'سندباد', 'stream': sv['stream']} for sv in sc.get('servers', [])]
+              if not servers:
+                  continue
+              ch = {
+                  'id': cid, 'name': sc.get('name') or cid,
+                  'aliases': [], 'section': sc.get('section') or 'رياضة',
+                  'country': sc.get('country') or 'غير محدد',
+                  'company': (sc.get('company') if sc.get('company') and sc.get('company') != 'غير محدد' else ''),
+                  'language': 'ar', 'provider': '', 'live_page': '', 'image': '',
+                  'servers': servers,
+              }
+              new_list.append(ch)
+              added_servers += len(servers)
+              added_channels += 1
+
+          # نضع القنوات الجديدة بعد قنوات يمان الأولى (أول 48 قناة)
+          chs = chs[:48] + new_list + chs[48:]
+          d['channels'] = chs
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          print('added channels', added_channels, 'added servers', added_servers, 'total', len(chs))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: merge all Sindbad channels and servers" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
