@@ -1,0 +1,56 @@
+name: Group same-name channels together
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reorder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reorder catalog
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re
+
+          def norm(s):
+              s = (s or '').lower()
+              s = re.sub(r'[\u064B-\u0652]', '', s)
+              s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+              s = re.sub(r'\b(hd|sd|fhd|4k|8k|uhd|full|plus|premium|بريميوم)\b', '', s)
+              s = re.sub(r'[^a-z0-9\u0600-\u06FF]+', ' ', s)
+              return ' '.join(s.split())
+
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          before = len(chs)
+          # نجمع القنوات المتشابهة (نفس القسم + نفس الاسم بعد التطبيع) في مجموعة واحدة
+          # عند أول ظهور للمجموعة، ونرتب داخل المجموعة: الشركة ثم البلد ثم الاسم
+          order = []
+          groups = {}
+          for ch in chs:
+              key = (ch.get('section') or '', norm(ch.get('name')))
+              if key not in groups:
+                  groups[key] = []
+                  order.append(key)
+              groups[key].append(ch)
+          out = []
+          for key in order:
+              g = groups[key]
+              g.sort(key=lambda c: ((c.get('company') or ''), (c.get('country') or ''), (c.get('name') or '')))
+              out.extend(g)
+          d['channels'] = out
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          moved = sum(1 for a, b in zip(chs, out) if a is not b)
+          print('channels', before, '->', len(out), 'moved', moved)
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json
+          git diff --cached --quiet || (git commit -m "Catalog: group same-name channels together" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
