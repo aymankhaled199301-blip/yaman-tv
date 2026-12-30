@@ -1,9 +1,9 @@
 {
- "checked": 12443,
- "alive": 8536,
- "dead": 3907,
- "confirmed_dead_removed": 63,
- "channels": 10438,
- "servers": 12421,
- "checked_at": "2026-12-29T05:06:36Z"
+ "checked": 14516,
+ "alive": 8054,
+ "dead": 6462,
+ "confirmed_dead_removed": 1495,
+ "channels": 10434,
+ "servers": 13068,
+ "checked_at": "2026-12-30T03:56:42Z"
 }
