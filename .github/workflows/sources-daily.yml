@@ -1,0 +1,142 @@
+name: Refresh sources daily
+
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 06:30 Aden
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the live sources
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/live
+          curl -fsSL --max-time 60 'https://live-tv-116849026166.europe-west1.run.app/api/channels' -o /tmp/live/sindbad.json || echo 'sindbad fetch failed'
+          curl -fsSL --max-time 60 'https://yamanfm.pp.ua/tv.json' -o /tmp/live/yamanfm.json || echo 'yamanfm fetch failed'
+          curl -fsSL --max-time 60 'https://raw.githubusercontent.com/pitadz14/PITA_Tv/main/channels.js' -o /tmp/live/pita.js || echo 'pita fetch failed'
+          ls -la /tmp/live
+      - name: Parse PITA channels.js
+        run: |
+          set -uo pipefail
+          node - <<'JS' > /tmp/live/pita.json 2>/tmp/live/pita.err || true
+          const fs = require('fs');
+          global.PROXY_BASE = 'https://pita-proxy.khaled26101992.workers.dev/';
+          let src = fs.readFileSync('/tmp/live/pita.js', 'utf8');
+          let CHANNELS = [];
+          try { eval(src); } catch (e) { console.error('eval err', e.message); }
+          const out = (CHANNELS || []).map(c => {
+            const servers = (c.servers && c.servers.length ? c.servers : (c.url ? [{ url: c.url }] : []))
+              .map(s => ({ name: s.name || 'المصدر', url: String(s.url || '').replace('{proxy}', global.PROXY_BASE) }))
+              .filter(s => s.url.startsWith('http'));
+            return { id: 'pita-' + String(c.name || '').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '-'), name: (c.name || '').trim(),
+                     section: (c.groups || []).includes('sports') ? 'رياضة' : ((c.groups || []).includes('news') ? 'أخبار' : 'منوّعات'),
+                     servers };
+          }).filter(c => c.name && c.servers.length);
+          console.log(JSON.stringify({ channels: out }));
+          JS
+          head -c 200 /tmp/live/pita.json; echo; cat /tmp/live/pita.err | head -5
+      - name: Merge new working servers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, os, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+
+          def norm(s):
+              s = (s or '').lower()
+              s = re.sub(r'[\u064B-\u0652]', '', s)
+              s = s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
+              s = re.sub(r'\b(hd|sd|fhd|4k|8k|uhd|full|plus|premium|بريميوم)\b', '', s)
+              s = re.sub(r'[^a-z0-9\u0600-\u06FF]+', ' ', s)
+              return ' '.join(s.split())
+
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          streams = {sv.get('stream') for c in chs for sv in c.get('servers', [])}
+          byname = {}
+          for c in chs:
+              for k in [c.get('name')] + (c.get('aliases') or []):
+                  n = norm(k)
+                  if n and n not in byname:
+                      byname[n] = c
+
+          def load(path, getter):
+              if not os.path.exists(path): return []
+              try: raw = json.load(open(path))
+              except Exception: return []
+              src = raw.get('channels') if isinstance(raw, dict) else raw
+              out = []
+              for c in src or []:
+                  for u in getter(c):
+                      if u: out.append((c, u))
+              return out
+
+          sources = {
+              'sindbad': load('/tmp/live/sindbad.json', lambda c: [s.get('url') or s.get('stream') for s in (c.get('servers') or [])]),
+              'yamanfm': load('/tmp/live/yamanfm.json', lambda c: (c.get('urls') or []) + ([c.get('u')] if c.get('u') else [])),
+              'pita': load('/tmp/live/pita.json', lambda c: [s.get('url') for s in (c.get('servers') or [])]),
+          }
+
+          HDR = {'User-Agent': 'Mozilla/5.0'}
+          def alive(u):
+              try:
+                  req = urllib.request.Request(u, headers=HDR)
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      if r.status != 200: return False
+                      body = r.read(2048)
+                      t = body.decode('utf-8', 'ignore')
+                      return ('#EXTM3U' in t) or ('#EXT-X' in t) or r.headers.get('Content-Type','').startswith(('video','audio')) or bool(body)
+              except Exception:
+                  return False
+
+          added = {'sindbad':0,'yamanfm':0,'pita':0}
+          new_channels = 0
+          checked = 0
+          for name, lst in sources.items():
+              todo = {}
+              for c, u in lst:
+                  if u not in streams and u not in todo:
+                      todo[u] = c
+              urls = list(todo)
+              if not urls: continue
+              with ThreadPoolExecutor(max_workers=32) as ex:
+                  ok = list(ex.map(alive, urls))
+              for u, good in zip(urls, ok):
+                  checked += 1
+                  if not good: continue
+                  c = todo[u]
+                  target = byname.get(norm(c.get('name')))
+                  srv = {'name': 'المصدر', 'stream': u}
+                  if target is not None:
+                      target.setdefault('servers', []).append(srv)
+                  else:
+                      cid = str(c.get('id') or (name + '-' + norm(c.get('name')).replace(' ', '-')))
+                      nc = {'id': cid, 'name': c.get('name'), 'aliases': [], 'section': c.get('section') or 'منوّعات',
+                            'country': c.get('country') or 'غير محدد',
+                            'company': c.get('company') if c.get('company') and c.get('company') != 'غير محدد' else '',
+                            'language': 'ar', 'provider': '', 'live_page': '', 'image': c.get('logo') or c.get('image') or '',
+                            'servers': [srv]}
+                      chs.append(nc); byname[norm(c.get('name'))] = nc; new_channels += 1
+                  added[name] += 1
+                  streams.add(u)
+
+          d['channels'] = chs
+          json.dump(d, open('channels.json','w'), ensure_ascii=False, indent=2)
+          rep = {'checked': checked, 'added': added, 'new_channels': new_channels,
+                 'total_channels': len(chs), 'total_servers': sum(len(c.get('servers',[])) for c in chs)}
+          os.makedirs('reports', exist_ok=True)
+          json.dump(rep, open('reports/sources-refresh.json','w'), ensure_ascii=False, indent=1)
+          print(json.dumps(rep, ensure_ascii=False))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json reports/sources-refresh.json
+          git diff --cached --quiet || (git commit -m "Sources refresh: add new working servers" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
