@@ -1,0 +1,139 @@
+name: Merge missing servers from all sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source snapshots
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/src
+          for f in pita.json sindbad.json dramalive.json yamanfm.json; do
+            gh release download v0.3.2 --repo "$GITHUB_REPOSITORY" --pattern "$f" --dir /tmp/src --clobber || true
+          done
+          ls -la /tmp/src
+      - name: Probe missing servers and add working ones
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, os, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+
+          def norm(s):
+              s = (s or '').lower()
+              s = re.sub(r'[\u064B-\u0652]', '', s)
+              s = s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
+              s = re.sub(r'\b(hd|sd|fhd|4k|8k|uhd|full|plus|premium|بريميوم)\b', '', s)
+              s = re.sub(r'[^a-z0-9\u0600-\u06FF]+', ' ', s)
+              return ' '.join(s.split())
+
+          d = json.load(open('channels.json'))
+          chs = d['channels']
+          streams = {sv.get('stream') for c in chs for sv in c.get('servers', [])}
+          byname = {}
+          for c in chs:
+              for k in [c.get('name')] + (c.get('aliases') or []):
+                  n = norm(k)
+                  if n and n not in byname:
+                      byname[n] = c
+
+          def entries(path, getter):
+              if not os.path.exists(path):
+                  return []
+              try:
+                  raw = json.load(open(path))
+              except Exception:
+                  return []
+              src = raw.get('channels') if isinstance(raw, dict) else raw
+              out = []
+              for c in src or []:
+                  for u in getter(c):
+                      if u:
+                          out.append((c, u))
+              return out
+
+          sources = {
+              'pita': entries('/tmp/src/pita.json', lambda c: [s.get('stream') for s in (c.get('servers') or [])]),
+              'sindbad': entries('/tmp/src/sindbad.json', lambda c: [s.get('stream') for s in (c.get('servers') or [])]),
+              'dramalive': entries('/tmp/src/dramalive.json', lambda c: [s.get('stream') for s in (c.get('servers') or [])]),
+              'yamanfm': entries('/tmp/src/yamanfm.json', lambda c: (c.get('urls') or []) + ([c.get('u')] if c.get('u') else [])),
+          }
+
+          HDR = {'User-Agent': 'Mozilla/5.0'}
+          def alive(u):
+              for method in ('GET',):
+                  try:
+                      req = urllib.request.Request(u, headers=HDR, method=method)
+                      with urllib.request.urlopen(req, timeout=10) as r:
+                          if r.status != 200:
+                              return False
+                          body = r.read(2048)
+                          t = body.decode('utf-8', 'ignore')
+                          if '#EXTM3U' in t or '#EXT-X' in t or r.headers.get('Content-Type', '').startswith(('video', 'audio')):
+                              return True
+                          return bool(body)
+                  except Exception:
+                      return False
+              return False
+
+          added = {'pita': 0, 'sindbad': 0, 'dramalive': 0, 'yamanfm': 0}
+          added_channels = 0
+          checked = 0
+          for name, lst in sources.items():
+              todo = [(c, u) for (c, u) in lst if u not in streams]
+              uniq = {}
+              for c, u in todo:
+                  uniq.setdefault(u, c)
+              urls = list(uniq.keys())
+              if not urls:
+                  continue
+              with ThreadPoolExecutor(max_workers=32) as ex:
+                  ok = list(ex.map(alive, urls))
+              for u, good in zip(urls, ok):
+                  checked += 1
+                  if not good:
+                      continue
+                  c = uniq[u]
+                  target = byname.get(norm(c.get('name')))
+                  srv = {'name': 'المصدر', 'stream': u}
+                  if target is not None:
+                      if u not in {s.get('stream') for s in target.get('servers', [])}:
+                          target.setdefault('servers', []).append(srv)
+                          added[name] += 1
+                  else:
+                      cid = str(c.get('id') or (name + '-' + norm(c.get('name')).replace(' ', '-')))
+                      newch = {'id': cid, 'name': c.get('name') or cid, 'aliases': [],
+                               'section': c.get('section') or 'منوّعات',
+                               'country': c.get('country') or 'غير محدد',
+                               'company': c.get('company') if c.get('company') and c.get('company') != 'غير محدد' else '',
+                               'language': 'ar', 'provider': '', 'live_page': '', 'image': c.get('image') or '',
+                               'servers': [srv]}
+                      chs.append(newch)
+                      byname[norm(c.get('name'))] = newch
+                      added[name] += 1
+                      added_channels += 1
+                  streams.add(u)
+
+          d['channels'] = chs
+          json.dump(d, open('channels.json', 'w'), ensure_ascii=False, indent=2)
+          rep = {'checked': checked, 'added': added, 'added_channels': added_channels,
+                 'total_channels': len(chs), 'total_servers': sum(len(c.get('servers', [])) for c in chs)}
+          os.makedirs('reports', exist_ok=True)
+          json.dump(rep, open('reports/merge-all-sources.json', 'w'), ensure_ascii=False, indent=1)
+          print(json.dumps(rep, ensure_ascii=False))
+          PY
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add channels.json reports/merge-all-sources.json
+          git diff --cached --quiet || (git commit -m "Catalog: check all sources and add missing working servers" || true)
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+          git push origin HEAD || true
