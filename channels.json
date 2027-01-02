@@ -886,10 +886,6 @@
       "live_page": "",
       "servers": [
         {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/070/index.m3u8"
-        },
-        {
           "name": "المصدر 2",
           "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F070%2Findex.m3u8&referer=http%3A%2F%2Far.ycncdn.online%2F"
         }
@@ -4725,27 +4721,6 @@
         {
           "name": "المصدر",
           "stream": "https://server.gointernet.gr/live/livestream.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_7f053bb75d2d91646543cc42db60e406",
-      "name": "Astrahan 24",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/9WcnjQN.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8"
         }
       ]
     },
@@ -9363,27 +9338,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_7f8f465359d1fb1325212fb7f14a1a3d",
-      "name": "Filinfo TV",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/KG93Tvn.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://d3t1ss6x7vm1uz.cloudfront.net/hls/master.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_d4b2279f33a24f356afd2cd75665f300",
       "name": "First Channel News",
       "aliases": [],
@@ -9546,10 +9500,6 @@
         {
           "name": "المصدر",
           "stream": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://freem3u.xyz/api/live/play.m3u8?vid=10007"
         }
       ]
     },
@@ -11190,10 +11140,6 @@
         },
         {
           "name": "المصدر",
-          "stream": "http://185.9.2.18/chid_926/mono.m3u8"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://live.aionet.ir/hls/irinn/irinn.m3u8"
         },
         {
@@ -11953,10 +11899,6 @@
         {
           "name": "المصدر",
           "stream": "https://hlive.ktv.go.kr/live/klive_h.stream/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://ktvuzivo.rs/memfs/aa5f6ceb-b0e8-46a1-becf-348613489702.m3u8"
         },
         {
           "name": "المصدر",
@@ -14322,52 +14264,6 @@
         {
           "name": "المصدر",
           "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12JH_CENT_A1/index_new.m3u8?omap=https"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NJ_A1/index_new.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_5cdb71dfec0f86f9e78a2fb6543cfaa6",
-      "name": "News12+ Connecticut",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.ibb.co/n8m2mcsV/news12plus-CT.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_CT_A1/index_new.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_8c219823f2a24e8bf5d9683f420ac942",
-      "name": "News12+ New York",
-      "aliases": [],
-      "section": "أخبار",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.ibb.co/tThKYM09/news12plus-NYC.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NYC_A1/index_new.m3u8"
         }
       ]
     },
@@ -15350,10 +15246,6 @@
         {
           "name": "المصدر",
           "stream": "https://strhlslb01.streamakaci.tv/str_ntv_ntv/str_ntv_ntv_multi/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8"
         },
         {
           "name": "المصدر",
@@ -22801,10 +22693,6 @@
         {
           "name": "المصدر",
           "stream": "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_6/index.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://live-tv-116849026166.europe-west1.run.app/api/alkass/stream/6?quality=480p"
         }
       ],
       "image": "https://i.imgur.com/CrPSPSC.png"
@@ -32843,27 +32731,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_ed867a8ad3c9011b3d7de81f0b251fae",
-      "name": "TJK TV",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/3zHdkYG.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tjktv-live.tjk.org/tjktv.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_eac220cc8697d9e60e865578dbfc2d5b",
       "name": "TJK TV 2",
       "aliases": [],
@@ -37257,27 +37124,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_f00665b99e9bcba0115119ab1e839494",
-      "name": "Capuchin TV",
-      "aliases": [],
-      "section": "قنوات دينية",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/VCDSjX7.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://goliveafrica.media:9998/live/64227f58b8413/index.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_0344dc92c9f66b5b8052a43ab9b94cf7",
       "name": "Caribbean Gospel TV",
       "aliases": [],
@@ -38710,10 +38556,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "https://streamfi-dreamtv1.zettawiseroutes.com:8181/hls/stream.m3u8"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://webtv.dreamtv.cm/memfs/e4f1dd84-8a47-4164-add4-d024efd9a1fa.m3u8"
         }
       ]
@@ -39392,33 +39234,6 @@
         {
           "name": "المصدر",
           "stream": "https://584943999.r.worldssl.net/584943999/_definst_/vzivo/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_751b11e055f6adbe56940afeb7eae80b",
-      "name": "Extrema TV (Costa Rica)",
-      "aliases": [
-        "Extrema TV (United States)"
-      ],
-      "section": "قنوات دينية",
-      "country": "الولايات المتحدة",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/E9AuhOU.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://627bb251f23c7.streamlock.net:444/ExtremaTV/ExtremaTV/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "http://livestreamcdn.net:1935/ExtremaTV/ExtremaTV/playlist.m3u8"
         }
       ]
     },
@@ -45615,27 +45430,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_636793d00283aa7193e746ff9c9db8ad",
-      "name": "Shree Hazur Sahibji",
-      "aliases": [],
-      "section": "قنوات دينية",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://papaji.freetvindia.com/media/Shree_Hazursahibji.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://samitaorigin.tangotv.in/SHREEHAZURSAHIBJI/SAMITAORIGIN/index.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_498bb37d3078dc2a067cb1e90433f9c5",
       "name": "Shree Sanatan TV",
       "aliases": [],
@@ -46364,10 +46158,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "https://tls-cl.cdnz.cl/televida/live/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://cnn.hostlagarto.com/televida/playlist.m3u8"
         }
       ]
@@ -46586,10 +46376,6 @@
         {
           "name": "المصدر",
           "stream": "http://eu1.vectromdigital.com:1935/topchannel/topchannel/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://fr.crystalweb.net:1936/topchannel/topchannel/playlist.m3u8"
         }
       ]
     },
@@ -50595,27 +50381,6 @@
         {
           "name": "المصدر",
           "stream": "http://edge02.cdn.omxx.net/live/se/se/disney/disney_channel/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_a2f059b3a8fb341f2841935c536cac8d",
-      "name": "Disney International",
-      "aliases": [],
-      "section": "أطفال",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/JkGvrc6.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://58.147.140.106:8000/play/a0bi/index.m3u8"
         }
       ]
     },
@@ -56604,10 +56369,6 @@
         {
           "name": "المصدر",
           "stream": "https://www.elahmad.ru/tv/mobiletv/glarb.php?id=baraem"
-        },
-        {
-          "name": "المصدر",
-          "stream": "http://ar.ycncdn.online/live/070/index.m3u8"
         }
       ],
       "image": "https://www.google.com/s2/favicons?domain=www.elahmad.ru&sz=128"
@@ -65387,27 +65148,6 @@
         {
           "name": "المصدر",
           "stream": "https://jmp2.uk/plu-58e55b14ad8e9c364d55f717.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_285c36c2e6ee1a0c160f73979a46718a",
-      "name": "FMH Movies",
-      "aliases": [],
-      "section": "أفلام ومسلسلات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://img-evg3.tv360.bitel.com.pe/peru-image/2024/12/24/23/1735058961578/eaf883fb926d_480_270.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://45.186.254.75:8000/play/a07j/index.m3u8"
         }
       ]
     },
@@ -78594,27 +78334,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_5115a283fab30c6ba8e50543fe9449a3",
-      "name": "Genial TV",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://www.chileiptv.cl/img/logos/file_1521688260.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://v1.tustreaming.cl/genialtv/index.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_3aca50542db5a68f3ce267be395c1a81",
       "name": "Gex TV",
       "aliases": [],
@@ -81015,27 +80734,6 @@
         {
           "name": "المصدر",
           "stream": "https://ventdelnord.tv:8080/mola/directe.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_3652ec91318cd9fc5d6fb9b70981a5bf",
-      "name": "Montones TV",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://montonestv.com/wp-content/uploads/2025/11/montones-logo.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://183.giatvcdn.com/ssh101/ssh101/montonestvrd/chunks.m3u8"
         }
       ]
     },
@@ -83651,27 +83349,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_b3d48983112fbbfaf21f6be890c8b9d2",
-      "name": "Punjabi Music",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://papaji.freetvindia.com/media/Punjabi_Music_HD.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://samitaorigin.tangotv.in/PUNJABIMUSICHD/SAMITAORIGIN/index.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_6e73d758b787197a641e10989fcd570a",
       "name": "Q-Music",
       "aliases": [
@@ -84447,27 +84124,6 @@
         {
           "name": "المصدر",
           "stream": "https://media.3netmedia.ro/hls/stream.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_9503cb321de96f6ee6286d7515508e33",
-      "name": "Radio Romania Iasi",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "Oman TV",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://www.radioiasi.ro/wp-content/themes/radioiasi/images/custom/logo-iasi.svg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stream3.srr.ro/live/radio-iasi/playlist.m3u8"
         }
       ]
     },
@@ -85935,27 +85591,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_d279eb03080cdc91c708349912867b15",
-      "name": "South Park",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/qA3KsTh.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-62bdb1c5e25122000798ac79.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_77dd28b9ac5ccfe82b8db9d91c86a383",
       "name": "South Park Armageddon",
       "aliases": [],
@@ -86015,27 +85650,6 @@
         {
           "name": "المصدر",
           "stream": "https://jmp2.uk/plu-660bff5724e1d000085b7c07.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_f6d998a08f164bdf7b484377a56420c6",
-      "name": "South Park En Francais",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://images.pluto.tv/channels/62bdb919d36cbd0007e6ab8a/colorLogoPNG.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-62bdb919d36cbd0007e6ab8a.m3u8"
         }
       ]
     },
@@ -86195,27 +85809,6 @@
         {
           "name": "المصدر",
           "stream": "https://jmp2.uk/plu-65d87fcb66eec8000887f4aa.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_c8b3891dc1bfe2c29f22e803dfdb6024",
-      "name": "South Park: Cartman Collection",
-      "aliases": [],
-      "section": "موسيقى ورسوم",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://18.194.81.219/live/img/channels/television_blue.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-65df4934f7f0af0008c32545.m3u8"
         }
       ]
     },
@@ -92239,27 +91832,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_282fa2e884e70b0a493977b1d8827c2f",
-      "name": "A7 TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://a7tvjarabacoa.netlify.app/IMG_1968.PNG",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://183.giatvcdn.com/ssh101/ssh101/a7tvjarabacoa/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_b329de1fb1d86b566c99dbb93dc36676",
       "name": "A7TV",
       "aliases": [
@@ -94458,34 +94030,6 @@
       "image": "https://www.google.com/s2/favicons?domain=africa24.vedge.infomaniak.com&sz=128"
     },
     {
-      "id": "live_tv_sudanafrica1",
-      "name": "Africa TV 1 | أفريقيا تي في 1",
-      "aliases": [
-        "Africa TV 1",
-        "أفريقيا تي في 1"
-      ],
-      "section": "منوّعات",
-      "country": "السودان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://logo.twoapistack.work/img/channels/live_tv_sudanafrica1.png?v=1792788752",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://win.holol.com/live/africatv/playlist.m3u8"
-        },
-        {
-          "name": "المصدر",
-          "stream": "http://africatv.live.net.sa:1935/live/africatv/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_sudanafrica2",
       "name": "Africa TV 2 | أفريقيا تي في 2",
       "aliases": [
@@ -94506,27 +94050,6 @@
         {
           "name": "المصدر",
           "stream": "https://live.africamedia.net/memfs/6fca8b30-2ae7-4ab0-9c89-9ab82d6827b6.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_sudanafrica3",
-      "name": "Africa TV 3 | أفريقيا تي في 3",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "السودان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://logo.twoapistack.work/img/channels/live_tv_sudanafrica3.png?v=1792788866",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://live.africamedia.net/memfs/54fde18d-ab79-459c-9c5f-89d02128c805.m3u8"
         }
       ]
     },
@@ -96171,10 +95694,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://m3u8-byte.alwaysdata.net/live/7.m3u8"
         },
         {
@@ -96427,10 +95946,6 @@
       "flash": false,
       "technical_demo": false,
       "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8"
-        },
         {
           "name": "المصدر",
           "stream": "https://m3u8-byte.alwaysdata.net/live/6.m3u8"
@@ -99929,29 +99444,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_1dd1203c4886f46bf491b8691516298d",
-      "name": "Antena Monden",
-      "aliases": [
-        "Antena Monden (720p)"
-      ],
-      "section": "منوّعات",
-      "country": "رومانيا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "\"\"",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stream1.antenaplay.ro/live/AntenaMonden/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_5ca1f1523d5825a9458dea26e8e1400f",
       "name": "Antena Seis TV",
       "aliases": [],
@@ -102737,27 +102229,6 @@
         {
           "name": "المصدر",
           "stream": "https://canal.aupurtv.co/live/stream/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_a0ef7be8e50ceb07d3d79adf0a15b7c0",
-      "name": "aurLife",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "باكستان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/GfWLn3O.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://124.109.47.101/hls/stream1.m3u8"
         }
       ]
     },
@@ -108961,27 +108432,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_3d3e7eab65a40915cabe233ce77fa8f4",
-      "name": "Buja TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/uUTyqNO.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://cfatunwadigital.streamguys1.com/brilatv/brilatv/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_bc8ccc9ca8390e2ad571f43528a0cb50",
       "name": "Bukedde TV 1",
       "aliases": [],
@@ -109843,27 +109293,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_750399d4459dafa9fef2d484e4b87f01",
-      "name": "Cali TV (540p) [Not 24/7]",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "كولومبيا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/2312Luq.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://5ab772334c39c.streamlock.net/live-calitv/calitv1/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_38a1e74f02f20aa51fe72c7185bf0731",
       "name": "CaliTV",
       "aliases": [],
@@ -110269,27 +109698,6 @@
         {
           "name": "المصدر",
           "stream": "https://vid.canal1cr.com:3424/multi_live/play_720.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_7ba849c54e68f835bbd6acd4ccd1e459",
-      "name": "Canal 1 Nuble",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "تشيلي",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/PGSixH5.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tls-cl.cdnz.cl/canal21tv/live/playlist.m3u8"
         }
       ]
     },
@@ -111327,27 +110735,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_d1f4e0312a5f6336cb60c6e223c793ef",
-      "name": "Canal 4 Teleaire",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الأرجنتين",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/XyiNvbY.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stmvideo6.livecastv.com/canal4/canal4/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_d1a7321e45250a18f042dffc7dc21d24",
       "name": "Canal 4 Villa Dolores",
       "aliases": [],
@@ -111491,27 +110878,6 @@
         {
           "name": "المصدر",
           "stream": "https://5ff3d9babae13.streamlock.net/aufymdjpjf/aufymdjpjf/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_3e3a40828f2d0a85da1a709ab7c4719f",
-      "name": "Canal 5 Santa Fe",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الأرجنتين",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/WX0esjQ.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stream.arcast.com.ar/c5sf/c5sf/playlist.m3u8"
         }
       ]
     },
@@ -118878,27 +118244,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_95ef6939e58668d1ae4045317c6d3695",
-      "name": "CNC Bugavision",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "كولومبيا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/zJAwnvd.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://movil.ejeserver.com/live/cncbuga.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_0fb72a9f3685d20a0b58d150d79a804d",
       "name": "CNC Cajamarca",
       "aliases": [],
@@ -118916,27 +118261,6 @@
         {
           "name": "المصدر",
           "stream": "https://7.innovatestream.pe:19360/cnctv/cnctv.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_c97b3423cdeb98cb05765a9b1b52a35d",
-      "name": "CNC HD Online (1080p)",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "كولومبيا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.ibb.co/h246PMw/download-9.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://hvtraficonew.ddns.net/pastocnc6/cnc6/playlist.m3u8"
         }
       ]
     },
@@ -126201,27 +125525,6 @@
         {
           "name": "المصدر",
           "stream": "https://antik.streaming.tivio.studio/channels/IxLi19VRasgu94bIaXbH/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_5c1d767e4c02111f0def3b6691b4851d",
-      "name": "Dynasty",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "كندا",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://18.194.81.219/live/img/channels/television_blue.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-64d1606b4c5ed80008e3b8b9.m3u8"
         }
       ]
     },
@@ -137162,27 +136465,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_83ce6ad81f20a290f4e1f4688a6a31c5",
-      "name": "Hechos Ecuador",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "8YPXrcX.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://online.hechosecuador.com:5443/WebRTCApp/streams/hechosecuador.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_9e5c80659e251c1acf3d93340e2d4480",
       "name": "HEDEF TV KOCAELİ",
       "aliases": [],
@@ -137643,27 +136925,6 @@
         }
       ],
       "image": "https://www.google.com/s2/favicons?domain=ap02.iqplay.tv&sz=128"
-    },
-    {
-      "id": "live_tv_new_auto_845b9fb9375e8b90ff3ae764382647ce",
-      "name": "Hiru TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الهند",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/1/15/Hiru_TV-Logo.png/220px-Hiru_TV-Logo.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8"
-        }
-      ]
     },
     {
       "id": "live_tv_new_auto_3d848119b04023bd4a0849bac2e787b4",
@@ -146438,18 +145699,6 @@
       "servers": [
         {
           "name": "المصدر",
-          "stream": "https://mako-streaming.akamaized.net/stream/hls/live/2033791/k12/profile/3/profileManifest.m3u8?_uid=0&rK=b6"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://mako-streaming.akamaized.net/stream/hls/live/2033791/k12n12wad/profile/4/profileManifest.m3u8?_uid=0&rK=b6"
-        },
-        {
-          "name": "المصدر",
-          "stream": "https://mako-streaming.akamaized.net/stream/hls/live/2033791/k12dvr/profile/5/profileManifest.m3u8?_uid=0&rK=b6"
-        },
-        {
-          "name": "المصدر",
           "stream": "https://mako-streaming.akamaized.net/direct/hls/live/2035325/k12cc/index.m3u8?hdnea="
         },
         {
@@ -149407,27 +148656,6 @@
         {
           "name": "المصدر",
           "stream": "https://amg01438-amg01438c45-vizio-us-9921.playouts.now.amagi.tv/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_fce9086f40ffdbaca13edb2d14b5a5cc",
-      "name": "Lake Havasu City 4",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الولايات المتحدة",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/REqqKQ9.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://cdn3.wowza.com/5/cHYzekYzM2kvTVFH/lakehavasucity/G0643_003/playlist.m3u8"
         }
       ]
     },
@@ -152548,27 +151776,6 @@
         {
           "name": "المصدر",
           "stream": "http://cloud.logichost.in:1935/live/mplus/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_8cf20f2fcc083ce0bc8a0d0c37f9b139",
-      "name": "Malappuram Cable Vision",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الهند",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://cdn.aptoide.com/imgs/f/c/d/fcdcdfe7f3ced7623f252e9ea0080374_icon.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "http://cloud.logichost.in:1935/live/mcvlive/playlist.m3u8"
         }
       ]
     },
@@ -156587,10 +155794,6 @@
       "technical_demo": false,
       "image": "https://i.imgur.com/Dy0mfkq.png",
       "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stream1.antenaplay.ro/live/MireasaExtra/playlist.m3u8"
-        },
         {
           "name": "المصدر",
           "stream": "https://live77cdn2.antenaplay.ro/live2_mireasadoi/live2_mireasadoi.m3u8"
@@ -161196,48 +160399,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_d3d986faf6928e276088368ddc1508fc",
-      "name": "NCIS: Det bedste med Gibbs",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدنمارك",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://images.pluto.tv/channels/6901d952ec12c3c759fdc7cd/colorLogoPNG_1763121346503.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-6901d952ec12c3c759fdc7cd.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_0e9160814ce367681dd9e5f566d6332b",
-      "name": "NCIS: Det bedste med Tony & Ziva",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدنمارك",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://images.pluto.tv/channels/68921b2f4fa995eff24df6c8/colorLogoPNG_1756105299557.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://jmp2.uk/plu-68921b2f4fa995eff24df6c8.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_871ab45643d80553796ea5bd9e550622",
       "name": "NCIS: Los Angeles",
       "aliases": [],
@@ -161444,27 +160605,6 @@
         {
           "name": "المصدر",
           "stream": "https://amg01448-samsungin-ndtvgoodtimes-samsungin-ad-gp.amagi.tv/playlist/amg01448-samsungin-ndtvgoodtimes-samsungin/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_64b309fd0530de578fef6d0e9fe9a475",
-      "name": "NDTV Profit",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الهند",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "\"\"",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8"
         }
       ]
     },
@@ -174414,27 +173554,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_011fe5f82006553a766dbce6996c51cd",
-      "name": "Punjabi TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الهند",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://www.lyngsat.com/logo/tv/ff/fazal-tv-pk.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://samitaorigin.tangotv.in/PUNJABITV/SAMITAORIGIN/index.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_0ae6c9d7d6fa26b306cadd1195e5d04e",
       "name": "PUNKTum Fernsehen",
       "aliases": [],
@@ -174945,27 +174064,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_3eefc3453e6aeb283645b169c23c8cb0",
-      "name": "QTV Gambia",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/ZsTuADb.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://player.qtv.gm/hls/live.stream.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_f771cb52b35a555423cf9624d1e78ab1",
       "name": "QTV-2",
       "aliases": [],
@@ -175376,27 +174474,6 @@
         {
           "name": "المصدر",
           "stream": "https://stream.ottlive.co.in/rplusgold/index.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_5942e5ece8a243da4f598416d9708ac1",
-      "name": "R Television",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://www.vivalivetv.com/public/files/shows/0/1/3039-294x165-FFFFFF.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://vdopanel.jlahozconsulting.com/p/3142/hybrid/play.m3u8"
         }
       ]
     },
@@ -175859,27 +174936,6 @@
       "image": "https://www.google.com/s2/favicons?domain=streaming.zaytonatube.com&sz=128"
     },
     {
-      "id": "live_tv_new_auto_dc7cee0a94c34c68f3ad5537b22c6842",
-      "name": "Radio America Estereo Guayaquil",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/gUqKymM.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://video.makrodigital.com/americaestereoguayaquil/americaestereoguayaquil/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_6914b0d4d6459c8c6bdd2b433497e681",
       "name": "Radio America Estereo Ibarra",
       "aliases": [],
@@ -176159,27 +175215,6 @@
         {
           "name": "المصدر",
           "stream": "https://streamcdnb1-dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_video.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_c1b9af27af88e6394b16739c135eadeb",
-      "name": "Radio Guaira TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "غير محدد",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/kLanG1t.jpeg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tvdatta.com:3991/live/guairatvlive.m3u8"
         }
       ]
     },
@@ -176644,30 +175679,6 @@
         {
           "name": "المصدر",
           "stream": "https://stream2.xdevel.com/video1s3-7/stream/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_tuntataouineradio",
-      "name": "Radio Tataouine | إذاعة تطاوين",
-      "aliases": [
-        "Radio Tataouine",
-        "إذاعة تطاوين"
-      ],
-      "section": "منوّعات",
-      "country": "تونس",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "http://logo.twoapistack.work/img/channels/live_tv_tuntataouineradio.png?v=1792099812",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://tv.radiotunisienne.tn/radiotn/tataouine_video/chunklist_w187132986.m3u8"
         }
       ]
     },
@@ -177519,27 +176530,6 @@
         {
           "name": "المصدر",
           "stream": "https://ottst05.flexitv.sk/2827-tv-pc.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_7dfb34c8d4578a76212b8405f0721cd0",
-      "name": "Rajdhani TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "بنغلاديش",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/MBm2gPz.jpeg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8"
         }
       ]
     },
@@ -189408,29 +188398,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_c9f73527c3e1ed2729e29f9cfa976ba9",
-      "name": "Sigma TV",
-      "aliases": [
-        "SIGMA TV"
-      ],
-      "section": "منوّعات",
-      "country": "اليونان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/DXKx102.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://sl2.sigmatv.com/hls/live.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_8a3a5a393647443049acd4b3ecda56de",
       "name": "Sikh Spiritual Centre Rexdale",
       "aliases": [],
@@ -193263,27 +192230,6 @@
         {
           "name": "المصدر",
           "stream": "https://servilive.com:3263/live/channel12live.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_38c4357882f21956e5e1d63fe4b2ef93",
-      "name": "Super Digital TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://www.vivalivetv.com/public/files/shows/0/1/3431-294x165-FFFFFF.jpg",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://cdn.streamrd.cloud/live/ch_kb5qe1zr.m3u8"
         }
       ]
     },
@@ -199781,27 +198727,6 @@
       "image": "https://www.google.com/s2/favicons?domain=www.elahmad.ru&sz=128"
     },
     {
-      "id": "live_tv_new_auto_74c5171f65a1981b7f90b01d2a16a384",
-      "name": "Tenarenses TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/cPIgs0v.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://edge.essastream.com/tenarensestvrd/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_e0b01e01a0c560761b2eb4c38f1677c2",
       "name": "Tendencias Prime",
       "aliases": [],
@@ -204675,27 +203600,6 @@
       ]
     },
     {
-      "id": "live_tv_new_auto_f02717cdf6ef45af977687fbf0ebe82c",
-      "name": "TV 10 San Juan",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/e2BXUdH.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://59d39900ebfb8.streamlock.net/tv10sanjuan/tv10sanjuan/playlist.m3u8"
-        }
-      ]
-    },
-    {
       "id": "live_tv_new_auto_dfb8f1cea7ddae5a8615814f31b0d723",
       "name": "TV 100 (Greece)",
       "aliases": [
@@ -207829,27 +206733,6 @@
         {
           "name": "المصدر",
           "stream": "https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "live_tv_new_auto_89d943282319a653f486959cf2bad2bf",
-      "name": "TV Plata",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://1.bp.blogspot.com/-33hgi3XzfLk/XaTZchnPFzI/AAAAAAAAoXM/_4Dev7Cb_II0S6JPEDyqOShzfmInR42vACLcBGAsYHQ/s200/tvplata.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://ss2.tvrdomi.com:1936/tvplata/tvplata/playlist.m3u8"
         }
       ]
     },
@@ -217754,27 +216637,6 @@
         }
       ],
       "image": "https://www.google.com/s2/favicons?domain=nl.livekadeh.com&sz=128"
-    },
-    {
-      "id": "live_tv_new_auto_ceb9c3cf6759763c6a2feb1f57e1da52",
-      "name": "Villa Altagracia TV",
-      "aliases": [],
-      "section": "منوّعات",
-      "country": "الدومينيكان",
-      "company": "غير محدد",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "directory_required": false,
-      "flash": false,
-      "technical_demo": false,
-      "image": "https://i.imgur.com/uQAeKKa.png",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://cdn.streamrd.cloud/watch/villa-altagracia-tv.m3u8"
-        }
-      ]
     },
     {
       "id": "live_tv_new_auto_0abf3f3323bab0caf8fabf926969b930",
@@ -228743,24 +227605,6 @@
         {
           "name": "بروكسي",
           "stream": "https://live-tv-116849026166.europe-west1.run.app/api/stream-proxy?url=http%3A%2F%2Far.ycncdn.online%2Flive%2F150%2Findex.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "sindbad-1",
-      "name": "جوهر سبورت",
-      "aliases": [],
-      "section": "رياضة",
-      "country": "غير محدد",
-      "company": "",
-      "language": "ar",
-      "provider": "",
-      "live_page": "",
-      "image": "",
-      "servers": [
-        {
-          "name": "المصدر",
-          "stream": "https://cdn.karwan.tv/gewher-sport/index.m3u8"
         }
       ]
     },
